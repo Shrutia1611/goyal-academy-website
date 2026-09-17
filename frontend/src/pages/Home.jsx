@@ -4,6 +4,7 @@ import { Mail, CalendarCheck, ArrowUpRight, Quote, ChevronRight, Phone, Instagra
 import { PhotoFrame, PhotoGrid } from "@/components/Photo";
 import { CollageSlider } from "@/components/CollageSlider";
 import { usePhotos } from "@/hooks/usePhotos";
+import { useSettings, youtubeId } from "@/hooks/useSettings";
 import { Reveal, SectionHeading, GoldDivider } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
 import { EnquiryForm } from "@/components/EnquiryForm";
@@ -348,13 +349,16 @@ const Testimonials = () => (
   </section>
 );
 
-export const SocialWall = ({ onGallery }) => {
+export const SocialWall = ({ onGallery, onVideos: onVideosProp }) => {
   const { photos } = usePhotos("gallery");
+  const { videos } = useSettings();
+  const videoId = videos.map(youtubeId).find(Boolean) || null;
   const [local, setLocal] = useState(null);
   const openGallery = onGallery || (() => setLocal(CATEGORIES.find((c) => c.id === "gallery")));
+  const onVideos = onVideosProp || (() => setLocal(CATEGORIES.find((c) => c.id === "videos")));
   return (
   <section data-testid="social-wall" id="gallery" className="bg-surface py-24">
-    {!onGallery && <CategoryModal category={local} onClose={() => setLocal(null)} />}
+    {!(onGallery && onVideosProp) && <CategoryModal category={local} onClose={() => setLocal(null)} />}
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
       <SectionHeading eyebrow="Photo Gallery" title="Life at Goyal Academy" sub="Classrooms, celebrations, results and everything in between — follow the journey." />
       <div className="mt-14 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
@@ -378,13 +382,34 @@ export const SocialWall = ({ onGallery }) => {
           </div>
         </div>
         <div className="flex flex-col gap-5">
-          <div className="rounded-3xl bg-forest p-8 text-cream">
-            <Youtube className="h-7 w-7 text-terra" strokeWidth={1.5} />
-            <p className="mt-4 font-display text-xl font-semibold">Goyal Academy on YouTube</p>
-            <p className="mt-2 text-sm leading-relaxed text-cream/60">Concept lessons, motivation and campus moments.</p>
-            <a data-testid="youtube-subscribe-btn" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-terra px-6 py-3 text-sm font-bold text-forest transition-transform duration-300 hover:scale-105">
-              Subscribe <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+          <div data-testid="home-youtube-card" className="overflow-hidden rounded-3xl bg-forest text-cream">
+            {videoId && (
+              <iframe
+                data-testid="home-video-embed"
+                className="aspect-video w-full"
+                src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+                title="Goyal Academy — featured video"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            )}
+            <div className="p-8">
+              {!videoId && <Youtube className="h-7 w-7 text-amber" strokeWidth={1.5} />}
+              <p className={`font-display text-xl font-semibold ${videoId ? "" : "mt-4"}`}>Goyal Academy on YouTube</p>
+              <p className="mt-2 text-sm leading-relaxed text-cream/60">Concept lessons, motivation and campus moments.</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a data-testid="youtube-subscribe-btn" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-terra px-6 py-3 text-sm font-bold text-cream transition-transform duration-300 hover:scale-105">
+                  Subscribe <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                {videos.length > 1 && (
+                  <button data-testid="home-more-videos-btn" onClick={onVideos} className="inline-flex items-center gap-2 rounded-full border border-cream/25 px-6 py-3 text-sm font-bold text-cream transition-colors hover:border-amber hover:text-amber">
+                    All {videos.length} videos
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
           <div className="rounded-3xl border border-forest/10 bg-white p-8">
             <p className="font-display text-lg font-semibold text-forest">Find us everywhere</p>
@@ -435,7 +460,7 @@ export default function Home() {
       <FacultySpotlight />
       <FounderQuote />
       <Testimonials />
-      <SocialWall onGallery={() => setModal(CATEGORIES.find((c) => c.id === "gallery"))} />
+      <SocialWall onGallery={() => setModal(CATEGORIES.find((c) => c.id === "gallery"))} onVideos={() => setModal(CATEGORIES.find((c) => c.id === "videos"))} />
       <EnquirySection />
       <CategoryModal category={modal} onClose={() => setModal(null)} />
     </main>

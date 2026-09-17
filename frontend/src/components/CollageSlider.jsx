@@ -1,28 +1,57 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Lightbox } from "@/components/Photo";
 import { photoUrl } from "@/lib/api";
 import { usePhotos } from "@/hooks/usePhotos";
 
-export const CollageSlider = ({ section = "toppers", className = "" }) => {
+export const CollageSlider = ({ section = "toppers", className = "", interval = 5000 }) => {
   const { photos } = usePhotos(section);
   const ref = useRef(null);
   const [idx, setIdx] = useState(0);
   const [lb, setLb] = useState(null);
-  if (!photos.length) return null;
+  const [paused, setPaused] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const count = photos.length;
 
   const go = (i) => {
-    const n = (i + photos.length) % photos.length;
+    const n = (i + count) % count;
     ref.current?.children[n]?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
     setIdx(n);
   };
+
+  useEffect(() => {
+    if (count < 2 || paused || touched || lb !== null) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      const cur = Math.round(el.scrollLeft / el.clientWidth);
+      const n = (cur + 1) % count;
+      el.children[n]?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+      setIdx(n);
+    }, interval);
+    return () => clearInterval(t);
+  }, [count, paused, touched, lb, interval]);
+
+  if (!count) return null;
+  const stop = () => setTouched(true);
   const onScroll = () => {
     const el = ref.current;
     if (el) setIdx(Math.round(el.scrollLeft / el.clientWidth));
   };
 
   return (
-    <div data-testid={`${section}-slider`} className={`relative ${className}`}>
+    <div
+      data-testid={`${section}-slider`}
+      data-autoplay={count > 1 && !paused && !touched ? "on" : "off"}
+      className={`relative ${className}`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={stop}
+      onPointerDown={stop}
+    >
       <div ref={ref} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-3xl">
         {photos.map((p, i) => (
           <div key={p.id} data-testid={`${section}-slide-${i}`} onClick={() => setLb(i)} className="w-full shrink-0 snap-start cursor-zoom-in">

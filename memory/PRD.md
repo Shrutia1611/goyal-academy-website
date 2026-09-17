@@ -31,6 +31,7 @@ Build a modern, premium, conversion-focused mobile-first website for Goyal Acade
 - Tested by testing_agent: iteration_1.json — backend 19/20 (only Cache-Control stripped by ingress), frontend 100%.
 
 - (later same day) Toppers/Faculty sections are collage-only (no per-person tags). CollageSlider (full-width swipeable, arrows, dots, lightbox) on Home results. Admin 'Links & Videos' tab -> settings collection {facebook, linkedin, videos[]}; GET /api/settings public, PUT /api/admin/settings. Footer/social buttons use settings; Online Videos modal embeds YouTube (youtube-nocookie) from saved links.
+- Slider autoplay (5s, pauses on hover, stops after touch/click, respects reduced-motion, only when in viewport). Home YouTube card embeds first saved video + 'All N videos' button opens Videos modal.
 
 ## Backlog
 - P0: Client uploads photos + pastes Facebook/LinkedIn/YouTube links in /admin > Links & Videos
