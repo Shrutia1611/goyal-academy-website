@@ -10,8 +10,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['Fraunces', 'Georgia', 'serif'],
-        sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -19,10 +19,15 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
-        navy: '#0B1F3A',
-        gold: '#C9A227',
-        cream: '#FBF7EF',
-        charcoal: '#111111',
+        forest: '#2C3E35',
+        terra: '#C85329',
+        cream: '#FDFBF7',
+        surface: '#F3EFEA',
+        charcoal: '#161514',
+        ink: '#161514',
+        dim: '#6E6A66',
+        line: '#E6E1DA',
+        amber: '#E8A838',
         leaf: '#4A6B3C',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',

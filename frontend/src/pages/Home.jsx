@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Mail, CalendarCheck, ArrowUpRight, Quote, ChevronRight, Phone, Instagram, Youtube, ExternalLink } from "lucide-react";
-import { PhotoSlot } from "@/components/PhotoSlot";
+import { PhotoFrame, PhotoGrid } from "@/components/Photo";
+import { usePhotos } from "@/hooks/usePhotos";
 import { Reveal, SectionHeading, GoldDivider } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
 import { EnquiryForm } from "@/components/EnquiryForm";
@@ -59,10 +60,22 @@ const HeroTilt = ({ children }) => {
   );
 };
 
-const Hero = ({ onEnquire }) => (
+const TopperPhoto = ({ name }) => {
+  const { first } = usePhotos("toppers", name);
+  return <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-full" initials={name} alt={name} className="mx-auto w-28 ring-4 ring-surface" testid={`topper-photo-${name.toLowerCase().replace(/\s+/g, "-")}`} />;
+};
+
+const FacultyPhoto = ({ name, ratio = "aspect-[3/4]", rounded = "rounded-3xl", className = "" }) => {
+  const { first } = usePhotos("faculty", name);
+  return <PhotoFrame photo={first} ratio={ratio} rounded={rounded} initials={name} alt={name} className={className} testid={`faculty-photo-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />;
+};
+
+const Hero = ({ onEnquire }) => {
+  const { first: founder } = usePhotos("founder");
+  return (
   <section data-testid="hero-section" className="texture-grain relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-28 lg:pt-44">
-    <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-gold/10 blur-3xl" />
-    <div className="pointer-events-none absolute -left-40 bottom-0 h-[380px] w-[380px] rounded-full bg-navy/5 blur-3xl" />
+    <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-terra/10 blur-3xl" />
+    <div className="pointer-events-none absolute -left-40 bottom-0 h-[380px] w-[380px] rounded-full bg-forest/5 blur-3xl" />
     <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
       <div>
         <motion.p
@@ -70,15 +83,15 @@ const Hero = ({ onEnquire }) => (
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-[#F9F3DF] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-navy"
+          className="inline-flex items-center gap-2 rounded-full border border-terra/40 bg-[#F8EBE3] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-forest"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Admissions Open · Session 2026–27
+          <span className="h-1.5 w-1.5 rounded-full bg-terra" /> Admissions Open · Session 2026–27
         </motion.p>
-        <h1 className="mt-7 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-[4.2rem]">
+        <h1 className="mt-7 font-display text-4xl font-bold leading-[1.08] tracking-tight text-forest sm:text-5xl lg:text-[3.8rem]">
           {HEADLINE.map((l, i) => (
             <span key={i} className="block overflow-hidden pb-1">
               <motion.span
-                className={`block ${l.gold ? "italic text-gold" : ""}`}
+                className={`block ${l.gold ? "italic text-terra" : ""}`}
                 initial={{ y: "115%" }}
                 animate={{ y: 0 }}
                 transition={{ delay: 0.25 + i * 0.13, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
@@ -106,14 +119,14 @@ const Hero = ({ onEnquire }) => (
           <button
             data-testid="hero-enquire-btn"
             onClick={onEnquire}
-            className="flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 text-sm font-bold text-cream shadow-[0_18px_40px_-16px_rgba(11,31,58,0.6)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#071426]"
+            className="flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-cream shadow-[0_18px_40px_-16px_rgba(44,62,53,0.6)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#1E2B25]"
           >
-            <Mail className="h-4 w-4 text-gold" /> Enquire Now
+            <Mail className="h-4 w-4 text-terra" /> Enquire Now
           </button>
           <button
             data-testid="hero-demo-btn"
             onClick={() => openWhatsApp(DEMO_MSG)}
-            className="flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-navy shadow-[0_18px_40px_-16px_rgba(201,162,39,0.7)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#B38F1F]"
+            className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest shadow-[0_18px_40px_-16px_rgba(200,83,41,0.7)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#A9401B]"
           >
             <CalendarCheck className="h-4 w-4" /> Book Free Demo — ₹2,000 / 7 Days
           </button>
@@ -122,7 +135,7 @@ const Hero = ({ onEnquire }) => (
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.25 }}
-          className="mt-8 font-serif text-sm italic text-charcoal/50"
+          className="mt-8 font-display text-sm italic text-charcoal/50"
         >
           "An Investment In Knowledge Pays The Best Interest."
         </motion.p>
@@ -136,42 +149,46 @@ const Hero = ({ onEnquire }) => (
       >
         <HeroTilt>
           <div className="hero-ring" />
-          <PhotoSlot
-            label="Sunny Goyal — Founder & Managing Director"
-            sublabel="Engineer · Entrepreneur · Educationist"
+          <PhotoFrame
+            photo={founder}
+            priority
             ratio="aspect-[4/5]"
-            className="shadow-[0_40px_90px_-40px_rgba(11,31,58,0.55)]"
+            label="Sunny Goyal — Founder & Managing Director"
+            alt="Sunny Goyal — Founder & Managing Director"
+            className="shadow-[0_40px_90px_-40px_rgba(44,62,53,0.55)]"
+            testid="hero-founder-photo"
           />
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.7 }}
-            className="absolute -left-5 top-8 rounded-2xl border border-gold/30 bg-cream/80 px-4 py-2.5 shadow-lg backdrop-blur-md"
+            className="absolute -left-5 top-8 rounded-2xl border border-terra/30 bg-cream/80 px-4 py-2.5 shadow-lg backdrop-blur-md"
           >
-            <p className="font-serif text-lg font-bold text-navy">7:1</p>
+            <p className="font-display text-lg font-bold text-forest">7:1</p>
             <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-charcoal/55">Student–Faculty</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.35, duration: 0.7 }}
-            className="absolute -right-4 bottom-10 rounded-2xl border border-gold/30 bg-cream/80 px-4 py-2.5 shadow-lg backdrop-blur-md"
+            className="absolute -right-4 bottom-10 rounded-2xl border border-terra/30 bg-cream/80 px-4 py-2.5 shadow-lg backdrop-blur-md"
           >
-            <p className="font-serif text-lg font-bold text-navy">MPPSC 2019</p>
+            <p className="font-display text-lg font-bold text-forest">MPPSC 2019</p>
             <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-charcoal/55">Prelims & Mains Cleared</p>
           </motion.div>
         </HeroTilt>
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 const StatsStrip = () => (
-  <section data-testid="stats-strip" className="bg-navy py-14">
+  <section data-testid="stats-strip" className="bg-forest py-14">
     <div className="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-5 sm:px-8 lg:grid-cols-4">
       {STATS.map((s, i) => (
         <Reveal key={s.label} delay={i * 0.1} className="text-center">
-          <p data-testid={`stat-value-${i}`} className="font-serif text-4xl font-bold text-gold sm:text-5xl">
+          <p data-testid={`stat-value-${i}`} className="font-display text-4xl font-bold text-terra sm:text-5xl">
             {s.count ? <Counter to={parseInt(s.value, 10)} suffix={s.suffix || ""} /> : s.value}
           </p>
           <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-cream/60">{s.label}</p>
@@ -194,16 +211,16 @@ const CategoryGrid = ({ onOpen }) => (
           <button
             data-testid={`category-tile-${c.id}`}
             onClick={() => onOpen(c)}
-            className="group flex min-h-[132px] w-full items-start gap-4 rounded-2xl border border-navy/10 bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-[0_24px_50px_-24px_rgba(11,31,58,0.35)]"
+            className="group flex min-h-[132px] w-full items-start gap-4 rounded-2xl border border-forest/10 bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/50 hover:shadow-[0_24px_50px_-24px_rgba(44,62,53,0.35)]"
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F4EFE3] transition-colors duration-300 group-hover:bg-navy">
-              <c.icon className="h-5 w-5 text-navy transition-colors duration-300 group-hover:text-gold" strokeWidth={1.7} />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3EFEA] transition-colors duration-300 group-hover:bg-forest">
+              <c.icon className="h-5 w-5 text-forest transition-colors duration-300 group-hover:text-terra" strokeWidth={1.7} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-serif text-base font-semibold leading-snug text-navy">{c.title}</p>
+              <p className="font-display text-base font-semibold leading-snug text-forest">{c.title}</p>
               <p className="mt-1 text-xs leading-relaxed text-charcoal/55">{c.desc}</p>
             </div>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-charcoal/25 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-gold" />
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-charcoal/25 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-terra" />
           </button>
         </Reveal>
       ))}
@@ -214,24 +231,24 @@ const CategoryGrid = ({ onOpen }) => (
 const ResultsSnapshot = ({ onViewAll }) => {
   const top10 = RESULTS_10.slice(0, 6);
   return (
-    <section data-testid="results-snapshot" id="results" className="bg-[#F4EFE3] py-24">
+    <section data-testid="results-snapshot" id="results" className="bg-[#F3EFEA] py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading align="left" eyebrow="Results & Achievements" title="Class 10th & 12th — Class of 2025" sub="Real students. Real scores. Congratulations to the batch that made us proud." />
-          <button data-testid="results-view-all-btn" onClick={onViewAll} className="group flex items-center gap-2 rounded-full border border-navy/20 px-6 py-3 text-sm font-bold text-navy transition-all duration-300 hover:border-gold hover:bg-navy hover:text-gold">
+          <button data-testid="results-view-all-btn" onClick={onViewAll} className="group flex items-center gap-2 rounded-full border border-forest/20 px-6 py-3 text-sm font-bold text-forest transition-all duration-300 hover:border-terra hover:bg-forest hover:text-terra">
             View Full Results <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
         <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
           {RESULTS_12.map((r, i) => (
             <Reveal key={r.name} delay={i * 0.1} className="w-[280px] shrink-0 snap-start">
-              <div data-testid={`topper-card-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="rounded-3xl border border-gold/30 bg-white p-6 text-center shadow-[0_24px_60px_-35px_rgba(11,31,58,0.4)] transition-transform duration-300 hover:scale-[1.03]">
-                <PhotoSlot label={`${r.name} — Class 12th`} ratio="aspect-square" className="rounded-full" />
-                <p className="mt-5 font-serif text-xl font-semibold text-navy">{r.name}</p>
-                <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Class 12th · Highest {r.highest}</p>
+              <div data-testid={`topper-card-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="rounded-3xl border border-terra/30 bg-white p-6 text-center shadow-[0_24px_60px_-35px_rgba(44,62,53,0.4)] transition-transform duration-300 hover:scale-[1.03]">
+                <TopperPhoto name={r.name} />
+                <p className="mt-5 font-display text-xl font-semibold text-forest">{r.name}</p>
+                <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-terra">Class 12th · Highest {r.highest}</p>
                 <div className="mt-4 flex flex-wrap justify-center gap-1.5">
                   {r.scores.map(([s, m]) => (
-                    <span key={s} className="rounded-full bg-[#F4EFE3] px-3 py-1 text-[11px] font-semibold text-charcoal/70">{s} {m}</span>
+                    <span key={s} className="rounded-full bg-[#F3EFEA] px-3 py-1 text-[11px] font-semibold text-charcoal/70">{s} {m}</span>
                   ))}
                 </div>
               </div>
@@ -239,12 +256,12 @@ const ResultsSnapshot = ({ onViewAll }) => {
           ))}
           {top10.map(([name, score], i) => (
             <Reveal key={name} delay={0.3 + i * 0.06} className="w-[220px] shrink-0 snap-start">
-              <div className="flex h-full flex-col justify-between rounded-3xl border border-navy/10 bg-white p-6 transition-transform duration-300 hover:scale-[1.03]">
+              <div className="flex h-full flex-col justify-between rounded-3xl border border-forest/10 bg-white p-6 transition-transform duration-300 hover:scale-[1.03]">
                 <div>
-                  <p className="font-serif text-lg font-semibold text-navy">{name}</p>
+                  <p className="font-display text-lg font-semibold text-forest">{name}</p>
                   <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.15em] text-charcoal/45">Class 10th · 2025</p>
                 </div>
-                <p className="mt-6 font-serif text-2xl font-bold text-gold">{score}</p>
+                <p className="mt-6 font-display text-2xl font-bold text-terra">{score}</p>
               </div>
             </Reveal>
           ))}
@@ -260,10 +277,10 @@ const Reasons = () => (
     <div className="mt-14 grid gap-x-14 gap-y-10 md:grid-cols-2">
       {REASONS.map((r, i) => (
         <Reveal key={r.title} delay={(i % 2) * 0.1}>
-          <div data-testid={`reason-${i + 1}`} className="group flex gap-6 border-b border-navy/10 pb-8">
-            <span className="font-serif text-3xl font-semibold text-gold/70 transition-colors duration-300 group-hover:text-gold">{String(i + 1).padStart(2, "0")}</span>
+          <div data-testid={`reason-${i + 1}`} className="group flex gap-6 border-b border-forest/10 pb-8">
+            <span className="font-display text-3xl font-semibold text-terra/70 transition-colors duration-300 group-hover:text-terra">{String(i + 1).padStart(2, "0")}</span>
             <div>
-              <h3 className="font-serif text-xl font-semibold text-navy">{r.title}</h3>
+              <h3 className="font-display text-xl font-semibold text-forest">{r.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{r.desc}</p>
             </div>
           </div>
@@ -274,16 +291,16 @@ const Reasons = () => (
 );
 
 const FacultySpotlight = () => (
-  <section data-testid="faculty-spotlight" className="bg-navy py-24 text-cream">
+  <section data-testid="faculty-spotlight" className="bg-forest py-24 text-cream">
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
       <SectionHeading light eyebrow="Faculty Spotlight" title="The Mentors Behind the Results" sub="Experienced. Dedicated. Inspiring — teachers who teach with their hearts." />
       <div className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
         {FACULTY.map((f, i) => (
           <Reveal key={f.name} delay={i * 0.07} className="w-[240px] shrink-0 snap-start">
             <div data-testid={`spotlight-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="group">
-              <PhotoSlot label={f.name} ratio="aspect-[3/4]" className="transition-transform duration-500 group-hover:scale-[1.02]" />
-              <p className="mt-4 font-serif text-lg font-semibold">{f.name}</p>
-              <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.15em] text-gold">{f.role}</p>
+              <FacultyPhoto name={f.name} className="transition-transform duration-500 group-hover:scale-[1.02]" />
+              <p className="mt-4 font-display text-lg font-semibold">{f.name}</p>
+              <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.15em] text-terra">{f.role}</p>
             </div>
           </Reveal>
         ))}
@@ -296,8 +313,8 @@ const FounderQuote = () => (
   <section data-testid="founder-quote" className="texture-grain py-28">
     <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
       <Reveal>
-        <Quote className="mx-auto h-8 w-8 text-gold" strokeWidth={1.4} />
-        <blockquote className="mt-8 font-serif text-2xl font-medium italic leading-[1.4] text-navy sm:text-3xl lg:text-4xl">
+        <Quote className="mx-auto h-8 w-8 text-terra" strokeWidth={1.4} />
+        <blockquote className="mt-8 font-display text-2xl font-medium italic leading-[1.4] text-forest sm:text-3xl lg:text-4xl">
           "{QUOTES.founder}"
         </blockquote>
         <GoldDivider className="mt-10" />
@@ -312,55 +329,63 @@ const Testimonials = () => (
     <SectionHeading eyebrow="Testimonials" title="Words That Keep Us Going" />
     <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
       <Reveal>
-        <div data-testid="testimonial-card-1" className="h-full rounded-3xl border border-gold/30 bg-white p-8 shadow-[0_24px_60px_-40px_rgba(11,31,58,0.4)]">
-          <Quote className="h-6 w-6 text-gold" strokeWidth={1.5} />
-          <p className="mt-5 font-serif text-lg italic leading-relaxed text-navy">"{QUOTES.testimonial}"</p>
+        <div data-testid="testimonial-card-1" className="h-full rounded-3xl border border-terra/30 bg-white p-8 shadow-[0_24px_60px_-40px_rgba(44,62,53,0.4)]">
+          <Quote className="h-6 w-6 text-terra" strokeWidth={1.5} />
+          <p className="mt-5 font-display text-lg italic leading-relaxed text-forest">"{QUOTES.testimonial}"</p>
           <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-charcoal/50">Parent of Tanishk — Student</p>
         </div>
       </Reveal>
       <Reveal delay={0.12}>
-        <div data-testid="testimonial-card-2" className="flex h-full flex-col justify-center rounded-3xl bg-navy p-8 text-cream">
-          <p className="font-serif text-lg italic leading-relaxed text-cream/90">"{QUOTES.testimonialNote}"</p>
+        <div data-testid="testimonial-card-2" className="flex h-full flex-col justify-center rounded-3xl bg-forest p-8 text-cream">
+          <p className="font-display text-lg italic leading-relaxed text-cream/90">"{QUOTES.testimonialNote}"</p>
           <GoldDivider className="mt-8 w-24" />
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-gold">The Goyal Academy Belief</p>
+          <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-terra">The Goyal Academy Belief</p>
         </div>
       </Reveal>
     </div>
   </section>
 );
 
-export const SocialWall = () => (
-  <section data-testid="social-wall" className="bg-[#F4EFE3] py-24">
+export const SocialWall = ({ onGallery }) => {
+  const { photos } = usePhotos("gallery");
+  const [local, setLocal] = useState(null);
+  const openGallery = onGallery || (() => setLocal(CATEGORIES.find((c) => c.id === "gallery")));
+  return (
+  <section data-testid="social-wall" id="gallery" className="bg-surface py-24">
+    {!onGallery && <CategoryModal category={local} onClose={() => setLocal(null)} />}
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
-      <SectionHeading eyebrow="Social Wall" title="Life at Goyal Academy" sub="Classrooms, celebrations, results and everything in between — follow the journey." />
+      <SectionHeading eyebrow="Photo Gallery" title="Life at Goyal Academy" sub="Classrooms, celebrations, results and everything in between — follow the journey." />
       <div className="mt-14 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {["Classroom", "Toppers", "Festivals", "Campus", "Motivation", "Community"].map((l) => (
-              <PhotoSlot key={l} label={`${l} — Instagram post`} ratio="aspect-square" icon={Instagram} />
-            ))}
+          <PhotoGrid photos={photos} limit={6} emptyLabel="Campus photographs arriving soon" testid="home-gallery-grid" />
+          <div className="mt-6 flex flex-wrap gap-3">
+            {photos.length > 0 && (
+              <button data-testid="gallery-view-all-btn" onClick={openGallery} className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#1E2B25]">
+                View Full Gallery · {photos.length} photos <ArrowUpRight className="h-4 w-4 text-amber" />
+              </button>
+            )}
+            <a
+              data-testid="instagram-follow-btn"
+              href={BRAND.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-forest/20 px-6 py-3 text-sm font-bold text-forest transition-all duration-300 hover:border-terra hover:text-terra"
+            >
+              <Instagram className="h-4 w-4" /> Follow — {BRAND.instagramHandle}
+            </a>
           </div>
-          <a
-            data-testid="instagram-follow-btn"
-            href={BRAND.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#071426]"
-          >
-            <Instagram className="h-4 w-4 text-gold" /> Follow Us — {BRAND.instagramHandle}
-          </a>
         </div>
         <div className="flex flex-col gap-5">
-          <div className="rounded-3xl bg-navy p-8 text-cream">
-            <Youtube className="h-7 w-7 text-gold" strokeWidth={1.5} />
-            <p className="mt-4 font-serif text-xl font-semibold">Goyal Academy on YouTube</p>
+          <div className="rounded-3xl bg-forest p-8 text-cream">
+            <Youtube className="h-7 w-7 text-terra" strokeWidth={1.5} />
+            <p className="mt-4 font-display text-xl font-semibold">Goyal Academy on YouTube</p>
             <p className="mt-2 text-sm leading-relaxed text-cream/60">Concept lessons, motivation and campus moments.</p>
-            <a data-testid="youtube-subscribe-btn" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-bold text-navy transition-transform duration-300 hover:scale-105">
+            <a data-testid="youtube-subscribe-btn" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-terra px-6 py-3 text-sm font-bold text-forest transition-transform duration-300 hover:scale-105">
               Subscribe <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
-          <div className="rounded-3xl border border-navy/10 bg-white p-8">
-            <p className="font-serif text-lg font-semibold text-navy">Find us everywhere</p>
+          <div className="rounded-3xl border border-forest/10 bg-white p-8">
+            <p className="font-display text-lg font-semibold text-forest">Find us everywhere</p>
             <p className="mt-1.5 text-sm text-charcoal/60">Facebook & LinkedIn — links go live soon.</p>
             <div className="mt-5"><SocialIcons light={false} /></div>
           </div>
@@ -368,7 +393,8 @@ export const SocialWall = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 const EnquirySection = () => (
   <section data-testid="enquiry-section" id="enquiry" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
@@ -377,8 +403,8 @@ const EnquirySection = () => (
         <SectionHeading align="left" eyebrow="Enquire Now" title="Thirty Seconds Today. A Stronger Tomorrow." sub="Fill the form — it opens WhatsApp with your enquiry pre-typed. Just tap Send, and our team takes it from there." />
         <div className="mt-8 space-y-3">
           {BRAND.phones.map((p) => (
-            <a key={p} data-testid={`enquiry-phone-${p}`} href={`tel:+91${p}`} className="flex w-fit items-center gap-3 text-sm font-semibold text-navy transition-colors hover:text-gold">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40"><Phone className="h-4 w-4 text-gold" /></span>
+            <a key={p} data-testid={`enquiry-phone-${p}`} href={`tel:+91${p}`} className="flex w-fit items-center gap-3 text-sm font-semibold text-forest transition-colors hover:text-terra">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-terra/40"><Phone className="h-4 w-4 text-terra" /></span>
               +91 {p.slice(0, 5)} {p.slice(5)}
             </a>
           ))}
@@ -407,7 +433,7 @@ export default function Home() {
       <FacultySpotlight />
       <FounderQuote />
       <Testimonials />
-      <SocialWall />
+      <SocialWall onGallery={() => setModal(CATEGORIES.find((c) => c.id === "gallery"))} />
       <EnquirySection />
       <CategoryModal category={modal} onClose={() => setModal(null)} />
     </main>

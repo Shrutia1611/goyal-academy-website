@@ -1,130 +1,124 @@
 {
-  "project_name": "Goyal Academy",
-  "app_type": "marketing_site",
-  "theme": "Light Editorial Luxury (Cream & Navy with Deep Gold)",
-  "design_archetype": "Luxury Editorial Academic & High-Contrast Polish",
-  "colors": {
-    "primary": "#0B1F3A",
-    "primary_hover": "#071426",
-    "accent_gold": "#C9A227",
-    "accent_gold_hover": "#B38F1F",
-    "accent_gold_light": "#F9F3DF",
-    "background": "#FBF7EF",
-    "background_card": "#FFFFFF",
-    "background_alt": "#F4EFE3",
-    "charcoal": "#111111",
-    "text_muted": "#555555",
-    "accent_green": "#4A6B3C",
-    "border_gold": "rgba(201, 162, 39, 0.3)",
-    "border_subtle": "rgba(11, 31, 58, 0.1)"
+  "project_info": {
+    "name": "Goyal Academy",
+    "location": "Indore, Madhya Pradesh, India",
+    "app_type": "marketing_site_and_admin_dashboard",
+    "target_audience": "Students (IIT-JEE, NEET, Commerce, 8th-12th Foundation), Parents, Educators"
   },
-  "typography": {
-    "heading_font": "Fraunces, serif",
-    "body_font": "Manrope, sans-serif",
-    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700;800&display=swap",
-    "hierarchy": {
-      "h1": "text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight leading-[1.1]",
-      "h2": "text-2xl sm:text-3xl lg:text-4xl font-serif font-semibold tracking-tight leading-[1.2]",
-      "h3": "text-xl sm:text-2xl font-serif font-medium leading-snug",
-      "h4": "text-lg sm:text-xl font-sans font-semibold",
-      "body": "text-base font-sans leading-relaxed text-[#111111]/90",
-      "small": "text-sm font-sans text-muted-foreground",
-      "label_eyebrow": "text-xs font-sans uppercase tracking-[0.25em] font-bold text-[#C9A227]"
-    }
-  },
-  "visual_enhancers": {
-    "border_style": "1px solid rgba(201, 162, 39, 0.25)",
-    "photo_slots": "Elegant navy (#0B1F3A) or gold-bordered framed slots with clear text labels & icon badges (no AI fake photos)",
-    "dividers": "Subtle gold line dividers with diamond ornament centerpieces",
-    "hero_ring": "Glowing animated gold ring around founder photo slot in hero section",
-    "marquee": "Slow editorial text marquee drifting softly with low-contrast gold accent text",
-    "numbered_chapters": "Manifesto style 01 to 10 indices with serif numbers in muted gold"
-  },
-  "motion": {
-    "smooth_scroll": "Lenis smooth scrolling active globally",
-    "scroll_reveal": "Framer motion fade-up on scroll for sections",
-    "hero_tilt": "3D tilt/parallax effect on hero photo card",
-    "headline_reveal": "Kinetic line-by-line masked headline reveal",
-    "hover_effects": "Cards scale 1.02 to 1.05 with gold glow box-shadow transition"
-  },
-  "media_placeholders": {
-    "instruction": "Use elegant styled SVG/CSS labeled placeholder frames with Navy/Gold borders, subtle gradients, and clean icon indicators as requested by user choices.",
-    "founder_slot": "Founder & Managing Director - Sunny Goyal (NIT Alumnus, MPPSC Educator)",
-    "co_founder_slot": "Co-Founder & Academic Director",
-    "campus_slots": "Campus Location Photos (Navlakha, Vijay Nagar, Geeta Bhawan, Old Palasia)",
-    "faculty_slots": "Faculty Subject Experts (Quantitative Aptitude, Verbal Ability, LRDI, GK/Current Affairs)"
-  },
-  "3d_libraries": {
-    "library": "Framer Motion 3D tilt & CSS 3D perspective transform",
-    "steps": [
-      "Wrap hero image frame in mouse-move listener for dynamic 3D tilt (rotateX, rotateY)",
-      "Apply backdrop blur glassmorphism behind floating gold badges",
-      "Use smooth spring physics for natural recoil"
+  "color_system": {
+    "theme_archetype": "Architectural Warmth & Modern Editorial",
+    "palette": {
+      "background_light": "#FDFBF7",
+      "surface_light": "#F3EFEA",
+      "surface_card": "#FFFFFF",
+      "primary_accent": "#C85329",
+      "primary_accent_hover": "#A9401B",
+      "secondary_forest": "#2C3E35",
+      "highlight_amber": "#E8A838",
+      "text_main": "#161514",
+      "text_muted": "#6E6A66",
+      "border_subtle": "#E6E1DA",
+      "border_active": "#C85329"
+    },
+    "tailwind_config_tokens": {
+      "colors": {
+        "academy": {
+          "bg": "#FDFBF7",
+          "surface": "#F3EFEA",
+          "card": "#FFFFFF",
+          "terracotta": "#C85329",
+          "terracotta-dark": "#A9401B",
+          "forest": "#2C3E35",
+          "amber": "#E8A838",
+          "ink": "#161514",
+          "muted": "#6E6A66",
+          "border": "#E6E1DA"
+        }
+      }
+    },
+    "rules": [
+      "No generic dark blue + gold gradients.",
+      "No purple/indigo tech-gradient slop.",
+      "Use high-contrast terracotta for primary conversion CTAs.",
+      "Ensure all card text meets APCA high-contrast standards on warm white background."
     ]
   },
-  "pages": {
-    "home": {
-      "sections": [
-        "Sticky Condensing Navbar with Logo, Nav Links (Home, Explore Courses, About Us, Visit Us), Call Button (+91 97111 77809), and Gold WhatsApp CTA Button",
-        "Kinetic Hero Section with masked line-by-line headline reveal, sub-headline, double CTA buttons (Book Free Demo, Explore 17 Courses), and Founder Photo Slot with Glowing Gold Ring",
-        "Animated Live Stats Banner (99.4% Selection Rate, 1,400+ IIM & Central Uni Admits, 17 Specialized Programs, 4 Indore Campuses)",
-        "17 Clickable Category Tiles Grid with course badges, short description, and Quick Details button opening detail modal",
-        "Results & Top Rankers Carousel (AIR 12 IPMAT, AIR 27 CUET, AIR 45 NPAT with percentile badges)",
-        "10 Reasons Why Goyal Academy (Numbered manifesto style 01-10 with gold indices)",
-        "Faculty Spotlight & Founder's Pull-Quote Message from Sunny Goyal",
-        "Student & Parent Testimonials Carousel / Grid with verification tags",
-        "Social Wall (Instagram branded photo grid slots + YouTube lecture spotlight)",
-        "Enquiry Form (Name, Phone, Target Exam, Preferred Campus, Grade, Message) with database saving + WhatsApp wa.me redirect link generation",
-        "Luxury Editorial Footer with 4 Campuses, Quick Links, Exam Guides, Social Handles, Copyright"
-      ]
-    },
-    "menu_explore": {
-      "sections": [
-        "Page Header with Category Filter Tabs (All, Management Entrance, CUET UG, Board & Foundation, Special Batches)",
-        "17 Detailed Masonry Course Cards opening full Modal/Drawer on click",
-        "Course Modal Details: Fee Structure Table, Batch Timings (Morning/Evening/Weekend), Eligibility Criteria, Detailed Syllabus Breakdown, T&C, Direct Download Links for Notes/Mocks",
-        "Comprehensive Exam Comparison Table (IPMAT vs NPAT vs SET vs CUET): Colleges, Exam Pattern, Difficulty, Marking Scheme, Selection Strategy",
-        "Career Guide Accordion (Stream Selection after 10th/12th, Career Paths in IPM/Management vs Law vs Commerce)",
-        "Notes & Test Drive Direct Download / Access Section"
-      ]
-    },
-    "about_us": {
-      "sections": [
-        "Founder Story Hero: Sunny Goyal's Journey, NIT Alumnus & MPPSC Coaching Mentor background with trust badges",
-        "Co-Founder & Executive Leadership Profile",
-        "Academy Vision, Mission & Core Values (Editorial numbered manifesto layout)",
-        "Milestones Timeline (2012 to 2026 growth story in Indore)",
-        "Full Faculty Spotlight Grid (Subject Specialists with qualification tags and alma mater)",
-        "Goyal Academy USPs & Social Responsibility (Free Super-30 Scholarship for underprivileged Indore students)"
-      ]
-    },
-    "visit_us": {
-      "sections": [
-        "Admissions Open 2026-27 Floating Announcement Banner",
-        "4 Campus Cards (Navlakha Head Office, Vijay Nagar Center, Geeta Bhawan Center, Old Palasia Center) with complete addresses, phone numbers, landmark notes, Google Maps navigation links",
-        "Direct Contact Block with Click-to-Call (+91 97111 77809) & Direct WhatsApp Chat",
-        "PTM (Parent-Teacher Meeting) Appointment Booking WhatsApp CTA",
-        "Interactive Campus Tour / Slot Booking Form"
-      ]
+  "typography": {
+    "font_family_heading": "'Plus Jakarta Sans', sans-serif",
+    "font_family_body": "'DM Sans', sans-serif",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+    "rules": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-academy-ink leading-[1.1]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-academy-ink",
+      "h3": "text-xl sm:text-2xl font-semibold text-academy-ink",
+      "body": "text-base leading-relaxed text-academy-muted font-normal",
+      "label": "text-xs font-bold tracking-[0.18em] uppercase text-academy-terracotta"
     }
   },
+  "image_treatment_and_empty_states": {
+    "photo_framing_rules": [
+      "Use smooth rounded corners (rounded-2xl or rounded-3xl).",
+      "Add 1px subtle warm border (border-academy-border) and soft ambient shadow (shadow-sm hover:shadow-xl transition-all duration-300).",
+      "Implement object-cover for portrait and gallery grids.",
+      "Photos must include hover zoom effects (group-hover:scale-105 transition-transform duration-500)."
+    ],
+    "empty_state_rules": [
+      "STRICT: NEVER display empty dashed-line boxes or 'Upload Photo Here' placeholder boxes on the public site.",
+      "If no photo uploaded by admin, render a sleek default high-quality curated academy photo or an elegant editorial icon badge.",
+      "On the admin upload manager, provide clear upload/drag-drop zones with image preview, crop hint, and reorder controls."
+    ]
+  },
+  "key_sections_and_photo_spaces": {
+    "photo_gallery": {
+      "description": "Masonry/Responsive grid with lightbox, category filters, and expand option for infinite photos.",
+      "min_photo_slots": 8,
+      "features": ["Category filter pills (Campus, Classroom, Events, Celebrations)", "Full-screen Lightbox viewer", "Admin photo manager sync"]
+    },
+    "social_work": {
+      "description": "Dedicated community outreach section featuring social impact, charity drives, and tree planting photos.",
+      "min_photo_slots": 4,
+      "layout": "Asymmetric multi-photo gallery grid with impact metrics (e.g., 500+ Students Mentored, Free Coaching Drive)"
+    },
+    "fee_structure": {
+      "description": "Modal feature combining detailed fee comparison text table + space to upload 1-2 official Fee Chart images.",
+      "components": ["Interactive fee tier calculator/table", "Image zoom viewer for uploaded official fee structure chart", "Download PDF brochure action"]
+    },
+    "vision_and_director_message": {
+      "description": "Editorial layout featuring Director's narrative, vision statement, and 2-3 portrait/campus photo spaces.",
+      "min_photo_slots": 3,
+      "layout": "Director portrait alongside framed campus moment photos and stylized quote block"
+    },
+    "teachers_and_faculty": {
+      "description": "Spotlight cards for key subject faculties with qualification badges, experience, and high-res faculty portraits.",
+      "min_photo_slots": 6,
+      "card_style": "Warm cards with hover state, subjects taught, quote, and photo frame"
+    },
+    "results_and_toppers": {
+      "description": "Topper showcase grid displaying student rank, exam clear (JEE Advanced, NEET, Board 98%+), test series badge, and photo.",
+      "min_photo_slots": 6
+    }
+  },
+  "pages": {
+    "home": "Kinetic Hero (headline + founder portrait), Editorial Marquee, Key Stats (15+ Yrs, 5000+ Alumni), Toppers Carousel/Grid, 17 Category Preview Grid, Enquiry Section, WhatsApp Quick Action.",
+    "menu_explore": "Comprehensive 17 category tiles (Fee Structure, Batch Timings, Career Guide, Test Series, Classroom Rules, Scholarship Test, Facilities, Hostel Assist, etc.) with dynamic interactive content modals.",
+    "about_us": "Academy History, Director's Message (2-3 photos), Core Philosophy, Faculty Showcase, Social Work & Community Impact section.",
+    "visit_us": "4 Indore Campus Locations cards with Google Maps embed, transport guidance, inquiry desk timing, direct call button.",
+    "admin": "Private route (/admin) with password auth, enquiries management table, and photo manager per section (Gallery, Social Work, Faculty, Director, Fee Chart) with drag & drop, delete, and reorder."
+  },
+  "curated_image_urls": {
+    "hero_director": "https://images.unsplash.com/photo-1659985281435-d8d3ea55b55c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBzdHVkZW50cyUyMHN0dWR5aW5nJTIwYWNhZGVteSUyMGdyYWR1YXRpb258ZW58MHx8fHwxNzg5NjUzNDY5fDA&ixlib=rb-4.1.0&q=85",
+    "students_group": "https://images.unsplash.com/photo-1686624386665-4cd01b96d0f6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBzdHVkZW50cyUyMHN0dWR5aW5nJTIwYWNhZGVteSUyMGdyYWR1YXRpb258ZW58MHx8fHwxNzg5NjUzNDY5fDA&ixlib=rb-4.1.0&q=85",
+    "classroom": "https://images.unsplash.com/photo-1629306262232-1f854b4b0b13?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjBzdHVkZW50cyUyMHN0dWR5aW5nJTIwYWNhZGVteSUyMGdyYWR1YXRpb258ZW58MHx8fHwxNzg5NjUzNDY5fDA&ixlib=rb-4.1.0&q=85",
+    "lecture_interaction": "https://images.pexels.com/photos/37795359/pexels-photo-37795359.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "graduation": "https://images.pexels.com/photos/7713175/pexels-photo-7713175.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "social_work_1": "https://images.unsplash.com/photo-1524069290683-0457abfe42c3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBjb21tdW5pdHklMjBzZXJ2aWNlJTIwc29jaWFsJTIwd29yayUyMGVkdWNhdGlvbnxlbnwwfHx8fDE3ODk2NTM0Nzh8MA&ixlib=rb-4.1.0&q=85",
+    "social_work_2": "https://images.unsplash.com/photo-1569173675610-42c361a86e37?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBjb21tdW5pdHklMjBzZXJ2aWNlJTIwc29jaWFsJTIwd29yayUyMGVkdWNhdGlvbnxlbnwwfHx8fDE3ODk2NTM0Nzh8MA&ixlib=rb-4.1.0&q=85",
+    "social_work_3": "https://images.unsplash.com/photo-1542810634-71277d95dcbb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBjb21tdW5pdHklMjBzZXJ2aWNlJTIwc29jaWFsJTIwd29yayUyMGVkdWNhdGlvbnxlbnwwfHx8fDE3ODk2NTM0Nzh8MA&ixlib=rb-4.1.0&q=85"
+  },
   "instructions_to_main_agent": [
-    "Ensure the website feels hand-crafted by a luxury design studio. Avoid generic AI SaaS card grids.",
-    "Use background `#FBF7EF` with Navy Blue `#0B1F3A` headers and Deep Gold `#C9A227` accents.",
-    "All headings MUST use `Fraunces` font, and body text MUST use `Manrope` font.",
-    "Navigation bar MUST condense on scroll and remain sticky with `z-50` backdrop-blur.",
-    "Enquiry form MUST save submitted data to backend database AND redirect to `https://wa.me/919711177809` with formatted query details.",
-    "The 17 category tiles MUST be interactive and open modals with full details (Fee tables, Timings, T&C, Syllabus).",
-    "All interactive elements (buttons, inputs, tabs, modal triggers, links) MUST contain proper `data-testid` attributes (kebab-case).",
-    "Respect responsive mobile-first layouts and touch target sizes."
-  ],
-  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
-    "data_testid_requirement": "All interactive elements (buttons, inputs, links, tabs, modals) MUST include data-testid attributes.",
-    "no_transparent_overlays": "Never use pure transparent backgrounds on sticky navbars or modals. Always backdrop-blur and background opacity.",
-    "font_policy": "Fraunces for Headings, Manrope for Body.",
-    "photo_placeholder_policy": "Do not generate fake unbranded stock photos. Use custom styled framed slot components with Navy Blue & Gold borders and descriptive labels."
-  }
-},
-  overwrite: true,
-  path: "/app/design_guidelines.json"
+    "Ensure all interactive buttons, card triggers, form fields, and navigation links contain data-testid attributes (e.g., data-testid='enquiry-submit-btn').",
+    "Implement smooth scrolling using Lenis and Framer Motion micro-interactions.",
+    "Keep navbar header visible with glassmorphism blur and explicit non-transparent background.",
+    "Ensure /admin page is fully styled using the same warm editorial tokens but calmer layout."
+  ]
 }

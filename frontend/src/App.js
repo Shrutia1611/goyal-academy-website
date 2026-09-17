@@ -8,6 +8,7 @@ import Home from "@/pages/Home";
 import Explore from "@/pages/Explore";
 import About from "@/pages/About";
 import Visit from "@/pages/Visit";
+import Admin from "@/pages/Admin";
 
 const ScrollManager = () => {
   const { pathname } = useLocation();
@@ -30,22 +31,31 @@ const LenisRoot = ({ children }) => {
   return children;
 };
 
+const Shell = () => {
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith("/admin");
+  return (
+    <div className="min-h-screen bg-cream">
+      {!isAdmin && <Navbar />}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/explore" element={<Explore />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/visit" element={<Visit />} />
+        <Route path="/admin" element={<Admin />} />
+      </Routes>
+      {!isAdmin && <Footer />}
+    </div>
+  );
+};
+
 function App() {
   return (
     <BrowserRouter>
       <LenisRoot>
         <ScrollManager />
-        <div className="min-h-screen bg-cream">
-          <Navbar />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/explore" element={<Explore />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/visit" element={<Visit />} />
-          </Routes>
-          <Footer />
-        </div>
-        <Toaster position="bottom-center" toastOptions={{ style: { background: "#0B1F3A", color: "#FBF7EF", border: "1px solid rgba(201,162,39,0.4)" } }} />
+        <Shell />
+        <Toaster position="bottom-center" toastOptions={{ style: { background: "#2C3E35", color: "#FDFBF7", border: "1px solid rgba(200,83,41,0.4)" } }} />
       </LenisRoot>
     </BrowserRouter>
   );

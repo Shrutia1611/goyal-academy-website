@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { ChevronDown, MessageCircle, Phone, Star, ExternalLink, HeartHandshake, CalendarCheck } from "lucide-react";
-import { PhotoSlot } from "@/components/PhotoSlot";
+import { ChevronDown, MessageCircle, Phone, Star, ExternalLink, HeartHandshake, CalendarCheck, ZoomIn } from "lucide-react";
+import { PhotoFrame, PhotoGrid, Lightbox } from "@/components/Photo";
+import { VisionPhotos } from "@/components/VisionPhotos";
+import { usePhotos } from "@/hooks/usePhotos";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { GoldDivider } from "@/components/Reveal";
 import {
@@ -11,20 +13,20 @@ import {
 import { openWhatsApp, PTM_MSG, DEMO_MSG, notesMessage } from "@/lib/site";
 
 const Stars = ({ n }) => (
-  <span className="whitespace-nowrap text-gold" aria-label={n === 0 ? "Not applicable" : `${n} out of 3`}>
+  <span className="whitespace-nowrap text-amber" aria-label={n === 0 ? "Not applicable" : `${n} out of 3`}>
     {n === 0 ? <span className="text-charcoal/30">–</span> : "★".repeat(n) + "☆".repeat(3 - n)}
   </span>
 );
 
 const Table = ({ head, children }) => (
-  <div className="overflow-x-auto rounded-xl border border-navy/10">
+  <div className="overflow-x-auto rounded-xl border border-forest/10">
     <table className="w-full min-w-[560px] text-left text-sm">
       <thead>
-        <tr className="bg-navy text-cream">
+        <tr className="bg-forest text-cream">
           {head.map((h) => <th key={h} className="px-4 py-3 text-xs font-bold uppercase tracking-[0.12em]">{h}</th>)}
         </tr>
       </thead>
-      <tbody className="[&_tr:nth-child(even)]:bg-[#F4EFE3] [&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_td]:text-charcoal/85">{children}</tbody>
+      <tbody className="[&_tr:nth-child(even)]:bg-[#F3EFEA] [&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_td]:text-charcoal/85">{children}</tbody>
     </table>
   </div>
 );
@@ -32,18 +34,18 @@ const Table = ({ head, children }) => (
 const AccordionItem = ({ title, children, testid }) => {
   const [open, setOpen] = useState(false);
   return (
-    <div className="overflow-hidden rounded-xl border border-navy/10 bg-white">
+    <div className="overflow-hidden rounded-xl border border-forest/10 bg-white">
       <button
         data-testid={testid}
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
       >
-        <span className="font-serif text-base font-semibold text-navy">{title}</span>
-        <ChevronDown className={`h-4 w-4 shrink-0 text-gold transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+        <span className="font-display text-base font-semibold text-forest">{title}</span>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-terra transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
       <div className={`grid transition-all duration-400 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-        <div className="overflow-hidden"><div className="border-t border-gold/20 px-5 py-4">{children}</div></div>
+        <div className="overflow-hidden"><div className="border-t border-terra/20 px-5 py-4">{children}</div></div>
       </div>
     </div>
   );
@@ -54,28 +56,50 @@ const WaButton = ({ msg, children, testid, gold = true }) => (
     data-testid={testid}
     onClick={() => openWhatsApp(msg)}
     className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-300 hover:scale-[1.04] ${
-      gold ? "bg-gold text-navy shadow-[0_10px_30px_-12px_rgba(201,162,39,0.9)] hover:bg-[#B38F1F]" : "bg-navy text-cream hover:bg-[#071426]"
+      gold ? "bg-terra text-forest shadow-[0_10px_30px_-12px_rgba(200,83,41,0.9)] hover:bg-[#A9401B]" : "bg-forest text-cream hover:bg-[#1E2B25]"
     }`}
   >
     <MessageCircle className="h-4 w-4" strokeWidth={2.2} /> {children}
   </button>
 );
 
+const FeeChart = () => {
+  const { photos } = usePhotos("fees");
+  const [idx, setIdx] = useState(null);
+  if (!photos.length) return null;
+  return (
+    <div data-testid="fee-chart">
+      <p className="eyebrow">Official Fee Chart</p>
+      <div className={`mt-3 grid gap-3 ${photos.length > 1 ? "sm:grid-cols-2" : ""}`}>
+        {photos.map((p, i) => (
+          <div key={p.id} className="relative">
+            <PhotoFrame photo={p} ratio="aspect-[4/3]" rounded="rounded-2xl" alt="Goyal Academy fee structure chart" onClick={() => setIdx(i)} testid={`fee-chart-image-${i}`} />
+            <span className="pointer-events-none absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-cream/90 text-forest shadow"><ZoomIn className="h-4 w-4" /></span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-dim">Tap the chart to zoom.</p>
+      <Lightbox photos={photos} index={idx} onClose={() => setIdx(null)} onIndex={setIdx} />
+    </div>
+  );
+};
+
 const FeeBody = () => (
   <div className="space-y-6">
+    <FeeChart />
     <Table head={["Class / Course", "Annual Fee (Session 2026–27)"]}>
       {FEES.map((f) => (
         <tr key={f.course}>
-          <td className="font-semibold text-navy">{f.course}</td>
+          <td className="font-semibold text-forest">{f.course}</td>
           <td>{f.fee}{f.note && <span className="block text-xs text-charcoal/50">{f.note}</span>}</td>
         </tr>
       ))}
     </Table>
-    <div className="rounded-xl border border-gold/30 bg-[#F9F3DF] p-5">
-      <p className="text-sm font-bold text-navy">Demo Class: ₹2,000 · 7-day duration</p>
+    <div className="rounded-xl border border-terra/30 bg-[#F8EBE3] p-5">
+      <p className="text-sm font-bold text-forest">Demo Class: ₹2,000 · 7-day duration</p>
       <p className="mt-1 text-xs text-charcoal/60">Fee is valid till 15th March 2027 (for 2026–27 admissions starting 15th March 2026).</p>
     </div>
-    <p className="rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-serif text-sm italic leading-relaxed text-charcoal/80">"{FEE_NOTE}"</p>
+    <p className="rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-display text-sm italic leading-relaxed text-charcoal/80">"{FEE_NOTE}"</p>
     <WaButton msg={DEMO_MSG} testid="fees-demo-btn">Book Free Demo Class — ₹2,000 / 7 Days</WaButton>
   </div>
 );
@@ -85,7 +109,7 @@ const TimingsBody = () => (
     <Table head={["Class", "Main Batch Time", "Extra / Backlog Time"]}>
       {TIMINGS.map((t) => (
         <tr key={t.cls}>
-          <td className="font-semibold text-navy">Class {t.cls}</td>
+          <td className="font-semibold text-forest">Class {t.cls}</td>
           <td>{t.main}</td>
           <td className="text-charcoal/60">{t.extra}<span className="block text-[11px] text-charcoal/40">Sheets · Self-Study · Notes · Test</span></td>
         </tr>
@@ -98,13 +122,18 @@ const TimingsBody = () => (
 const TermsBody = () => (
   <ol className="space-y-4">
     {TERMS.map((t, i) => (
-      <li key={i} className="flex gap-4 rounded-xl border border-navy/10 bg-white p-4">
-        <span className="font-serif text-lg font-semibold text-gold">{String(i + 1).padStart(2, "0")}</span>
+      <li key={i} className="flex gap-4 rounded-xl border border-forest/10 bg-white p-4">
+        <span className="font-display text-lg font-semibold text-terra">{String(i + 1).padStart(2, "0")}</span>
         <p className="text-sm leading-relaxed text-charcoal/80">{t}</p>
       </li>
     ))}
   </ol>
 );
+
+const TopperPhoto = ({ name }) => {
+  const { first } = usePhotos("toppers", name);
+  return <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-full" initials={name} alt={name} className="mx-auto w-24 ring-4 ring-surface" testid={`modal-topper-photo-${name.toLowerCase().replace(/\s+/g, "-")}`} />;
+};
 
 const ResultsBody = () => (
   <div className="space-y-10">
@@ -112,12 +141,12 @@ const ResultsBody = () => (
       <p className="eyebrow">Class 12th — Highlights</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         {RESULTS_12.map((r) => (
-          <div key={r.name} data-testid={`result12-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="rounded-2xl border border-gold/30 bg-white p-5 text-center shadow-sm">
-            <PhotoSlot label={r.name} ratio="aspect-square" className="rounded-full border-2" />
-            <p className="mt-4 font-serif text-lg font-semibold text-navy">{r.name}</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-[0.15em] text-gold">Highest — {r.highest}</p>
+          <div key={r.name} data-testid={`result12-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="rounded-2xl border border-terra/30 bg-white p-5 text-center shadow-sm">
+            <TopperPhoto name={r.name} />
+            <p className="mt-4 font-display text-lg font-semibold text-forest">{r.name}</p>
+            <p className="mt-1 text-xs font-bold uppercase tracking-[0.15em] text-terra">Highest — {r.highest}</p>
             <ul className="mt-3 space-y-1 text-xs text-charcoal/65">
-              {r.scores.map(([s, m]) => <li key={s} className="flex justify-between gap-2"><span>{s}</span><span className="font-bold text-navy">{m}</span></li>)}
+              {r.scores.map(([s, m]) => <li key={s} className="flex justify-between gap-2"><span>{s}</span><span className="font-bold text-forest">{m}</span></li>)}
             </ul>
           </div>
         ))}
@@ -128,9 +157,9 @@ const ResultsBody = () => (
       <p className="mt-2 text-xs text-charcoal/50">Scores shown as Social Science / Science / Maths (out of 100) where available.</p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {RESULTS_10.map(([name, score]) => (
-          <div key={name} data-testid={`result10-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="rounded-xl border border-navy/10 bg-white px-4 py-3">
-            <p className="text-sm font-semibold text-navy">{name}</p>
-            <p className="mt-0.5 text-xs font-bold text-gold">{score}</p>
+          <div key={name} data-testid={`result10-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="rounded-xl border border-forest/10 bg-white px-4 py-3">
+            <p className="text-sm font-semibold text-forest">{name}</p>
+            <p className="mt-0.5 text-xs font-bold text-terra">{score}</p>
           </div>
         ))}
       </div>
@@ -139,14 +168,14 @@ const ResultsBody = () => (
       <p className="eyebrow">Meet Our Achievers — Commerce with Applied Maths (11th & 12th)</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {ACHIEVERS.map((a) => (
-          <span key={a} className="rounded-full border border-gold/35 bg-[#F9F3DF] px-4 py-1.5 text-xs font-semibold text-navy">{a}</span>
+          <span key={a} className="rounded-full border border-terra/35 bg-[#F8EBE3] px-4 py-1.5 text-xs font-semibold text-forest">{a}</span>
         ))}
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-charcoal/55">Mentored by <span className="font-bold text-navy">Smrati Goyal</span> — B.Com Hons, MBA (Financial Management).</p>
+      <p className="mt-4 text-xs leading-relaxed text-charcoal/55">Mentored by <span className="font-bold text-forest">Smrati Goyal</span> — B.Com Hons, MBA (Financial Management).</p>
     </div>
-    <div className="rounded-2xl border border-gold/30 bg-navy p-6 text-cream">
-      <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold">Founder's Own Milestone</p>
-      <p className="mt-3 font-serif text-lg leading-snug">MPPSC 2019 — Prelims & Mains Cleared</p>
+    <div className="rounded-2xl border border-terra/30 bg-forest p-6 text-cream">
+      <p className="text-xs font-bold uppercase tracking-[0.25em] text-terra">Founder's Own Milestone</p>
+      <p className="mt-3 font-display text-lg leading-snug">MPPSC 2019 — Prelims & Mains Cleared</p>
       <p className="mt-2 text-sm text-cream/60">Photographed outside the MP Public Service Commission, Indore — proof that our mentorship is lived, not just taught.</p>
     </div>
   </div>
@@ -156,22 +185,22 @@ const CareerBody = () => (
   <div className="space-y-10">
     <div>
       <p className="eyebrow">Career Guide — After 12th Commerce</p>
-      <h3 className="mt-3 font-serif text-2xl font-semibold text-navy">10 paths. Unlimited opportunities.</h3>
+      <h3 className="mt-3 font-display text-2xl font-semibold text-forest">10 paths. Unlimited opportunities.</h3>
       <div className="mt-5 space-y-3">
         {CAREERS.map((c, i) => (
           <AccordionItem key={c.title} title={`${String(i + 1).padStart(2, "0")} · ${c.title}`} testid={`career-item-${i + 1}`}>
             <div className="flex flex-wrap items-center gap-2">
               {c.roles.map((r, j) => (
                 <span key={r} className="flex items-center gap-2 text-xs font-semibold text-charcoal/75">
-                  <span className={`rounded-full px-3 py-1.5 ${j === c.roles.length - 1 ? "bg-gold text-navy" : "bg-[#F4EFE3]"}`}>{r}</span>
-                  {j < c.roles.length - 1 && <span className="text-gold">→</span>}
+                  <span className={`rounded-full px-3 py-1.5 ${j === c.roles.length - 1 ? "bg-terra text-forest" : "bg-[#F3EFEA]"}`}>{r}</span>
+                  {j < c.roles.length - 1 && <span className="text-terra">→</span>}
                 </span>
               ))}
             </div>
           </AccordionItem>
         ))}
       </div>
-      <p className="mt-5 rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-serif text-sm italic leading-relaxed text-charcoal/80">Reality check: "{CAREER_REALITY}"</p>
+      <p className="mt-5 rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-display text-sm italic leading-relaxed text-charcoal/80">Reality check: "{CAREER_REALITY}"</p>
     </div>
 
     <div>
@@ -180,7 +209,7 @@ const CareerBody = () => (
         <Table head={["", "IPMAT (Indore)", "NMIMS-NPAT", "SET (Symbiosis)", "CUET-UG"]}>
           {EXAM_PATTERN.map((r) => (
             <tr key={r.label}>
-              <td className="font-semibold text-navy">{r.label}</td>
+              <td className="font-semibold text-forest">{r.label}</td>
               <td>{r.ipmat}</td><td>{r.npat}</td><td>{r.set}</td><td>{r.cuet}</td>
             </tr>
           ))}
@@ -195,7 +224,7 @@ const CareerBody = () => (
         <Table head={["Topic", "IPMAT", "NPAT", "SET", "CUET GAT"]}>
           {SYLLABUS_OVERLAP.map(([topic, a, b, c, d]) => (
             <tr key={topic}>
-              <td className="font-semibold text-navy">{topic}</td>
+              <td className="font-semibold text-forest">{topic}</td>
               <td><Stars n={a} /></td><td><Stars n={b} /></td><td><Stars n={c} /></td><td><Stars n={d} /></td>
             </tr>
           ))}
@@ -203,17 +232,17 @@ const CareerBody = () => (
       </div>
     </div>
 
-    <div className="rounded-2xl border border-gold/30 bg-navy p-6 text-cream">
-      <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold">Best Preparation Strategy — One Plan, Four Exams</p>
+    <div className="rounded-2xl border border-terra/30 bg-forest p-6 text-cream">
+      <p className="text-xs font-bold uppercase tracking-[0.25em] text-terra">Best Preparation Strategy — One Plan, Four Exams</p>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         {PREP_STRATEGY.map((s) => (
           <div key={s.title} className="rounded-xl border border-cream/15 p-4">
-            <p className="font-serif text-base font-semibold text-gold">{s.title}</p>
+            <p className="font-display text-base font-semibold text-terra">{s.title}</p>
             <p className="mt-1.5 text-xs leading-relaxed text-cream/70">{s.desc}</p>
           </div>
         ))}
       </div>
-      <p className="mt-5 border-l-2 border-gold pl-4 font-serif text-sm italic text-cream/85">Tip: {PREP_TIP}</p>
+      <p className="mt-5 border-l-2 border-terra pl-4 font-display text-sm italic text-cream/85">Tip: {PREP_TIP}</p>
     </div>
     <WaButton msg="Hi, I'd like to book a Career Counselling session at Goyal Academy." testid="career-counselling-btn">Book a Career Counselling Session</WaButton>
   </div>
@@ -231,104 +260,117 @@ const NotesBody = () => (
   </div>
 );
 
-const GalleryBody = () => (
-  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-    {["Classroom Moments", "Campus Life", "Celebrations", "Study Sessions", "Achievers' Day", "Our Students"].map((l) => (
-      <PhotoSlot key={l} label={l} ratio="aspect-square" />
-    ))}
-  </div>
-);
+const GalleryBody = () => {
+  const { photos, loading } = usePhotos("gallery");
+  return (
+    <div className="space-y-4">
+      <p className="text-sm leading-relaxed text-charcoal/70">
+        {photos.length ? `${photos.length} moments from classrooms, campuses and celebrations — tap any photo to view it full-screen.` : loading ? "Loading gallery…" : "Our photo gallery is being curated — campus photographs will appear here soon."}
+      </p>
+      <PhotoGrid photos={photos} cols="columns-2 sm:columns-3" emptyLabel="Life at Goyal Academy" testid="gallery-modal-grid" />
+    </div>
+  );
+};
 
-const SocialBody = () => (
+const SocialBody = () => {
+  const { photos } = usePhotos("social");
+  return (
   <div className="space-y-6">
+    <div className="grid gap-4 sm:grid-cols-2">
     {[
       { title: "Festival Celebrations", desc: "Festivals at the Academy are community bonding events — students, teachers and families celebrating together as one family." },
       { title: "Blind School Initiative", desc: "Our outreach and social-responsibility program — because education also means learning to give back." },
     ].map((s) => (
-      <div key={s.title} className="rounded-2xl border border-navy/10 bg-white p-5">
+      <div key={s.title} className="rounded-2xl border border-forest/10 bg-white p-5">
         <div className="flex items-center gap-3">
           <HeartHandshake className="h-5 w-5 text-leaf" strokeWidth={1.8} />
-          <p className="font-serif text-lg font-semibold text-navy">{s.title}</p>
+          <p className="font-display text-lg font-semibold text-forest">{s.title}</p>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-charcoal/70">{s.desc}</p>
-        <div className="mt-4"><PhotoSlot label={`${s.title} — photo story`} ratio="aspect-video" /></div>
       </div>
     ))}
+    </div>
+    <PhotoGrid photos={photos} cols="columns-2 sm:columns-3" emptyLabel="Photo stories from our social work — coming soon" testid="social-modal-grid" />
   </div>
-);
+  );
+};
 
 const VideosBody = () => (
   <div className="space-y-6">
-    <div className="rounded-2xl border border-navy/10 bg-navy p-6 text-center text-cream">
-      <p className="font-serif text-xl font-semibold">Goyal Academy on YouTube</p>
+    <div className="rounded-2xl border border-forest/10 bg-forest p-6 text-center text-cream">
+      <p className="font-display text-xl font-semibold">Goyal Academy on YouTube</p>
       <p className="mt-2 text-sm text-cream/60">Concept videos, motivation and classroom moments — new uploads regularly.</p>
       <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-        <a data-testid="videos-subscribe-btn" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-bold text-navy transition-transform duration-300 hover:scale-105">
+        <a data-testid="videos-subscribe-btn" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-terra px-6 py-3 text-sm font-bold text-forest transition-transform duration-300 hover:scale-105">
           Subscribe on YouTube <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>
     </div>
-    <div className="grid gap-3 sm:grid-cols-2">
-      {["Latest Upload", "Popular Lecture"].map((l) => <PhotoSlot key={l} label={`${l} — video embed slot`} ratio="aspect-video" icon={undefined} />)}
-    </div>
+    <p className="text-center text-xs text-dim">Featured lesson videos will be embedded here soon — meanwhile, watch everything on our channel.</p>
   </div>
 );
 
 const PtmBody = () => (
   <div className="space-y-5 text-center">
-    <p className="font-serif text-lg leading-relaxed text-charcoal/80">Parent-Teacher Meetings are how we stay aligned on your child's growth. Book a slot with Sunny Sir — it opens WhatsApp with your request pre-typed.</p>
+    <p className="font-display text-lg leading-relaxed text-charcoal/80">Parent-Teacher Meetings are how we stay aligned on your child's growth. Book a slot with Sunny Sir — it opens WhatsApp with your request pre-typed.</p>
     <button
       data-testid="ptm-book-btn"
       onClick={() => openWhatsApp(PTM_MSG)}
-      className="inline-flex items-center gap-2 rounded-full bg-navy px-8 py-4 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#071426]"
+      className="inline-flex items-center gap-2 rounded-full bg-forest px-8 py-4 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#1E2B25]"
     >
-      <CalendarCheck className="h-4 w-4 text-gold" /> Book a PTM Appointment with Sunny Sir
+      <CalendarCheck className="h-4 w-4 text-terra" /> Book a PTM Appointment with Sunny Sir
     </button>
   </div>
 );
 
 const VisionBody = () => (
   <div className="space-y-6">
-    <blockquote className="border-l-2 border-gold pl-5 font-serif text-lg italic leading-relaxed text-navy">"{QUOTES.vision}"<footer className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-gold">— Founder, Goyal Academy</footer></blockquote>
-    <blockquote className="border-l-2 border-gold pl-5 font-serif text-lg italic leading-relaxed text-navy">"{QUOTES.founder}"<footer className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-gold">— Sunny Goyal</footer></blockquote>
+    <VisionPhotos />
+    <blockquote className="border-l-2 border-terra pl-5 font-display text-lg italic leading-relaxed text-forest">"{QUOTES.vision}"<footer className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-terra">— Founder, Goyal Academy</footer></blockquote>
+    <blockquote className="border-l-2 border-terra pl-5 font-display text-lg italic leading-relaxed text-forest">"{QUOTES.founder}"<footer className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-terra">— Sunny Goyal</footer></blockquote>
     <GoldDivider />
     <p className="text-sm leading-[1.9] text-charcoal/80">{QUOTES.message}</p>
-    <p className="text-right font-serif text-sm font-semibold text-navy">— Sunny Goyal, Founder</p>
+    <p className="text-right font-display text-sm font-semibold text-forest">— Sunny Goyal, Founder</p>
   </div>
 );
 
 const UspBody = () => (
   <div className="grid gap-4 sm:grid-cols-2">
     {USP.map((u) => (
-      <div key={u.title} className="rounded-2xl border border-gold/25 bg-white p-5">
-        <p className="font-serif text-lg font-semibold text-navy">{u.title}</p>
+      <div key={u.title} className="rounded-2xl border border-terra/25 bg-white p-5">
+        <p className="font-display text-lg font-semibold text-forest">{u.title}</p>
         <p className="mt-1.5 text-sm leading-relaxed text-charcoal/65">{u.desc}</p>
       </div>
     ))}
   </div>
 );
 
+const FacultyRow = ({ f }) => {
+  const { first } = usePhotos("faculty", f.name);
+  return (
+    <div data-testid={`faculty-card-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="flex items-center gap-4 rounded-2xl border border-forest/10 bg-white p-4">
+      <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-full" initials={f.name} alt={f.name} className="w-20 shrink-0" testid={`modal-faculty-photo-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />
+      <div>
+        <p className="font-display text-base font-semibold text-forest">{f.name}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.12em] text-terra">{f.role}</p>
+        <p className="mt-1 text-xs leading-relaxed text-charcoal/60">{f.bio}</p>
+      </div>
+    </div>
+  );
+};
+
 const FacultyBody = () => (
   <div className="grid gap-4 sm:grid-cols-2">
-    {FACULTY.map((f) => (
-      <div key={f.name} data-testid={`faculty-card-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="flex items-center gap-4 rounded-2xl border border-navy/10 bg-white p-4">
-        <PhotoSlot label={f.name} ratio="aspect-square" className="w-20 shrink-0 rounded-full" />
-        <div>
-          <p className="font-serif text-base font-semibold text-navy">{f.name}</p>
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold">{f.role}</p>
-          <p className="mt-1 text-xs leading-relaxed text-charcoal/60">{f.bio}</p>
-        </div>
-      </div>
-    ))}
+    {FACULTY.map((f) => <FacultyRow key={f.name} f={f} />)}
   </div>
 );
 
 const CoursesBody = () => (
   <div className="space-y-3">
-    <p className="font-serif text-base italic text-charcoal/70">"Hope for Future" — a course for every dream.</p>
+    <p className="font-display text-base italic text-charcoal/70">"Hope for Future" — a course for every dream.</p>
     {COURSES.map((c, i) => (
-      <div key={i} className="flex flex-col gap-1 rounded-xl border border-navy/10 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-serif text-base font-semibold text-navy">{c.group}</p>
+      <div key={i} className="flex flex-col gap-1 rounded-xl border border-forest/10 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-display text-base font-semibold text-forest">{c.group}</p>
         <p className="text-sm text-charcoal/70">{c.detail}</p>
       </div>
     ))}
@@ -339,10 +381,10 @@ const CoursesBody = () => (
 const ReasonsBody = () => (
   <ol className="space-y-3">
     {REASONS.map((r, i) => (
-      <li key={r.title} className="flex gap-4 rounded-xl border border-navy/10 bg-white p-4">
-        <span className="font-serif text-2xl font-semibold text-gold/80">{String(i + 1).padStart(2, "0")}</span>
+      <li key={r.title} className="flex gap-4 rounded-xl border border-forest/10 bg-white p-4">
+        <span className="font-display text-2xl font-semibold text-terra/80">{String(i + 1).padStart(2, "0")}</span>
         <div>
-          <p className="font-serif text-base font-semibold text-navy">{r.title}</p>
+          <p className="font-display text-base font-semibold text-forest">{r.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-charcoal/65">{r.desc}</p>
         </div>
       </li>
@@ -386,7 +428,7 @@ export const CategoryBody = ({ id }) => {
 };
 
 export const ContactLine = () => (
-  <a data-testid="modal-call-link" href={`tel:+91${BRAND.phones[0]}`} className="inline-flex items-center gap-2 text-sm font-semibold text-navy underline decoration-gold decoration-2 underline-offset-4">
-    <Phone className="h-4 w-4 text-gold" /> Prefer to talk? +91 97111 77809
+  <a data-testid="modal-call-link" href={`tel:+91${BRAND.phones[0]}`} className="inline-flex items-center gap-2 text-sm font-semibold text-forest underline decoration-terra decoration-2 underline-offset-4">
+    <Phone className="h-4 w-4 text-terra" /> Prefer to talk? +91 97111 77809
   </a>
 );

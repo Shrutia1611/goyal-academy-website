@@ -19,7 +19,7 @@ export const GoldDivider = ({ className = "" }) => (
 export const SectionHeading = ({ eyebrow, title, sub, light = false, align = "center" }) => (
   <div className={`${align === "center" ? "text-center mx-auto" : "text-left"} max-w-3xl`}>
     {eyebrow && <p className="eyebrow" data-testid={`eyebrow-${eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{eyebrow}</p>}
-    <h2 className={`mt-4 font-serif text-2xl font-semibold leading-[1.15] tracking-tight sm:text-3xl lg:text-4xl ${light ? "text-cream" : "text-navy"}`}>
+    <h2 className={`mt-4 font-display text-2xl font-semibold leading-[1.15] tracking-tight sm:text-3xl lg:text-4xl ${light ? "text-cream" : "text-forest"}`}>
       {title}
     </h2>
     {sub && <p className={`mt-4 text-sm leading-relaxed sm:text-base ${light ? "text-cream/70" : "text-charcoal/70"}`}>{sub}</p>}
