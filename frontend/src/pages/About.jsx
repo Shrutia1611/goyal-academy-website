@@ -1,6 +1,7 @@
 import { BadgeCheck, HeartHandshake, MessageCircle } from "lucide-react";
 import { PhotoFrame, PhotoGrid } from "@/components/Photo";
 import { VisionPhotos } from "@/components/VisionPhotos";
+import { Collage } from "@/pages/Home";
 import { usePhotos } from "@/hooks/usePhotos";
 import { Reveal, SectionHeading, GoldDivider } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
@@ -135,26 +136,24 @@ const Journey = () => (
   </section>
 );
 
-const FacultyCard = ({ f }) => {
-  const { first } = usePhotos("faculty", f.name);
-  return (
-    <div data-testid={`about-faculty-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="group h-full rounded-3xl border border-cream/10 bg-[#364B41] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/40">
-      <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-2xl" initials={f.name} alt={f.name} testid={`about-faculty-photo-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />
-      <p className="mt-5 font-display text-lg font-semibold">{f.name}</p>
-      <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.15em] text-amber">{f.role}</p>
-      <p className="mt-2 text-xs leading-relaxed text-cream/55">{f.bio}</p>
-    </div>
-  );
-};
+const FacultyCard = ({ f, i }) => (
+  <div data-testid={`about-faculty-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="group h-full rounded-3xl border border-cream/10 bg-[#364B41] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/40">
+    <span className="font-display text-2xl font-semibold text-amber/70">{String(i + 1).padStart(2, "0")}</span>
+    <p className="mt-4 font-display text-lg font-semibold">{f.name}</p>
+    <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.15em] text-amber">{f.role}</p>
+    <p className="mt-2 text-xs leading-relaxed text-cream/55">{f.bio}</p>
+  </div>
+);
 
 const FacultyGrid = () => (
   <section data-testid="about-faculty" className="bg-forest py-24 text-cream">
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
       <SectionHeading light eyebrow="Meet The Faculty" title="Teachers Who Teach With Their Hearts" />
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <Reveal><Collage section="faculty" testid="about-faculty-collage" className="mt-14" /></Reveal>
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {FACULTY.map((f, i) => (
           <Reveal key={f.name} delay={(i % 4) * 0.08}>
-            <FacultyCard f={f} />
+            <FacultyCard f={f} i={i} />
           </Reveal>
         ))}
       </div>

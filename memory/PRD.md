@@ -25,7 +25,7 @@ Build a modern, premium, conversion-focused mobile-first website for Goyal Acade
 ## Implemented (2026-09-17, session 2)
 - Re-theme: terracotta #C85329 / forest #2C3E35 / cream #FDFBF7 / surface #F3EFEA / amber #E8A838; fonts Plus Jakarta Sans (display) + DM Sans (body). Tailwind tokens: forest, terra, cream, surface, ink, dim, line, amber, leaf. (Old navy/gold tokens renamed via sed.)
 - PhotoSlot placeholders removed (user request). New Photo.jsx: PhotoFrame (real img or elegant dark EmptyFrame), PhotoGrid (masonry + Lightbox).
-- Admin (/admin, single password, JWT): Enquiries table (search, status new/contacted/admitted/closed, WhatsApp/call links, CSV export, delete) + Photo Manager (sections gallery/social/fees/vision/faculty[tag]/toppers[tag]/founder/cofounder; drag-drop multi upload with client-side compression, reorder, caption, delete).
+- Admin (/admin, single password, JWT): Enquiries table (search, status new/contacted/admitted/closed, WhatsApp/call links, CSV export, delete) + Photo Manager (sections gallery/social/fees/vision/faculty (collage)/toppers (collage)/founder/cofounder; drag-drop multi upload with client-side compression, reorder, caption, delete).
 - Backend: Emergent Object Storage (EMERGENT_LLM_KEY), photos collection (soft delete), /api/photos public list + file streaming (in-memory LRU), admin CRUD. GET /api/enquiries now admin-only.
 - Public site wired: hero founder, toppers, faculty (Home/About/modal), gallery section on Home + Gallery modal, About founder/cofounder/vision photos/social grid, Fee chart image in Fees modal, Vision photos in Vision modal.
 - Tested by testing_agent: iteration_1.json — backend 19/20 (only Cache-Control stripped by ingress), frontend 100%.

@@ -3,15 +3,14 @@ import { UploadCloud, Trash2, ChevronLeft, ChevronRight, ImagePlus } from "lucid
 import { toast } from "sonner";
 import { adminApi, errDetail, photoUrl } from "@/lib/api";
 import { refreshPhotos } from "@/hooks/usePhotos";
-import { FACULTY, RESULTS_12 } from "@/data/content";
 
 export const SECTIONS = [
   { id: "gallery", label: "Photo Gallery", hint: "Unlimited — classrooms, campus, celebrations, events. Shows on Home & the Gallery card." },
   { id: "social", label: "Social Work", hint: "Festival celebrations, Blind School initiative and community moments." },
   { id: "fees", label: "Fee Structure Chart", hint: "Upload 1–2 images of the official fee chart. Shown inside the Fee Structure card." },
   { id: "vision", label: "Vision & Director's Message", hint: "2–3 photos shown beside the Director's message (About page + card)." },
-  { id: "faculty", label: "Teachers / Faculty", hint: "One portrait per teacher — pick the teacher, then upload.", tags: FACULTY.map((f) => f.name) },
-  { id: "toppers", label: "Toppers (Class 12th)", hint: "One photo per topper — pick the student, then upload.", tags: RESULTS_12.map((r) => r.name) },
+  { id: "faculty", label: "Faculty Collage", hint: "Upload a collage (or a few group photos) of all teachers — shown in Faculty sections on Home, About and the Teachers card." },
+  { id: "toppers", label: "Toppers Collage (Class 12th)", hint: "Upload one collage with all toppers' photos — shown in the Results section and the Results card." },
   { id: "founder", label: "Founder Portrait", hint: "Sunny Sir's portrait — appears in the Home hero and About page.", single: true },
   { id: "cofounder", label: "Co-Founder Portrait", hint: "Aayushi Ma'am's portrait — appears on the About page.", single: true },
 ];

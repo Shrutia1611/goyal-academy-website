@@ -130,20 +130,21 @@ const TermsBody = () => (
   </ol>
 );
 
-const TopperPhoto = ({ name }) => {
-  const { first } = usePhotos("toppers", name);
-  return <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-full" initials={name} alt={name} className="mx-auto w-24 ring-4 ring-surface" testid={`modal-topper-photo-${name.toLowerCase().replace(/\s+/g, "-")}`} />;
+const CollageBlock = ({ section, testid }) => {
+  const { photos } = usePhotos(section);
+  if (!photos.length) return null;
+  return <PhotoGrid photos={photos} cols={photos.length > 1 ? "columns-1 sm:columns-2" : "columns-1"} testid={testid} />;
 };
 
 const ResultsBody = () => (
   <div className="space-y-10">
+    <CollageBlock section="toppers" testid="modal-toppers-collage" />
     <div>
       <p className="eyebrow">Class 12th — Highlights</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         {RESULTS_12.map((r) => (
           <div key={r.name} data-testid={`result12-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="rounded-2xl border border-terra/30 bg-white p-5 text-center shadow-sm">
-            <TopperPhoto name={r.name} />
-            <p className="mt-4 font-display text-lg font-semibold text-forest">{r.name}</p>
+            <p className="font-display text-lg font-semibold text-forest">{r.name}</p>
             <p className="mt-1 text-xs font-bold uppercase tracking-[0.15em] text-terra">Highest — {r.highest}</p>
             <ul className="mt-3 space-y-1 text-xs text-charcoal/65">
               {r.scores.map(([s, m]) => <li key={s} className="flex justify-between gap-2"><span>{s}</span><span className="font-bold text-forest">{m}</span></li>)}
@@ -345,23 +346,21 @@ const UspBody = () => (
   </div>
 );
 
-const FacultyRow = ({ f }) => {
-  const { first } = usePhotos("faculty", f.name);
-  return (
-    <div data-testid={`faculty-card-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="flex items-center gap-4 rounded-2xl border border-forest/10 bg-white p-4">
-      <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-full" initials={f.name} alt={f.name} className="w-20 shrink-0" testid={`modal-faculty-photo-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />
-      <div>
-        <p className="font-display text-base font-semibold text-forest">{f.name}</p>
-        <p className="text-xs font-bold uppercase tracking-[0.12em] text-terra">{f.role}</p>
-        <p className="mt-1 text-xs leading-relaxed text-charcoal/60">{f.bio}</p>
-      </div>
-    </div>
-  );
-};
-
 const FacultyBody = () => (
-  <div className="grid gap-4 sm:grid-cols-2">
-    {FACULTY.map((f) => <FacultyRow key={f.name} f={f} />)}
+  <div className="space-y-6">
+    <CollageBlock section="faculty" testid="modal-faculty-collage" />
+    <div className="grid gap-4 sm:grid-cols-2">
+      {FACULTY.map((f, i) => (
+        <div key={f.name} data-testid={`faculty-card-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="flex items-start gap-4 rounded-2xl border border-forest/10 bg-white p-4">
+          <span className="font-display text-xl font-semibold text-terra/70">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <p className="font-display text-base font-semibold text-forest">{f.name}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-terra">{f.role}</p>
+            <p className="mt-1 text-xs leading-relaxed text-charcoal/60">{f.bio}</p>
+          </div>
+        </div>
+      ))}
+    </div>
   </div>
 );
 

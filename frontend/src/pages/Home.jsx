@@ -60,14 +60,14 @@ const HeroTilt = ({ children }) => {
   );
 };
 
-const TopperPhoto = ({ name }) => {
-  const { first } = usePhotos("toppers", name);
-  return <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-full" initials={name} alt={name} className="mx-auto w-28 ring-4 ring-surface" testid={`topper-photo-${name.toLowerCase().replace(/\s+/g, "-")}`} />;
-};
-
-const FacultyPhoto = ({ name, ratio = "aspect-[3/4]", rounded = "rounded-3xl", className = "" }) => {
-  const { first } = usePhotos("faculty", name);
-  return <PhotoFrame photo={first} ratio={ratio} rounded={rounded} initials={name} alt={name} className={className} testid={`faculty-photo-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />;
+export const Collage = ({ section, testid, className = "" }) => {
+  const { photos } = usePhotos(section);
+  if (!photos.length) return null;
+  return (
+    <div data-testid={testid} className={className}>
+      <PhotoGrid photos={photos} cols={photos.length > 1 ? "columns-1 sm:columns-2" : "columns-1"} testid={`${testid}-grid`} />
+    </div>
+  );
 };
 
 const Hero = ({ onEnquire }) => {
@@ -239,12 +239,12 @@ const ResultsSnapshot = ({ onViewAll }) => {
             View Full Results <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
+        <Reveal><Collage section="toppers" testid="toppers-collage" className="mt-12" /></Reveal>
         <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
           {RESULTS_12.map((r, i) => (
             <Reveal key={r.name} delay={i * 0.1} className="w-[280px] shrink-0 snap-start">
-              <div data-testid={`topper-card-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="rounded-3xl border border-terra/30 bg-white p-6 text-center shadow-[0_24px_60px_-35px_rgba(44,62,53,0.4)] transition-transform duration-300 hover:scale-[1.03]">
-                <TopperPhoto name={r.name} />
-                <p className="mt-5 font-display text-xl font-semibold text-forest">{r.name}</p>
+              <div data-testid={`topper-card-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="h-full rounded-3xl border border-terra/30 bg-white p-6 text-center shadow-[0_24px_60px_-35px_rgba(44,62,53,0.4)] transition-transform duration-300 hover:scale-[1.03]">
+                <p className="font-display text-xl font-semibold text-forest">{r.name}</p>
                 <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-terra">Class 12th · Highest {r.highest}</p>
                 <div className="mt-4 flex flex-wrap justify-center gap-1.5">
                   {r.scores.map(([s, m]) => (
@@ -294,11 +294,12 @@ const FacultySpotlight = () => (
   <section data-testid="faculty-spotlight" className="bg-forest py-24 text-cream">
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
       <SectionHeading light eyebrow="Faculty Spotlight" title="The Mentors Behind the Results" sub="Experienced. Dedicated. Inspiring — teachers who teach with their hearts." />
-      <div className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
+      <Reveal><Collage section="faculty" testid="faculty-collage" className="mt-14" /></Reveal>
+      <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
         {FACULTY.map((f, i) => (
           <Reveal key={f.name} delay={i * 0.07} className="w-[240px] shrink-0 snap-start">
-            <div data-testid={`spotlight-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="group">
-              <FacultyPhoto name={f.name} className="transition-transform duration-500 group-hover:scale-[1.02]" />
+            <div data-testid={`spotlight-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="group h-full rounded-3xl border border-cream/10 bg-[#364B41] p-6 transition-colors duration-300 hover:border-terra/40">
+              <span className="font-display text-2xl font-semibold text-amber/70">{String(i + 1).padStart(2, "0")}</span>
               <p className="mt-4 font-display text-lg font-semibold">{f.name}</p>
               <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.15em] text-terra">{f.role}</p>
             </div>
