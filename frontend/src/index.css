@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 43 52% 96%;
+        --foreground: 0 0% 7%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 7%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 7%;
+        --primary: 216 69% 14%;
+        --primary-foreground: 43 52% 96%;
+        --secondary: 43 40% 92%;
+        --secondary-foreground: 216 69% 14%;
+        --muted: 43 30% 90%;
+        --muted-foreground: 0 0% 33%;
+        --accent: 45 68% 47%;
+        --accent-foreground: 216 69% 14%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 216 30% 85%;
+        --input: 216 30% 85%;
+        --ring: 45 68% 47%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply bg-cream text-charcoal font-sans antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection {
+        background: #c9a227;
+        color: #0b1f3a;
+    }
+    :focus-visible {
+        outline: 2px solid #c9a227;
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-top-color: inherit;
+        border-right-color: inherit;
+        border-bottom-color: inherit;
+        border-left-color: inherit;
+    }
+}
+
+/* ------- Brand utilities ------- */
+
+.gold-rule {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.55), transparent);
+}
+.gold-rule::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: #c9a227;
+}
+
+.eyebrow {
+    @apply text-xs font-sans uppercase font-bold text-gold;
+    letter-spacing: 0.28em;
+}
+
+.hero-ring {
+    position: absolute;
+    inset: -14px;
+    border-radius: 9999px;
+    border: 1px solid rgba(201, 162, 39, 0.5);
+    animation: ringPulse 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+.hero-ring::before {
+    content: "";
+    position: absolute;
+    inset: -28px;
+    border-radius: 9999px;
+    border: 1px dashed rgba(201, 162, 39, 0.25);
+    animation: ringSpin 60s linear infinite;
+}
+@keyframes ringPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.25); opacity: 0.9; }
+    50% { box-shadow: 0 0 45px 6px rgba(201, 162, 39, 0.3); opacity: 1; }
+}
+@keyframes ringSpin {
+    to { transform: rotate(360deg); }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeDrift 46s linear infinite;
+}
+@keyframes marqueeDrift {
+    to { transform: translateX(-50%); }
+}
+
+.photo-slot-frame {
+    background:
+        radial-gradient(120% 120% at 20% 0%, rgba(201, 162, 39, 0.14) 0%, transparent 55%),
+        linear-gradient(150deg, #0b1f3a 0%, #10294a 60%, #0b1f3a 100%);
+}
+
+.texture-grain {
+    background-image: radial-gradient(rgba(11, 31, 58, 0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+html.lenis, html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}

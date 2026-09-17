@@ -1,0 +1,225 @@
+import {
+  Camera, HeartHandshake, Play, IndianRupee, ScrollText, ClipboardPen,
+  FolderOpen, Users, Trophy, Target, Sparkles, GraduationCap, BookOpen,
+  ListChecks, Clock, BookMarked, Compass,
+} from "lucide-react";
+
+export const BRAND = {
+  name: "Goyal Academy",
+  tagline: "An Investment In Knowledge Pays The Best Interest.",
+  slogans: ["Learn. Grow. Succeed.", "Learn. Practice. Succeed.", "Learning, Growing, Achieving Together."],
+  website: "www.goyalacademy12.com",
+  instagram: "https://www.instagram.com/goyalacademy2212/",
+  instagramHandle: "@goyalacademy2212",
+  youtube: "https://www.youtube.com/@SunnyGoyalClasses",
+  phones: ["9711177809", "7760360246", "9039177809"],
+  englishGroomingPhone: "9424562299",
+};
+
+export const CATEGORIES = [
+  { id: "gallery", icon: Camera, title: "Photography / Gallery", desc: "Life at Goyal Academy — classrooms & campuses." },
+  { id: "social", icon: HeartHandshake, title: "Social Work", desc: "Festival celebrations & our Blind School initiative." },
+  { id: "videos", icon: Play, title: "Online Videos", desc: "Learn with us on our YouTube channel." },
+  { id: "fees", icon: IndianRupee, title: "Fee Structure", desc: "Class 6th–10th, 11th–12th, IPMAT & JEE — full table." },
+  { id: "terms", icon: ScrollText, title: "Terms & Conditions", desc: "Clear, honest academy policies for parents." },
+  { id: "enquiry", icon: ClipboardPen, title: "Enquiry Form", desc: "30 seconds — we reply on WhatsApp." },
+  { id: "notes", icon: FolderOpen, title: "Notes / Sheets / Drive", desc: "Classwise study material access." },
+  { id: "ptm", icon: Users, title: "PTM Appointment", desc: "Meet Sunny Sir — book via WhatsApp." },
+  { id: "results", icon: Trophy, title: "Results & Achievements", desc: "Last year's toppers database." },
+  { id: "vision", icon: Target, title: "Vision & Director's Message", desc: "Why we teach the way we do." },
+  { id: "usp", icon: Sparkles, title: "Our USP", desc: "Why we're different." },
+  { id: "faculty", icon: GraduationCap, title: "Teachers / Faculty", desc: "Meet the mentors behind the results." },
+  { id: "courses", icon: BookOpen, title: "Courses Offered", desc: "Hope for Future — every class, every stream." },
+  { id: "reasons", icon: ListChecks, title: "10 Reasons", desc: "Why Indore chooses Goyal Academy." },
+  { id: "timings", icon: Clock, title: "Batch Timings", desc: "Main batches + backlog & self-study hours." },
+  { id: "syllabus", icon: BookMarked, title: "Syllabus", desc: "What we cover, class by class." },
+  { id: "careers", icon: Compass, title: "Career Counselling", desc: "Govt Jobs · IPMAT · IIT · NEET roadmaps." },
+];
+
+export const FEES = [
+  { course: "Class 7", fee: "₹45,000" },
+  { course: "Class 8", fee: "₹45,000" },
+  { course: "Class 9", fee: "₹48,000" },
+  { course: "Class 10", fee: "₹48,000" },
+  { course: "Applied Maths (Class 11 / 12)", fee: "₹32,000 each" },
+  { course: "Core Mathematics (Class 11 / 12)", fee: "₹48,000 each" },
+  { course: "IIT Mathematics (Class 11 / 12)", fee: "₹60,000 each" },
+  { course: "Commerce (Class 11 / 12)", fee: "₹48,000 each" },
+  { course: "IPMAT / NMIMS / CET / CUET", fee: "₹1,21,000", note: "2-year course fee" },
+];
+
+export const FEE_NOTE = "Fees should never be a barrier for a deserving student. If your current financial situation makes it difficult, please talk to us openly — we'll try to find a solution that understands your situation.";
+
+export const TIMINGS = [
+  { cls: "3rd", main: "5:00–6:00 PM", extra: "4:00–5:00 PM" },
+  { cls: "4th", main: "4:00–5:00 PM", extra: "5:00–6:00 PM" },
+  { cls: "5th", main: "6:00–7:00 PM", extra: "7:00–8:00 PM" },
+  { cls: "6th", main: "7:00–8:00 PM", extra: "6:00–7:00 PM" },
+  { cls: "7th", main: "6:30–8:00 PM", extra: "5:30–6:30 PM" },
+  { cls: "8th", main: "6:30–8:00 PM", extra: "5:30–6:30 PM" },
+  { cls: "9th", main: "5:00–6:30 PM", extra: "6:00–7:30 PM" },
+  { cls: "10th", main: "5:00–6:30 PM", extra: "6:30–7:30 PM" },
+];
+
+export const TERMS = [
+  "The Academy is not responsible for any incident occurring outside its premises.",
+  "Phones cannot be answered during class hours — parents should coordinate and check WhatsApp daily for updates.",
+  "Mobile phones are not allowed inside the classroom; students carrying one must leave it outside.",
+  "Homework load is kept minimal by design; students wanting extra practice may take additional worksheets (to be signed by parents once completed).",
+  "No guarantee of marks is given or implied — only honest, diligent teaching. Students/parents may discontinue if satisfactory improvement isn't seen.",
+  "Students arriving on Activa/two-wheelers (where not legally permitted) do so at their own responsibility — the Academy holds no liability.",
+];
+
+export const COURSES = [
+  { group: "Classes 1st – 7th", detail: "All Subjects" },
+  { group: "Classes 8th, 9th, 10th", detail: "Maths, Science, Social Science" },
+  { group: "Class 11th & 12th", detail: "Commerce, Applied Maths, Core Maths (IIT)" },
+  { group: "Class 11th & 12th", detail: "Physics, Chemistry, Biology, Maths (School Boards)" },
+  { group: "IIT-JEE", detail: "Physics, Chemistry, Maths" },
+  { group: "NEET", detail: "Physics, Chemistry, Botany, Zoology" },
+  { group: "IPMAT / NMIMS-NPAT / SET / CUET-UG", detail: "Entrance preparation — 2-year program" },
+];
+
+export const USP = [
+  { title: "Expert Faculty", desc: "Experienced. Dedicated. Inspiring." },
+  { title: "Result-Oriented", desc: "Concept Clarity. Better Scores." },
+  { title: "Student-Centric", desc: "Motivation. Support. Success." },
+  { title: "Small Batch Size", desc: "Limited students per batch, better teacher interaction, individual focus for every student." },
+  { title: "7:1 Student–Faculty Ratio", desc: "Every student is seen, heard and guided — personally." },
+  { title: "Founder-Led Mentorship", desc: "A civil-service aspirant & engineer (NIT, 91% PCM) bringing rigor and mentorship to every classroom." },
+];
+
+export const REASONS = [
+  { title: "7:1 Student–Faculty Ratio", desc: "One mentor for every seven students — nobody gets lost in the crowd." },
+  { title: "Small Batch Sizes", desc: "Limited students per batch. Better interaction. Individual focus for every child." },
+  { title: "Expert, Dedicated Faculty", desc: "Experienced teachers who teach not just with minds, but with their hearts." },
+  { title: "Result-Oriented Teaching", desc: "Concept clarity first — better scores follow naturally." },
+  { title: "Founder-Led Mentorship", desc: "Sunny Goyal — NIT Karnataka engineer, MPPSC 2019 (Prelims & Mains) — mentors personally." },
+  { title: "Backlog & Self-Study Hours", desc: "Dedicated extra class time for sheets, notes, tests and self-study." },
+  { title: "Career Counselling Built-In", desc: "Govt Jobs, IPMAT, IIT, NEET — the right guidance at the right time." },
+  { title: "English Grooming Classes", desc: "A dedicated specialist with 15 years of experience builds communication confidence." },
+  { title: "Four Campuses Across Indore", desc: "Quality education, close to home — Navlakha, Janki Nagar, RTO Road & Shivjoti Nagar." },
+  { title: "Values Beyond Marks", desc: "Festivals, community bonding and our Blind School initiative shape character, not just scores." },
+];
+
+export const FACULTY = [
+  { name: "Sunny Goyal", role: "Founder · Maths (IIT / Core / Applied)", bio: "MPPSC 2019 (Prelims & Mains cleared) · B.Tech, NIT Karnataka", featured: true },
+  { name: "Aayushi Goyal", role: "Co-Founder", bio: "Fashion Designer background · the creative heart of the Academy", featured: true },
+  { name: "Suchita Bansal Ma'am", role: "English Grooming Classes", bio: "B.Com Hons, B.Ed, Master's in Journalism · 15 years of teaching experience", featured: true },
+  { name: "Rajesh Sir", role: "Faculty", bio: "Senior mentor at Goyal Academy" },
+  { name: "Ankit Sir", role: "Faculty", bio: "Senior mentor at Goyal Academy" },
+  { name: "Aditi Ma'am", role: "Faculty", bio: "Mentor at Goyal Academy" },
+  { name: "Lavanya Ma'am", role: "Faculty", bio: "Mentor at Goyal Academy" },
+  { name: "Ananya Ma'am", role: "Faculty", bio: "Mentor at Goyal Academy" },
+];
+
+export const RESULTS_12 = [
+  { name: "Peehu Gupta", scores: [["Economics", 93], ["Accounts", 81], ["Business Studies", 83]], highest: 93 },
+  { name: "Kabeer", scores: [["Accounts", 95], ["Economics", 86], ["Business Studies", 81], ["Applied Maths", 70]], highest: 95 },
+  { name: "Tushar Sharma", scores: [["Economics", 90], ["Accounts", 88], ["Business Studies", 71], ["Applied Maths", 70]], highest: 90 },
+];
+
+export const RESULTS_10 = [
+  ["Daksh Jhiriwal", "92 / 97 / 98"], ["Anvita Hardia", "95 / 97 / 93"], ["Unnati Chouhan", "93 / 88 / 75"],
+  ["Ridhima Khandelwal", "94 / 82 / 73"], ["Vatsh Agrawal", "87 / 97 / 98"], ["Atharv Agrawal", "69 / 86 / 60"],
+  ["Swasti Trivedi", "82 / 81 / –"], ["Avni", "91 / 93 / 84"], ["Kushal", "97 / 90 / 86"],
+  ["Garvit Betala", "85 / 76 / 73"], ["Shourya Trivedi", "89 / 82 / 71"], ["Siddharth Vyas", "71 / 76 / 79"],
+  ["Hitisha Agrawal", "83 / 72 / 80"], ["Dhruv Goyal", "76 / 72 / 87"], ["Vinisha Kabra", "91 / 92 / 80"],
+  ["Sudhiksha Jindal", "85 / 71 / 77"], ["Eva Garg", "77 / 70 / 68"], ["Labdhi", "80%"],
+  ["Jiya Bansal", "85 / 79 / –"], ["Nandini", "70%"], ["Dhairya", "83 / 84 / 84"],
+  ["Kumkum", "80%"], ["Heeral Joshi", "75%"], ["Dolly", "67%"],
+  ["Anika Jhiriwal", "86 / 91 / 76"], ["Arav", "65%"], ["Atharv M", "56%"],
+  ["Akshit", "52%"], ["Jainam", "60%"], ["Ansh Goyan", "56%"],
+];
+
+export const ACHIEVERS = [
+  "Rhytham Goyal", "Vaishnavi Agrawal", "Saksham Solanki", "Tushar Sharma", "Madhur Agrawal",
+  "Athang Dixit", "Divyansh Agrawal", "Ansh Goyan", "Amresh Agrawal", "Ridhima Khandelwal",
+  "Rajveer Soni", "Peehu Gupta", "Kanishka Saini", "Shivani Mahajan", "Kabir",
+  "Shivansh Mishra", "Sidharth Vyas", "Nandini Sharma", "Bhavyata Khandelwal",
+];
+
+export const CAREERS = [
+  { title: "Accounting & Finance", roles: ["Accountant", "Senior Accountant", "Finance Executive", "Finance Manager", "CFO"] },
+  { title: "Chartered Accountancy (CA)", roles: ["CA Student", "Articleship", "Chartered Accountant", "Tax Consultant", "Audit Partner"] },
+  { title: "Banking & Financial Services", roles: ["Bank Clerk", "Bank PO", "Credit Analyst", "Relationship Manager", "Branch Manager"] },
+  { title: "Investment & Stock Market", roles: ["Research Analyst", "Equity Analyst", "Investment Advisor", "Portfolio Manager", "Wealth Manager"] },
+  { title: "Taxation & GST", roles: ["GST Executive", "Tax Associate", "GST Consultant", "Tax Manager", "Tax Advisor"] },
+  { title: "Company Secretary (CS)", roles: ["CS Executive", "Compliance Officer", "Legal & Secretarial", "Corporate Advisor", "Company Secretary"] },
+  { title: "Law (LLB)", roles: ["Legal Associate", "Corporate Lawyer", "Tax Lawyer", "Compliance Expert", "Legal Consultant"] },
+  { title: "Digital Marketing", roles: ["SEO Executive", "Social Media Manager", "Performance Marketer", "Digital Strategist", "Agency Owner"] },
+  { title: "Data & Business Analytics", roles: ["Data Analyst", "Business Analyst", "Financial Analyst", "BI Analyst", "Analytics Manager"] },
+  { title: "Entrepreneurship", roles: ["Freelancer", "Startup Founder", "Business Owner", "Investor", "Entrepreneur"] },
+];
+
+export const CAREER_REALITY = "Commerce is not only B.Com + Accountant. Multiple paths, unlimited opportunities. Choose your interest, build your skills, stay consistent, keep growing.";
+
+export const EXAM_PATTERN = [
+  { label: "Main Sections", ipmat: "QA-MCQ, QA-Short Answer, Verbal Ability", npat: "Quant & Numerical Ability, Reasoning & GI, English", set: "General English, Quant, GA, Analytical & Logical Reasoning", cuet: "Language + chosen domain subjects + General Aptitude" },
+  { label: "Pattern", ipmat: "3 sections × 40 min", npat: "120 Q / 100 min", set: "60 Q / 60 min", cuet: "Subject-wise CBT" },
+  { label: "Maths Level", ipmat: "Highest", npat: "Moderate", set: "Moderate", cuet: "Depends on subjects" },
+  { label: "Negative Marking", ipmat: "Yes in MCQ; No in QA-SA", npat: "No", set: "Generally No", cuet: "Depends on current NTA pattern" },
+];
+
+export const SYLLABUS_OVERLAP = [
+  ["Number System", 3, 3, 2, 2], ["Percentage", 3, 3, 3, 3], ["Profit & Loss", 3, 3, 3, 3],
+  ["Ratio & Proportion", 3, 3, 3, 3], ["Average", 3, 3, 3, 3], ["Time-Speed-Distance", 3, 3, 3, 3],
+  ["Time & Work", 3, 3, 3, 3], ["Algebra", 3, 3, 2, 2], ["Geometry", 3, 2, 2, 2],
+  ["Mensuration", 2, 2, 2, 2], ["Permutation & Combination", 3, 2, 2, 2], ["Probability", 3, 2, 1, 1],
+  ["Data Interpretation", 3, 3, 3, 3], ["Logical Reasoning", 2, 3, 3, 3], ["Reading Comprehension", 3, 3, 3, 3],
+  ["Grammar / Vocabulary", 3, 3, 3, 3], ["General Awareness", 0, 3, 3, 3],
+];
+
+export const PREP_STRATEGY = [
+  { title: "Core Mathematics", desc: "Arithmetic, Algebra, Geometry, Number System, Modern Maths, Data Interpretation" },
+  { title: "Common Aptitude", desc: "Logical Reasoning, Analytical Reasoning, Data Interpretation, Reading Comprehension" },
+  { title: "English", desc: "Reading Comprehension, Vocabulary, Grammar, Para-jumbles, Sentence Correction" },
+  { title: "Additional Modules", desc: "SET: GA · CUET: GAT + domain subjects · NPAT: speed-based Quant+Reasoning · IPMAT: higher-level Quant + strong Verbal" },
+];
+
+export const PREP_TIP = "For Class 11–12 students, build IPMAT-level Quant & English first (strong common base), then add GK/SET and CUET-specific prep.";
+
+export const NOTES_GROUPS = [
+  { group: "Class 1st – 7th", detail: "All subjects — worksheets, chapter notes & practice sheets" },
+  { group: "Class 8th – 10th", detail: "Maths, Science & Social Science — notes, sheets & tests" },
+  { group: "Class 11th – 12th", detail: "Commerce, Applied & Core Maths, Science — boards + entrance material" },
+  { group: "IPMAT / CUET", detail: "Quant, Verbal, LR & GA modules for the 2-year program" },
+];
+
+export const CAMPUSES = [
+  { id: "campus-1", name: "Campus 1 — Main Office", area: "Janki Nagar, Navlakha", address: "112, Eish Kripa Building, Janki Nagar, Near Ram Mandir, Navlakha, Indore" },
+  { id: "campus-2", name: "Campus 2 — Junior Play School", area: "Janki Nagar", address: "Junior Play School, 72 Janki Nagar, Indore" },
+  { id: "campus-3", name: "Campus 3", area: "New RTO Road", address: "293, Sanskar Sarovar, Near Empire Victory, New RTO Road, Indore" },
+  { id: "campus-4", name: "Campus 4 — New Campus (Shivmoti)", area: "Shivjoti Nagar, Navlakha", address: "9A, B.J. Vihar Colony, Opposite Shantikunj Apartment, Shivjoti Nagar, Navlakha, Indore" },
+];
+
+export const QUOTES = {
+  founder: "Students don't need a perfect teacher. Students need a happy teacher, who's gonna make them excited to come to school and grow a love for learning.",
+  vision: "The right guidance at the right time can change a student's life.",
+  message: "Dear Parents, At Goyal Academy, we believe education is not just about marks — it's about building confidence, character, and a successful future. Choose quality over shortcuts. Build strong concepts, not just exam preparation. The right teacher can change a student's direction. Consistent guidance creates lifelong confidence. Invest in learning today for a brighter tomorrow. Every child deserves the right environment to grow. Education is the best investment that never loses its value. Thank you for trusting Goyal Academy with your child's future.",
+  philosophy: "The core purpose of education is to provide children with a learning environment which brings out the best in them. Every child possesses a unique set of attributes and abilities which need to be nurtured so they blossom. At Goyal Academy we provide an environment that inspires and motivates children to explore limitless possibilities in their quest for knowledge. Our caring and committed teachers are our pillars of strength — they teach not just with minds, but with their hearts.",
+  testimonial: "Thanks for acknowledging our efforts from parents — Student Tanishk.",
+  testimonialNote: "Because a Teacher doesn't just do a job — they shape many lives.",
+};
+
+export const FOUNDER = {
+  name: "Sunny Goyal",
+  title: "Founder, Managing Director & CEO",
+  line: "Engineer | Entrepreneur | Educationist",
+  badges: ["MPPSC 2019 — Prelims & Mains Cleared", "B.Tech Mechanical, NIT Karnataka", "XII — 91% (PCM)", "X — CGPA 9.04 / 10", "Ex-Assistant Manager, Maruti Suzuki India Ltd"],
+  bio: "A civil-service aspirant who cleared MPPSC 2019 Prelims & Mains, a Mechanical Engineer from NIT Karnataka, and a former Assistant Manager at Maruti Suzuki India Ltd — Sunny Sir brings the discipline of engineering and the rigour of civil-services preparation into every classroom at Goyal Academy.",
+};
+
+export const MILESTONES = [
+  { year: "The Beginning", title: "Campus 1 opens at Janki Nagar", desc: "A single room, a small batch, and one belief — concepts first, marks follow." },
+  { year: "Growing", title: "Campus 2 — Junior Play School", desc: "The youngest Goyal Academy learners get a campus of their own at 72 Janki Nagar." },
+  { year: "Expanding", title: "Campus 3 — New RTO Road", desc: "Sanskar Sarovar becomes home to our growing senior batches." },
+  { year: "2026", title: "Campus 4 — Shivmoti, Navlakha", desc: "Our newest campus at B.J. Vihar Colony — four campuses, one family." },
+];
+
+export const STATS = [
+  { value: "7:1", label: "Student–Faculty Ratio" },
+  { value: "4", label: "Campuses in Indore", count: true },
+  { value: "30", suffix: "+", label: "Class 10th & 12th Toppers (2025)", count: true },
+  { value: "Small", label: "Batch Sizes — Always" },
+];

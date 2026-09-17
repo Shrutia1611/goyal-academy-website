@@ -1,0 +1,54 @@
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import Lenis from "lenis";
+import { Toaster } from "sonner";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import Home from "@/pages/Home";
+import Explore from "@/pages/Explore";
+import About from "@/pages/About";
+import Visit from "@/pages/Visit";
+
+const ScrollManager = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
+
+const LenisRoot = ({ children }) => {
+  useEffect(() => {
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    window.__lenis = lenis;
+    let raf;
+    const loop = (t) => { lenis.raf(t); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); lenis.destroy(); window.__lenis = null; };
+  }, []);
+  return children;
+};
+
+function App() {
+  return (
+    <BrowserRouter>
+      <LenisRoot>
+        <ScrollManager />
+        <div className="min-h-screen bg-cream">
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/explore" element={<Explore />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/visit" element={<Visit />} />
+          </Routes>
+          <Footer />
+        </div>
+        <Toaster position="bottom-center" toastOptions={{ style: { background: "#0B1F3A", color: "#FBF7EF", border: "1px solid rgba(201,162,39,0.4)" } }} />
+      </LenisRoot>
+    </BrowserRouter>
+  );
+}
+
+export default App;
