@@ -3,6 +3,7 @@ import { ChevronDown, MessageCircle, Phone, Star, ExternalLink, HeartHandshake, 
 import { PhotoFrame, PhotoGrid, Lightbox } from "@/components/Photo";
 import { VisionPhotos } from "@/components/VisionPhotos";
 import { usePhotos } from "@/hooks/usePhotos";
+import { useSettings, youtubeId } from "@/hooks/useSettings";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { GoldDivider } from "@/components/Reveal";
 import {
@@ -296,8 +297,28 @@ const SocialBody = () => {
   );
 };
 
-const VideosBody = () => (
+const VideosBody = () => {
+  const { videos } = useSettings();
+  const ids = videos.map(youtubeId).filter(Boolean);
+  return (
   <div className="space-y-6">
+    {ids.length > 0 && (
+      <div data-testid="video-embeds" className={`grid gap-4 ${ids.length > 1 ? "sm:grid-cols-2" : ""}`}>
+        {ids.map((id, i) => (
+          <div key={id} data-testid={`video-embed-${i}`} className="overflow-hidden rounded-2xl border border-forest/10 bg-forest shadow-[0_24px_60px_-35px_rgba(44,62,53,0.5)]">
+            <iframe
+              className="aspect-video w-full"
+              src={`https://www.youtube-nocookie.com/embed/${id}`}
+              title={`Goyal Academy video ${i + 1}`}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        ))}
+      </div>
+    )}
     <div className="rounded-2xl border border-forest/10 bg-forest p-6 text-center text-cream">
       <p className="font-display text-xl font-semibold">Goyal Academy on YouTube</p>
       <p className="mt-2 text-sm text-cream/60">Concept videos, motivation and classroom moments — new uploads regularly.</p>
@@ -307,9 +328,10 @@ const VideosBody = () => (
         </a>
       </div>
     </div>
-    <p className="text-center text-xs text-dim">Featured lesson videos will be embedded here soon — meanwhile, watch everything on our channel.</p>
+    {ids.length === 0 && <p className="text-center text-xs text-dim">Featured lesson videos will be embedded here soon — meanwhile, watch everything on our channel.</p>}
   </div>
-);
+  );
+};
 
 const PtmBody = () => (
   <div className="space-y-5 text-center">

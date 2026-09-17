@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Lock, LogOut, Inbox, Images, ArrowLeft } from "lucide-react";
+import { Lock, LogOut, Inbox, Images, Link2, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { api, adminApi, getToken, setToken, errDetail } from "@/lib/api";
 import { EnquiriesTable } from "@/components/admin/EnquiriesTable";
 import { PhotoManager } from "@/components/admin/PhotoManager";
+import { SettingsPanel } from "@/components/admin/SettingsPanel";
 
 const Login = ({ onDone }) => {
   const [pw, setPw] = useState("");
@@ -59,6 +60,7 @@ const Login = ({ onDone }) => {
 const TABS = [
   { id: "enquiries", label: "Enquiries", icon: Inbox },
   { id: "photos", label: "Photos", icon: Images },
+  { id: "links", label: "Links & Videos", icon: Link2 },
 ];
 
 export default function Admin() {
@@ -105,7 +107,7 @@ export default function Admin() {
         </div>
       </header>
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
-        {tab === "enquiries" ? <EnquiriesTable onAuthError={logout} /> : <PhotoManager onAuthError={logout} />}
+        {tab === "enquiries" ? <EnquiriesTable onAuthError={logout} /> : tab === "links" ? <SettingsPanel onAuthError={logout} /> : <PhotoManager onAuthError={logout} />}
       </div>
     </main>
   );

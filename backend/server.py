@@ -310,6 +310,27 @@ async def reorder_photos(body: ReorderInput, _: bool = Depends(require_admin)):
     return {"ok": True}
 
 
+# ---------------- Settings (links & videos) ----------------
+class Settings(BaseModel):
+    facebook: str = ""
+    linkedin: str = ""
+    videos: List[str] = Field(default_factory=list, max_length=12)
+
+
+@api_router.get("/settings", response_model=Settings)
+async def get_settings():
+    doc = await db.settings.find_one({"id": "site"}, {"_id": 0, "id": 0})
+    return doc or Settings()
+
+
+@api_router.put("/admin/settings", response_model=Settings)
+async def put_settings(body: Settings, _: bool = Depends(require_admin)):
+    data = body.model_dump()
+    data["videos"] = [v.strip() for v in data["videos"] if v.strip()]
+    await db.settings.update_one({"id": "site"}, {"$set": data}, upsert=True)
+    return data
+
+
 app.include_router(api_router)
 
 app.add_middleware(

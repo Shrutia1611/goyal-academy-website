@@ -3,13 +3,21 @@ import { Phone, Instagram, Youtube, Facebook, Linkedin, MessageCircle } from "lu
 import { toast } from "sonner";
 import { BRAND, CAMPUSES } from "@/data/content";
 import { openWhatsApp, DEMO_MSG } from "@/lib/site";
+import { useSettings } from "@/hooks/useSettings";
 
-const socialToast = () => toast.info("Link coming soon — share your page URL with us to activate it.");
+const socialToast = () => toast.info("Link coming soon — this page hasn't been added yet.");
 
 export const SocialIcons = ({ light = true }) => {
+  const { facebook, linkedin } = useSettings();
   const cls = `flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 hover:scale-110 hover:border-terra hover:text-terra ${
     light ? "border-cream/20 text-cream/70" : "border-forest/20 text-forest/70"
   }`;
+  const ext = (href, testid, label, Icon) =>
+    href ? (
+      <a data-testid={testid} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls}><Icon className="h-4 w-4" strokeWidth={1.8} /></a>
+    ) : (
+      <button data-testid={testid} onClick={socialToast} aria-label={label} className={cls}><Icon className="h-4 w-4" strokeWidth={1.8} /></button>
+    );
   return (
     <div className="flex items-center gap-3">
       <a data-testid="social-instagram" href={BRAND.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={cls}>
@@ -18,12 +26,8 @@ export const SocialIcons = ({ light = true }) => {
       <a data-testid="social-youtube" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className={cls}>
         <Youtube className="h-4 w-4" strokeWidth={1.8} />
       </a>
-      <button data-testid="social-facebook" onClick={socialToast} aria-label="Facebook" className={cls}>
-        <Facebook className="h-4 w-4" strokeWidth={1.8} />
-      </button>
-      <button data-testid="social-linkedin" onClick={socialToast} aria-label="LinkedIn" className={cls}>
-        <Linkedin className="h-4 w-4" strokeWidth={1.8} />
-      </button>
+      {ext(facebook, "social-facebook", "Facebook", Facebook)}
+      {ext(linkedin, "social-linkedin", "LinkedIn", Linkedin)}
     </div>
   );
 };

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Mail, CalendarCheck, ArrowUpRight, Quote, ChevronRight, Phone, Instagram, Youtube, ExternalLink } from "lucide-react";
 import { PhotoFrame, PhotoGrid } from "@/components/Photo";
+import { CollageSlider } from "@/components/CollageSlider";
 import { usePhotos } from "@/hooks/usePhotos";
 import { Reveal, SectionHeading, GoldDivider } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
@@ -239,7 +240,7 @@ const ResultsSnapshot = ({ onViewAll }) => {
             View Full Results <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
-        <Reveal><Collage section="toppers" testid="toppers-collage" className="mt-12" /></Reveal>
+        <Reveal><CollageSlider section="toppers" className="mt-12" /></Reveal>
         <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
           {RESULTS_12.map((r, i) => (
             <Reveal key={r.name} delay={i * 0.1} className="w-[280px] shrink-0 snap-start">
@@ -387,7 +388,7 @@ export const SocialWall = ({ onGallery }) => {
           </div>
           <div className="rounded-3xl border border-forest/10 bg-white p-8">
             <p className="font-display text-lg font-semibold text-forest">Find us everywhere</p>
-            <p className="mt-1.5 text-sm text-charcoal/60">Facebook & LinkedIn — links go live soon.</p>
+            <p className="mt-1.5 text-sm text-charcoal/60">Instagram · YouTube · Facebook · LinkedIn</p>
             <div className="mt-5"><SocialIcons light={false} /></div>
           </div>
         </div>

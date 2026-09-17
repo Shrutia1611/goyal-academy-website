@@ -30,12 +30,13 @@ Build a modern, premium, conversion-focused mobile-first website for Goyal Acade
 - Public site wired: hero founder, toppers, faculty (Home/About/modal), gallery section on Home + Gallery modal, About founder/cofounder/vision photos/social grid, Fee chart image in Fees modal, Vision photos in Vision modal.
 - Tested by testing_agent: iteration_1.json — backend 19/20 (only Cache-Control stripped by ingress), frontend 100%.
 
+- (later same day) Toppers/Faculty sections are collage-only (no per-person tags). CollageSlider (full-width swipeable, arrows, dots, lightbox) on Home results. Admin 'Links & Videos' tab -> settings collection {facebook, linkedin, videos[]}; GET /api/settings public, PUT /api/admin/settings. Footer/social buttons use settings; Online Videos modal embeds YouTube (youtube-nocookie) from saved links.
+
 ## Backlog
-- P0: Client uploads photos via /admin; client supplies Facebook/LinkedIn URLs (buttons currently toast "coming soon"); YouTube video IDs to embed in Online Videos modal
+- P0: Client uploads photos + pastes Facebook/LinkedIn/YouTube links in /admin > Links & Videos
 - P1: Instagram live feed widget; async httpx for storage calls
 - P2: Hindi toggle for T&C, results filtering by year/class, downloadable syllabus PDFs
 
 ## Next Tasks
 1. User uploads real photos at /admin
-2. Get Facebook/LinkedIn page URLs → activate social buttons
-3. Get YouTube video IDs → embed in Online Videos section
+2. User pastes Facebook/LinkedIn/YouTube links in admin (self-serve)
