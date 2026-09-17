@@ -1,0 +1,32 @@
+{
+  "summary": "Comprehensive backend + frontend testing for Goyal Academy re-theme + admin photo/enquiry system. 19/20 pytest cases pass; 1 minor Cache-Control failure due to ingress override (backend code is correct). All critical frontend flows verified: admin login (correct+wrong pw), photo upload to gallery/faculty/founder/fees, faculty tag select for teacher, caption blur save, delete confirm dialog, public site rendering of hero founder photo, faculty spotlight (Sunny Goyal), gallery grid + lightbox, gallery-modal, fees category tile modal with fee chart image. No console/page errors on /, /about, /explore, /visit. No mobile 390px horizontal overflow. Enquiry form submitted successfully (POST 200).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/photos/{id}/file", "issue": "Response Cache-Control header returned as 'no-store, no-cache, must-revalidate' — Kubernetes/Cloudflare ingress strips backend's 'public, max-age=86400, immutable'. Backend code is correct; images will not be browser-cached in preview env. Consider using URL-hashed asset paths or accepting proxy behaviour."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py init_storage() uses a module-level mutable `storage_key` without a lock — safe under FastAPI's single-process worker but could race under multi-worker uvicorn. Acceptable for this MVP.",
+    "server.py photo upload uses synchronous `requests.put/get` inside async endpoints — blocks the event loop during large uploads/downloads. Consider httpx.AsyncClient. Not a functional bug.",
+    "Cache-Control set on /photos/{id}/file is being overridden by ingress; if browser caching matters, consider ETag + immutable versioned URLs.",
+    "Login brute-force lockout is per-process in-memory (_attempts dict) — will not survive restart or scale to multiple pods. Acceptable for single-admin site."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "95%", "frontend": "100%"},
+  "test_credentials": "Admin password: Goyal@Admin2026 (POST /api/admin/login {password})",
+  "seed_data_creation": "None — all test uploads and enquiries cleaned up at end via DELETE endpoints.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests live at /app/backend/tests/backend_test.py (pytest, uses REACT_APP_BACKEND_URL). One known minor: Cache-Control assertion in test_get_file will fail behind the current ingress even though backend sends the correct header. All admin flows and public photo rendering work end-to-end with real Emergent object storage."
+}

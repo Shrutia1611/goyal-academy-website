@@ -22,13 +22,20 @@ Build a modern, premium, conversion-focused mobile-first website for Goyal Acade
 - Visit: 4 campus cards with live Google Map embeds + Get Directions, click-to-call numbers, PTM + demo CTAs, admissions banner
 - Footer with campuses, contacts, quick links, social icons, admissions micro-banner
 
+## Implemented (2026-09-17, session 2)
+- Re-theme: terracotta #C85329 / forest #2C3E35 / cream #FDFBF7 / surface #F3EFEA / amber #E8A838; fonts Plus Jakarta Sans (display) + DM Sans (body). Tailwind tokens: forest, terra, cream, surface, ink, dim, line, amber, leaf. (Old navy/gold tokens renamed via sed.)
+- PhotoSlot placeholders removed (user request). New Photo.jsx: PhotoFrame (real img or elegant dark EmptyFrame), PhotoGrid (masonry + Lightbox).
+- Admin (/admin, single password, JWT): Enquiries table (search, status new/contacted/admitted/closed, WhatsApp/call links, CSV export, delete) + Photo Manager (sections gallery/social/fees/vision/faculty[tag]/toppers[tag]/founder/cofounder; drag-drop multi upload with client-side compression, reorder, caption, delete).
+- Backend: Emergent Object Storage (EMERGENT_LLM_KEY), photos collection (soft delete), /api/photos public list + file streaming (in-memory LRU), admin CRUD. GET /api/enquiries now admin-only.
+- Public site wired: hero founder, toppers, faculty (Home/About/modal), gallery section on Home + Gallery modal, About founder/cofounder/vision photos/social grid, Fee chart image in Fees modal, Vision photos in Vision modal.
+- Tested by testing_agent: iteration_1.json — backend 19/20 (only Cache-Control stripped by ingress), frontend 100%.
+
 ## Backlog
-- P0: Client replaces PhotoSlot placeholders with real photos; client supplies Facebook/LinkedIn URLs (buttons currently toast "coming soon")
-- P1: Admin page to view saved enquiries (/api/enquiries data); real YouTube video embeds (needs video IDs); Instagram live feed widget (Elfsight/SnapWidget)
+- P0: Client uploads photos via /admin; client supplies Facebook/LinkedIn URLs (buttons currently toast "coming soon"); YouTube video IDs to embed in Online Videos modal
+- P1: Instagram live feed widget; async httpx for storage calls
 - P2: Hindi toggle for T&C, results filtering by year/class, downloadable syllabus PDFs
 
 ## Next Tasks
-1. Collect real photos from client → replace slots
-2. Get Facebook/LinkedIn page URLs → activate footer/social buttons
+1. User uploads real photos at /admin
+2. Get Facebook/LinkedIn page URLs → activate social buttons
 3. Get YouTube video IDs → embed in Online Videos section
-4. Optional: enquiry admin dashboard
