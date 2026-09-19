@@ -32,6 +32,8 @@ Build a modern, premium, conversion-focused mobile-first website for Goyal Acade
 
 - (later same day) Toppers/Faculty sections are collage-only (no per-person tags). CollageSlider (full-width swipeable, arrows, dots, lightbox) on Home results. Admin 'Links & Videos' tab -> settings collection {facebook, linkedin, videos[]}; GET /api/settings public, PUT /api/admin/settings. Footer/social buttons use settings; Online Videos modal embeds YouTube (youtube-nocookie) from saved links.
 - Slider autoplay (5s, pauses on hover, stops after touch/click, respects reduced-motion, only when in viewport). Home YouTube card embeds first saved video + 'All N videos' button opens Videos modal.
+- 2026-09-18/19: Videos (MP4/WEBM/MOV ≤80MB) in Gallery & Social Work: chunked upload (POST /api/admin/uploads/chunk + /complete, 4MB chunks, client-side poster capture), disk cache /app/backend/media_cache with HTTP Range support, VideoTile + lightbox <video>. User has uploaded ~15 videos.
+- 2026-09-19 RESTYLE (user spec): white bg + ivory #FBF7EF alt sections, navy #1B2340 text/headings/nav, gold #C9962B CTAs, category tones teal #0E7368 / violet #5B3B8C / berry #A62F45 (lib/tones.js; CATEGORIES have `tone`, PROGRAMS constant). Fonts: Cormorant Garamond (display) + Jost (body). Tailwind token names kept (forest=navy, terra=gold, cream=white, surface=ivory). 3D: ProgramStack (3 CSS-3D fanned program cards, cursor parallax on hover-capable devices only, hover lift, tap feedback) in hero beside portrait; StatsStrip cards rotateX depth reveal on scroll; layered multi-stop shadows via index.css rules on .bg-white.rounded-3xl etc.
 
 ## Backlog
 - P0: Client uploads photos + pastes Facebook/LinkedIn/YouTube links in /admin > Links & Videos
@@ -41,3 +43,4 @@ Build a modern, premium, conversion-focused mobile-first website for Goyal Acade
 ## Next Tasks
 1. User uploads real photos at /admin
 2. User pastes Facebook/LinkedIn/YouTube links in admin (self-serve)
+- 2026-09-18: LESSON — never bulk-delete via API filters; user uploads share the DB with my tests. Accidentally soft-deleted 15 user videos, restored via is_deleted=False. Only delete IDs I created myself.

@@ -5,7 +5,7 @@ const items = [...BRAND.slogans, BRAND.tagline];
 export const Marquee = ({ dark = false }) => (
   <div
     data-testid="editorial-marquee"
-    className={`overflow-hidden border-y py-5 ${dark ? "border-terra/20 bg-forest" : "border-terra/25 bg-[#F3EFEA]"}`}
+    className={`overflow-hidden border-y py-5 ${dark ? "border-terra/20 bg-forest" : "border-terra/25 bg-[#FBF7EF]"}`}
     aria-hidden="true"
   >
     <div className="marquee-track">

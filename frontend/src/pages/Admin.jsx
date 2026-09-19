@@ -31,7 +31,7 @@ const Login = ({ onDone }) => {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-sm rounded-3xl border border-line bg-white p-8 shadow-[0_30px_80px_-40px_rgba(44,62,53,0.45)]"
+        className="w-full max-w-sm rounded-3xl border border-line bg-white p-8 shadow-[0_30px_80px_-40px_rgba(27,35,64,0.45)]"
       >
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest text-amber"><Lock className="h-5 w-5" /></div>
         <h1 className="mt-6 font-display text-2xl font-bold tracking-tight text-ink">Admin Access</h1>
@@ -48,7 +48,7 @@ const Login = ({ onDone }) => {
           placeholder="Enter admin password"
         />
         {err && <p data-testid="admin-login-error" className="mt-3 text-xs font-semibold text-terra">{err}</p>}
-        <button data-testid="admin-login-submit" disabled={busy || !pw} className="mt-6 w-full rounded-full bg-forest py-3 text-sm font-bold text-cream transition-all duration-300 hover:bg-[#1E2B25] disabled:opacity-50">
+        <button data-testid="admin-login-submit" disabled={busy || !pw} className="mt-6 w-full rounded-full bg-forest py-3 text-sm font-bold text-cream transition-all duration-300 hover:bg-[#131A33] disabled:opacity-50">
           {busy ? "Checking…" : "Enter Dashboard"}
         </button>
         <Link to="/" data-testid="admin-back-home" className="mt-5 flex items-center justify-center gap-1.5 text-xs font-semibold text-dim transition-colors hover:text-terra"><ArrowLeft className="h-3.5 w-3.5" /> Back to website</Link>

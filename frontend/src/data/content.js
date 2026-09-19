@@ -16,24 +16,31 @@ export const BRAND = {
   englishGroomingPhone: "9424562299",
 };
 
+export const PROGRAMS = [
+  { name: "IIT-JEE", tone: "violet", detail: "Maths · Physics · Chemistry", tag: "Engineering" },
+  { name: "NEET", tone: "teal", detail: "Biology · Chemistry · Physics", tag: "Medical" },
+  { name: "Foundation", tone: "berry", detail: "Classes 1st – 10th · All subjects", tag: "School" },
+  { name: "Commerce", tone: "gold", detail: "11th – 12th · Accounts · Eco · BST · Applied Maths", tag: "IPMAT / CUET" },
+];
+
 export const CATEGORIES = [
-  { id: "gallery", icon: Camera, title: "Photography / Gallery", desc: "Life at Goyal Academy — classrooms & campuses." },
-  { id: "social", icon: HeartHandshake, title: "Social Work", desc: "Festival celebrations & our Blind School initiative." },
-  { id: "videos", icon: Play, title: "Online Videos", desc: "Learn with us on our YouTube channel." },
-  { id: "fees", icon: IndianRupee, title: "Fee Structure", desc: "Class 6th–10th, 11th–12th, IPMAT & JEE — full table." },
-  { id: "terms", icon: ScrollText, title: "Terms & Conditions", desc: "Clear, honest academy policies for parents." },
-  { id: "enquiry", icon: ClipboardPen, title: "Enquiry Form", desc: "30 seconds — we reply on WhatsApp." },
-  { id: "notes", icon: FolderOpen, title: "Notes / Sheets / Drive", desc: "Classwise study material access." },
-  { id: "ptm", icon: Users, title: "PTM Appointment", desc: "Meet Sunny Sir — book via WhatsApp." },
-  { id: "results", icon: Trophy, title: "Results & Achievements", desc: "Last year's toppers database." },
-  { id: "vision", icon: Target, title: "Vision & Director's Message", desc: "Why we teach the way we do." },
-  { id: "usp", icon: Sparkles, title: "Our USP", desc: "Why we're different." },
-  { id: "faculty", icon: GraduationCap, title: "Teachers / Faculty", desc: "Meet the mentors behind the results." },
-  { id: "courses", icon: BookOpen, title: "Courses Offered", desc: "Hope for Future — every class, every stream." },
-  { id: "reasons", icon: ListChecks, title: "10 Reasons", desc: "Why Indore chooses Goyal Academy." },
-  { id: "timings", icon: Clock, title: "Batch Timings", desc: "Main batches + backlog & self-study hours." },
-  { id: "syllabus", icon: BookMarked, title: "Syllabus", desc: "What we cover, class by class." },
-  { id: "careers", icon: Compass, title: "Career Counselling", desc: "Govt Jobs · IPMAT · IIT · NEET roadmaps." },
+  { id: "gallery", tone: "berry", icon: Camera, title: "Photography / Gallery", desc: "Life at Goyal Academy — classrooms & campuses." },
+  { id: "social", tone: "berry", icon: HeartHandshake, title: "Social Work", desc: "Festival celebrations & our Blind School initiative." },
+  { id: "videos", tone: "berry", icon: Play, title: "Online Videos", desc: "Learn with us on our YouTube channel." },
+  { id: "fees", tone: "gold", icon: IndianRupee, title: "Fee Structure", desc: "Class 6th–10th, 11th–12th, IPMAT & JEE — full table." },
+  { id: "terms", tone: "gold", icon: ScrollText, title: "Terms & Conditions", desc: "Clear, honest academy policies for parents." },
+  { id: "enquiry", tone: "gold", icon: ClipboardPen, title: "Enquiry Form", desc: "30 seconds — we reply on WhatsApp." },
+  { id: "notes", tone: "gold", icon: FolderOpen, title: "Notes / Sheets / Drive", desc: "Classwise study material access." },
+  { id: "ptm", tone: "gold", icon: Users, title: "PTM Appointment", desc: "Meet Sunny Sir — book via WhatsApp." },
+  { id: "results", tone: "violet", icon: Trophy, title: "Results & Achievements", desc: "Last year's toppers database." },
+  { id: "vision", tone: "violet", icon: Target, title: "Vision & Director's Message", desc: "Why we teach the way we do." },
+  { id: "usp", tone: "violet", icon: Sparkles, title: "Our USP", desc: "Why we're different." },
+  { id: "faculty", tone: "violet", icon: GraduationCap, title: "Teachers / Faculty", desc: "Meet the mentors behind the results." },
+  { id: "courses", tone: "teal", icon: BookOpen, title: "Courses Offered", desc: "Hope for Future — every class, every stream." },
+  { id: "reasons", tone: "teal", icon: ListChecks, title: "10 Reasons", desc: "Why Indore chooses Goyal Academy." },
+  { id: "timings", tone: "teal", icon: Clock, title: "Batch Timings", desc: "Main batches + backlog & self-study hours." },
+  { id: "syllabus", tone: "teal", icon: BookMarked, title: "Syllabus", desc: "What we cover, class by class." },
+  { id: "careers", tone: "teal", icon: Compass, title: "Career Counselling", desc: "Govt Jobs · IPMAT · IIT · NEET roadmaps." },
 ];
 
 export const FEES = [

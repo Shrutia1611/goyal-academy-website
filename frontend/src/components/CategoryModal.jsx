@@ -38,7 +38,7 @@ export const CategoryModal = ({ category, onClose }) => {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-terra/30 bg-cream shadow-2xl sm:rounded-3xl"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-terra/20 bg-[#F3EFEA] px-6 py-4 sm:px-8">
+            <div className="flex items-center justify-between gap-4 border-b border-terra/20 bg-[#FBF7EF] px-6 py-4 sm:px-8">
               <div className="flex items-center gap-3.5">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full border border-terra/50 bg-forest">
                   <category.icon className="h-5 w-5 text-terra" strokeWidth={1.7} />

@@ -1,7 +1,21 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
-import { photoUrl } from "@/lib/api";
+import { X, ChevronLeft, ChevronRight, Camera, Play } from "lucide-react";
+import { photoUrl, posterUrl, isVideo } from "@/lib/api";
+
+export const VideoTile = ({ p, className = "" }) => (
+  <div className={`relative bg-forest ${className}`}>
+    {p.poster ? (
+      <img src={posterUrl(p)} alt={p.caption || "Video"} loading="lazy" className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+    ) : (
+      <video src={`${photoUrl(p)}#t=0.5`} preload="metadata" muted playsInline className="aspect-video w-full object-cover" />
+    )}
+    <div className="absolute inset-0 flex items-center justify-center bg-ink/20 transition-colors duration-300 group-hover:bg-ink/35">
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cream/90 text-forest shadow-xl transition-transform duration-300 group-hover:scale-110"><Play className="ml-0.5 h-6 w-6 fill-current" /></span>
+    </div>
+    <span className="absolute left-3 top-3 rounded-full bg-terra px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-cream">Video</span>
+  </div>
+);
 
 const initialsOf = (s = "") => s.replace(/[^a-zA-Z ]/g, "").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
@@ -84,6 +98,22 @@ export const Lightbox = ({ photos, index, onClose, onIndex }) => {
               </button>
             </>
           )}
+          {isVideo(photos[index]) ? (
+            <motion.video
+              key={photos[index].id}
+              data-testid="lightbox-video"
+              src={photoUrl(photos[index])}
+              poster={photos[index].poster ? posterUrl(photos[index]) : undefined}
+              controls
+              autoPlay
+              playsInline
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[85vh] w-full max-w-5xl rounded-2xl bg-black shadow-2xl"
+            />
+          ) : (
           <motion.img
             key={photos[index].id}
             src={photoUrl(photos[index])}
@@ -94,6 +124,7 @@ export const Lightbox = ({ photos, index, onClose, onIndex }) => {
             onClick={(e) => e.stopPropagation()}
             className="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl"
           />
+          )}
           {(photos[index].caption || photos.length > 1) && (
             <p className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-cream/10 px-4 py-1.5 text-xs font-semibold text-cream/80">
               {photos[index].caption ? `${photos[index].caption} · ` : ""}{index + 1} / {photos.length}
@@ -121,8 +152,12 @@ export const PhotoGrid = ({ photos, cols = "columns-2 sm:columns-3", limit, empt
             transition={{ duration: 0.55, delay: (i % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="break-inside-avoid"
           >
-            <div data-testid={`photo-grid-item-${i}`} onClick={() => setIdx(i)} className="group relative cursor-zoom-in overflow-hidden rounded-2xl border border-ink/10 bg-surface">
-              <img src={photoUrl(p)} alt={p.caption || ""} loading="lazy" className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+            <div data-testid={`${testid}-item-${i}`} onClick={() => setIdx(i)} className="group relative cursor-zoom-in overflow-hidden rounded-2xl border border-ink/10 bg-surface">
+              {isVideo(p) ? (
+                <VideoTile p={p} />
+              ) : (
+                <img src={photoUrl(p)} alt={p.caption || ""} loading="lazy" className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+              )}
               {p.caption && <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent px-3 pb-2.5 pt-8 text-[11px] font-semibold text-cream">{p.caption}</p>}
             </div>
           </motion.div>

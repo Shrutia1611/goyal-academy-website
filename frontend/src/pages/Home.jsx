@@ -10,7 +10,9 @@ import { Marquee } from "@/components/Marquee";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { CategoryModal } from "@/components/CategoryModal";
 import { SocialIcons } from "@/components/Footer";
-import { CATEGORIES, STATS, RESULTS_12, RESULTS_10, REASONS, FACULTY, QUOTES, BRAND } from "@/data/content";
+import { CATEGORIES, STATS, RESULTS_12, RESULTS_10, REASONS, FACULTY, QUOTES, BRAND, PROGRAMS } from "@/data/content";
+import { tone } from "@/lib/tones";
+import { ProgramStack, useCanHover } from "@/components/ProgramStack";
 import { openWhatsApp, DEMO_MSG, scrollToId } from "@/lib/site";
 
 const HEADLINE = [
@@ -40,11 +42,13 @@ const Counter = ({ to, suffix = "" }) => {
 
 const HeroTilt = ({ children }) => {
   const ref = useRef(null);
+  const canHover = useCanHover();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 120, damping: 18 });
   const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-9, 9]), { stiffness: 120, damping: 18 });
   const onMove = (e) => {
+    if (!canHover) return;
     const r = ref.current.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);
@@ -72,7 +76,26 @@ export const Collage = ({ section, testid, className = "" }) => {
   );
 };
 
-const Hero = ({ onEnquire }) => {
+const ProgramChips = () => (
+  <motion.div
+    data-testid="hero-program-chips"
+    initial={{ opacity: 0, y: 14 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.8, delay: 0.95 }}
+    className="mt-6 flex flex-wrap gap-2"
+  >
+    {PROGRAMS.map((p) => {
+      const t = tone(p.tone);
+      return (
+        <span key={p.name} data-testid={`hero-chip-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold tracking-wide ${t.soft}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${t.dot}`} /> {p.name}
+        </span>
+      );
+    })}
+  </motion.div>
+);
+
+const Hero = ({ onEnquire, onProgram }) => {
   const { first: founder } = usePhotos("founder");
   return (
   <section data-testid="hero-section" className="texture-grain relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-28 lg:pt-44">
@@ -85,7 +108,7 @@ const Hero = ({ onEnquire }) => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="inline-flex items-center gap-2 rounded-full border border-terra/40 bg-[#F8EBE3] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-forest"
+          className="inline-flex items-center gap-2 rounded-full border border-terra/40 bg-[#FBF3DF] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-forest"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-terra" /> Admissions Open · Session 2026–27
         </motion.p>
@@ -112,23 +135,24 @@ const Hero = ({ onEnquire }) => {
         >
           Classes 1st–12th · Commerce · IIT-JEE · NEET · IPMAT/CUET — trusted by hundreds of students across Indore, with a 7:1 student-faculty ratio and batches small enough for every child to be seen.
         </motion.p>
+        <ProgramChips />
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.0 }}
-          className="mt-9 flex flex-wrap items-center gap-4"
+          className="mt-8 flex flex-wrap items-center gap-4"
         >
           <button
             data-testid="hero-enquire-btn"
             onClick={onEnquire}
-            className="flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-cream shadow-[0_18px_40px_-16px_rgba(44,62,53,0.6)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#1E2B25]"
+            className="flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-cream shadow-[0_18px_40px_-16px_rgba(27,35,64,0.6)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#131A33]"
           >
             <Mail className="h-4 w-4 text-terra" /> Enquire Now
           </button>
           <button
             data-testid="hero-demo-btn"
             onClick={() => openWhatsApp(DEMO_MSG)}
-            className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest shadow-[0_18px_40px_-16px_rgba(200,83,41,0.7)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#A9401B]"
+            className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest shadow-[0_18px_40px_-16px_rgba(201,150,43,0.7)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#A87A1E]"
           >
             <CalendarCheck className="h-4 w-4" /> Book Free Demo — ₹2,000 / 7 Days
           </button>
@@ -147,7 +171,7 @@ const Hero = ({ onEnquire }) => {
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto w-full max-w-sm"
+        className="relative mx-auto w-full max-w-sm lg:mb-24"
       >
         <HeroTilt>
           <div className="hero-ring" />
@@ -157,7 +181,7 @@ const Hero = ({ onEnquire }) => {
             ratio="aspect-[4/5]"
             label="Sunny Goyal — Founder & Managing Director"
             alt="Sunny Goyal — Founder & Managing Director"
-            className="shadow-[0_40px_90px_-40px_rgba(44,62,53,0.55)]"
+            className="shadow-[0_40px_90px_-40px_rgba(27,35,64,0.55)]"
             testid="hero-founder-photo"
           />
           <motion.div
@@ -179,6 +203,9 @@ const Hero = ({ onEnquire }) => {
             <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-charcoal/55">Prelims & Mains Cleared</p>
           </motion.div>
         </HeroTilt>
+        <div className="mt-12 flex justify-center lg:absolute lg:-bottom-24 lg:-left-20 lg:mt-0 lg:block xl:-left-28">
+          <ProgramStack onSelect={onProgram} />
+        </div>
       </motion.div>
     </div>
   </section>
@@ -186,15 +213,24 @@ const Hero = ({ onEnquire }) => {
 };
 
 const StatsStrip = () => (
-  <section data-testid="stats-strip" className="bg-forest py-14">
-    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-5 sm:px-8 lg:grid-cols-4">
+  <section data-testid="stats-strip" className="bg-forest py-16 [perspective:1200px]">
+    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-5 sm:px-8 lg:grid-cols-4">
       {STATS.map((s, i) => (
-        <Reveal key={s.label} delay={i * 0.1} className="text-center">
-          <p data-testid={`stat-value-${i}`} className="font-display text-4xl font-bold text-terra sm:text-5xl">
+        <motion.div
+          key={s.label}
+          data-testid={`stat-card-${i}`}
+          initial={{ opacity: 0, rotateX: 28, y: 40, z: -80 }}
+          whileInView={{ opacity: 1, rotateX: 0, y: 0, z: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.9, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformStyle: "preserve-3d" }}
+          className="rounded-3xl border border-white/10 bg-[#252E52] p-6 text-center shadow-[0_1px_2px_rgba(0,0,0,0.2),0_20px_40px_-20px_rgba(0,0,0,0.6)] transition-transform duration-500 hover:-translate-y-1.5"
+        >
+          <p data-testid={`stat-value-${i}`} className="font-display text-4xl font-semibold text-amber sm:text-5xl">
             {s.count ? <Counter to={parseInt(s.value, 10)} suffix={s.suffix || ""} /> : s.value}
           </p>
-          <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-cream/60">{s.label}</p>
-        </Reveal>
+          <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">{s.label}</p>
+        </motion.div>
       ))}
     </div>
   </section>
@@ -213,10 +249,10 @@ const CategoryGrid = ({ onOpen }) => (
           <button
             data-testid={`category-tile-${c.id}`}
             onClick={() => onOpen(c)}
-            className="group flex min-h-[132px] w-full items-start gap-4 rounded-2xl border border-forest/10 bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/50 hover:shadow-[0_24px_50px_-24px_rgba(44,62,53,0.35)]"
+            className="group flex min-h-[132px] w-full items-start gap-4 rounded-2xl border border-forest/10 bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/50 hover:shadow-[0_24px_50px_-24px_rgba(27,35,64,0.35)]"
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3EFEA] transition-colors duration-300 group-hover:bg-forest">
-              <c.icon className="h-5 w-5 text-forest transition-colors duration-300 group-hover:text-terra" strokeWidth={1.7} />
+            <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${tone(c.tone).soft}`}>
+              <c.icon className="h-5 w-5" strokeWidth={1.7} />
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-display text-base font-semibold leading-snug text-forest">{c.title}</p>
@@ -233,7 +269,7 @@ const CategoryGrid = ({ onOpen }) => (
 const ResultsSnapshot = ({ onViewAll }) => {
   const top10 = RESULTS_10.slice(0, 6);
   return (
-    <section data-testid="results-snapshot" id="results" className="bg-[#F3EFEA] py-24">
+    <section data-testid="results-snapshot" id="results" className="bg-[#FBF7EF] py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading align="left" eyebrow="Results & Achievements" title="Class 10th & 12th — Class of 2025" sub="Real students. Real scores. Congratulations to the batch that made us proud." />
@@ -245,12 +281,12 @@ const ResultsSnapshot = ({ onViewAll }) => {
         <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
           {RESULTS_12.map((r, i) => (
             <Reveal key={r.name} delay={i * 0.1} className="w-[280px] shrink-0 snap-start">
-              <div data-testid={`topper-card-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="h-full rounded-3xl border border-terra/30 bg-white p-6 text-center shadow-[0_24px_60px_-35px_rgba(44,62,53,0.4)] transition-transform duration-300 hover:scale-[1.03]">
+              <div data-testid={`topper-card-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="h-full rounded-3xl border border-terra/30 bg-white p-6 text-center shadow-[0_24px_60px_-35px_rgba(27,35,64,0.4)] transition-transform duration-300 hover:scale-[1.03]">
                 <p className="font-display text-xl font-semibold text-forest">{r.name}</p>
                 <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-terra">Class 12th · Highest {r.highest}</p>
                 <div className="mt-4 flex flex-wrap justify-center gap-1.5">
                   {r.scores.map(([s, m]) => (
-                    <span key={s} className="rounded-full bg-[#F3EFEA] px-3 py-1 text-[11px] font-semibold text-charcoal/70">{s} {m}</span>
+                    <span key={s} className="rounded-full bg-[#FBF7EF] px-3 py-1 text-[11px] font-semibold text-charcoal/70">{s} {m}</span>
                   ))}
                 </div>
               </div>
@@ -300,7 +336,7 @@ const FacultySpotlight = () => (
       <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
         {FACULTY.map((f, i) => (
           <Reveal key={f.name} delay={i * 0.07} className="w-[240px] shrink-0 snap-start">
-            <div data-testid={`spotlight-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="group h-full rounded-3xl border border-cream/10 bg-[#364B41] p-6 transition-colors duration-300 hover:border-terra/40">
+            <div data-testid={`spotlight-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="group h-full rounded-3xl border border-cream/10 bg-[#252E52] p-6 transition-colors duration-300 hover:border-terra/40">
               <span className="font-display text-2xl font-semibold text-amber/70">{String(i + 1).padStart(2, "0")}</span>
               <p className="mt-4 font-display text-lg font-semibold">{f.name}</p>
               <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.15em] text-terra">{f.role}</p>
@@ -332,7 +368,7 @@ const Testimonials = () => (
     <SectionHeading eyebrow="Testimonials" title="Words That Keep Us Going" />
     <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
       <Reveal>
-        <div data-testid="testimonial-card-1" className="h-full rounded-3xl border border-terra/30 bg-white p-8 shadow-[0_24px_60px_-40px_rgba(44,62,53,0.4)]">
+        <div data-testid="testimonial-card-1" className="h-full rounded-3xl border border-terra/30 bg-white p-8 shadow-[0_24px_60px_-40px_rgba(27,35,64,0.4)]">
           <Quote className="h-6 w-6 text-terra" strokeWidth={1.5} />
           <p className="mt-5 font-display text-lg italic leading-relaxed text-forest">"{QUOTES.testimonial}"</p>
           <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-charcoal/50">Parent of Tanishk — Student</p>
@@ -366,8 +402,8 @@ export const SocialWall = ({ onGallery, onVideos: onVideosProp }) => {
           <PhotoGrid photos={photos} limit={6} emptyLabel="Campus photographs arriving soon" testid="home-gallery-grid" />
           <div className="mt-6 flex flex-wrap gap-3">
             {photos.length > 0 && (
-              <button data-testid="gallery-view-all-btn" onClick={openGallery} className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#1E2B25]">
-                View Full Gallery · {photos.length} photos <ArrowUpRight className="h-4 w-4 text-amber" />
+              <button data-testid="gallery-view-all-btn" onClick={openGallery} className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#131A33]">
+                View Full Gallery · {photos.length} {photos.length === 1 ? "moment" : "moments"} <ArrowUpRight className="h-4 w-4 text-amber" />
               </button>
             )}
             <a
@@ -451,7 +487,7 @@ export default function Home() {
   };
   return (
     <main>
-      <Hero onEnquire={() => scrollToId("enquiry")} />
+      <Hero onEnquire={() => scrollToId("enquiry")} onProgram={() => setModal(CATEGORIES.find((c) => c.id === "courses"))} />
       <Marquee />
       <StatsStrip />
       <CategoryGrid onOpen={openCategory} />

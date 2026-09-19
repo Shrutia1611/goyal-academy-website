@@ -10,8 +10,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['Jost', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -19,16 +19,20 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
-        forest: '#2C3E35',
-        terra: '#C85329',
-        cream: '#FDFBF7',
-        surface: '#F3EFEA',
-        charcoal: '#161514',
-        ink: '#161514',
-        dim: '#6E6A66',
-        line: '#E6E1DA',
-        amber: '#E8A838',
-        leaf: '#4A6B3C',
+        forest: '#1B2340',
+        terra: '#C9962B',
+        cream: '#FFFFFF',
+        ivory: '#FBF7EF',
+        surface: '#FBF7EF',
+        charcoal: '#1B2340',
+        ink: '#1B2340',
+        dim: '#4A5270',
+        line: '#E7E2D6',
+        amber: '#E3BD62',
+        leaf: '#0E7368',
+        teal: '#0E7368',
+        violet: '#5B3B8C',
+        berry: '#A62F45',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

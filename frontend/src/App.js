@@ -55,7 +55,7 @@ function App() {
       <LenisRoot>
         <ScrollManager />
         <Shell />
-        <Toaster position="bottom-center" toastOptions={{ style: { background: "#2C3E35", color: "#FDFBF7", border: "1px solid rgba(200,83,41,0.4)" } }} />
+        <Toaster position="bottom-center" toastOptions={{ style: { background: "#1B2340", color: "#FFFFFF", border: "1px solid rgba(201,150,43,0.4)" } }} />
       </LenisRoot>
     </BrowserRouter>
   );

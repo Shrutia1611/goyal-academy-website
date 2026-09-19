@@ -12,7 +12,7 @@ const LINKS = [
 ];
 
 const Monogram = ({ size = "h-10 w-10 text-lg" }) => (
-  <div className={`flex ${size} items-center justify-center rounded-full border border-terra/60 bg-forest font-display font-semibold text-terra shadow-[0_0_20px_-6px_rgba(200,83,41,0.6)]`}>
+  <div className={`flex ${size} items-center justify-center rounded-full border border-terra/60 bg-forest font-display font-semibold text-terra shadow-[0_0_20px_-6px_rgba(201,150,43,0.6)]`}>
     S
   </div>
 );
@@ -37,7 +37,7 @@ export const Navbar = () => {
         data-testid="main-navbar"
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-cream/90 py-2 shadow-[0_12px_40px_-18px_rgba(44,62,53,0.35)] backdrop-blur-md"
+            ? "bg-cream/90 py-2 shadow-[0_12px_40px_-18px_rgba(27,35,64,0.35)] backdrop-blur-md"
             : "bg-cream/70 py-4 backdrop-blur-sm"
         }`}
       >
@@ -71,7 +71,7 @@ export const Navbar = () => {
             <button
               data-testid="nav-book-demo-btn"
               onClick={() => openWhatsApp(DEMO_MSG)}
-              className="hidden items-center gap-2 rounded-full bg-terra px-5 py-2.5 text-sm font-bold text-forest shadow-[0_8px_24px_-10px_rgba(200,83,41,0.8)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#A9401B] sm:flex"
+              className="hidden items-center gap-2 rounded-full bg-terra px-5 py-2.5 text-sm font-bold text-forest shadow-[0_8px_24px_-10px_rgba(201,150,43,0.8)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#A87A1E] sm:flex"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
               Book Free Demo

@@ -9,7 +9,6 @@ import hmac
 import time
 import uuid
 import logging
-from collections import OrderedDict
 from datetime import datetime, timezone, timedelta
 from typing import List, Optional
 
@@ -68,21 +67,40 @@ def get_object(path: str) -> bytes:
     return resp.content
 
 
-_file_cache: "OrderedDict[str, bytes]" = OrderedDict()
-FILE_CACHE_MAX = 150
+MEDIA_DIR = ROOT_DIR / "media_cache"
+TMP_DIR = ROOT_DIR / "upload_tmp"
+MEDIA_DIR.mkdir(exist_ok=True)
+TMP_DIR.mkdir(exist_ok=True)
 
 
-def cache_get(k):
-    if k in _file_cache:
-        _file_cache.move_to_end(k)
-        return _file_cache[k]
-    return None
+def ensure_local(storage_path: str) -> Path:
+    p = MEDIA_DIR / Path(storage_path).name
+    if not p.exists():
+        p.write_bytes(get_object(storage_path))
+    return p
 
 
-def cache_put(k, v):
-    _file_cache[k] = v
-    if len(_file_cache) > FILE_CACHE_MAX:
-        _file_cache.popitem(last=False)
+def serve_local(path: Path, media_type: str, range_header: Optional[str]) -> Response:
+    size = path.stat().st_size
+    headers = {"Accept-Ranges": "bytes", "Cache-Control": "public, max-age=86400, immutable"}
+    if range_header and range_header.startswith("bytes="):
+        try:
+            start_s, end_s = range_header[6:].split("-", 1)
+            start = int(start_s) if start_s else 0
+            end = int(end_s) if end_s else min(start + 4 * 1024 * 1024 - 1, size - 1)
+            end = min(end, size - 1)
+            if start > end or start >= size:
+                raise ValueError
+        except ValueError:
+            return Response(status_code=416, headers={"Content-Range": f"bytes */{size}"})
+        with open(path, "rb") as f:
+            f.seek(start)
+            chunk = f.read(end - start + 1)
+        headers["Content-Range"] = f"bytes {start}-{end}/{size}"
+        return Response(content=chunk, status_code=206, media_type=media_type, headers=headers)
+    return Response(content=path.read_bytes(), media_type=media_type, headers=headers)
+
+
 
 
 # ---------------- Admin auth ----------------
@@ -200,14 +218,20 @@ async def delete_enquiry(enquiry_id: str, _: bool = Depends(require_admin)):
 
 # ---------------- Photos ----------------
 SECTIONS = {"gallery", "social", "fees", "vision", "faculty", "toppers", "founder", "cofounder"}
+VIDEO_SECTIONS = {"gallery", "social"}
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
+VIDEO_TYPES = {"video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov"}
 MAX_BYTES = 10 * 1024 * 1024
+MAX_VIDEO_BYTES = 80 * 1024 * 1024
+CHUNK_MAX = 6 * 1024 * 1024
 
 
 class Photo(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str
     section: str
+    kind: str = "image"
+    poster: bool = False
     tag: Optional[str] = None
     caption: Optional[str] = None
     content_type: str
@@ -235,15 +259,103 @@ async def list_photos(section: Optional[str] = None, tag: Optional[str] = None):
 
 
 @api_router.get("/photos/{photo_id}/file")
-async def photo_file(photo_id: str):
+async def photo_file(photo_id: str, request: Request):
     doc = await db.photos.find_one({"id": photo_id, "is_deleted": False}, {"_id": 0})
     if not doc:
         raise HTTPException(status_code=404, detail="Photo not found")
-    data = cache_get(doc["storage_path"])
-    if data is None:
-        data = get_object(doc["storage_path"])
-        cache_put(doc["storage_path"], data)
-    return Response(content=data, media_type=doc["content_type"], headers={"Cache-Control": "public, max-age=86400, immutable"})
+    path = ensure_local(doc["storage_path"])
+    return serve_local(path, doc["content_type"], request.headers.get("range"))
+
+
+@api_router.get("/photos/{photo_id}/poster")
+async def photo_poster(photo_id: str):
+    doc = await db.photos.find_one({"id": photo_id, "is_deleted": False}, {"_id": 0})
+    if not doc or not doc.get("poster_path"):
+        raise HTTPException(status_code=404, detail="Poster not found")
+    path = ensure_local(doc["poster_path"])
+    return serve_local(path, "image/jpeg", None)
+
+
+async def next_order(section: str) -> int:
+    last = await db.photos.find_one({"section": section, "is_deleted": False}, sort=[("order", -1)])
+    return (last["order"] + 1) if last else 0
+
+
+@api_router.post("/admin/uploads/chunk")
+async def upload_chunk(
+    upload_id: str = Form(...),
+    index: int = Form(...),
+    file: UploadFile = File(...),
+    _: bool = Depends(require_admin),
+):
+    if not upload_id.replace("-", "").isalnum() or index < 0 or index > 200:
+        raise HTTPException(status_code=400, detail="Bad chunk")
+    data = await file.read()
+    if len(data) > CHUNK_MAX:
+        raise HTTPException(status_code=413, detail="Chunk too large")
+    d = TMP_DIR / upload_id
+    d.mkdir(exist_ok=True)
+    (d / f"{index:04d}.part").write_bytes(data)
+    return {"ok": True, "index": index}
+
+
+@api_router.post("/admin/uploads/complete", response_model=Photo)
+async def upload_complete(
+    upload_id: str = Form(...),
+    total_chunks: int = Form(...),
+    section: str = Form(...),
+    content_type: str = Form(...),
+    caption: Optional[str] = Form(None),
+    poster: Optional[UploadFile] = File(None),
+    _: bool = Depends(require_admin),
+):
+    if section not in VIDEO_SECTIONS:
+        raise HTTPException(status_code=400, detail="Videos are only allowed in Gallery and Social Work")
+    ctype = content_type.lower()
+    if ctype not in VIDEO_TYPES:
+        raise HTTPException(status_code=400, detail="Only MP4, WEBM or MOV videos are allowed")
+    d = TMP_DIR / upload_id
+    parts = [d / f"{i:04d}.part" for i in range(total_chunks)]
+    if not d.exists() or not all(p.exists() for p in parts):
+        raise HTTPException(status_code=400, detail="Upload incomplete — some chunks are missing, please retry")
+    data = b"".join(p.read_bytes() for p in parts)
+    for p in parts:
+        p.unlink(missing_ok=True)
+    d.rmdir()
+    if len(data) > MAX_VIDEO_BYTES:
+        raise HTTPException(status_code=413, detail="Video is larger than 80 MB")
+    photo_id = str(uuid.uuid4())
+    path = f"{APP_NAME}/videos/{section}/{photo_id}.{VIDEO_TYPES[ctype]}"
+    poster_path = None
+    try:
+        result = put_object(path, data, ctype)
+        if poster is not None:
+            pdata = await poster.read()
+            if pdata:
+                poster_path = put_object(f"{APP_NAME}/videos/{section}/{photo_id}_poster.jpg", pdata, "image/jpeg")["path"]
+                (MEDIA_DIR / Path(poster_path).name).write_bytes(pdata)
+    except requests.HTTPError as e:
+        logger.error(f"Storage upload failed: {e}")
+        raise HTTPException(status_code=502, detail="Cloud storage rejected the upload — please retry")
+    (MEDIA_DIR / Path(result["path"]).name).write_bytes(data)
+    doc = {
+        "id": photo_id,
+        "section": section,
+        "kind": "video",
+        "poster": poster_path is not None,
+        "poster_path": poster_path,
+        "tag": None,
+        "caption": (caption or None),
+        "storage_path": result["path"],
+        "content_type": ctype,
+        "size": len(data),
+        "order": await next_order(section),
+        "is_deleted": False,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await db.photos.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
 
 
 @api_router.post("/admin/photos", response_model=Photo)
@@ -274,6 +386,8 @@ async def upload_photo(
     doc = {
         "id": photo_id,
         "section": section,
+        "kind": "image",
+        "poster": False,
         "tag": (tag or None),
         "caption": (caption or None),
         "storage_path": result["path"],
@@ -284,7 +398,7 @@ async def upload_photo(
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     await db.photos.insert_one(doc)
-    cache_put(result["path"], data)
+    (MEDIA_DIR / Path(result["path"]).name).write_bytes(data)
     doc.pop("_id", None)
     return doc
 

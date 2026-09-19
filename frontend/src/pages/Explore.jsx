@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { CategoryModal } from "@/components/CategoryModal";
 import { CATEGORIES } from "@/data/content";
+import { tone } from "@/lib/tones";
 
 export default function Explore() {
   const [modal, setModal] = useState(null);
@@ -20,15 +21,15 @@ export default function Explore() {
               <button
                 data-testid={`explore-tile-${c.id}`}
                 onClick={() => setModal(c)}
-                className="group relative w-full overflow-hidden rounded-3xl border border-forest/10 bg-white p-7 text-left transition-all duration-400 hover:-translate-y-2 hover:border-terra/50 hover:shadow-[0_35px_70px_-30px_rgba(44,62,53,0.4)]"
+                className="group relative w-full overflow-hidden rounded-3xl border border-forest/10 bg-white p-7 text-left transition-all duration-400 hover:-translate-y-2 hover:border-terra/50 hover:shadow-[0_35px_70px_-30px_rgba(27,35,64,0.4)]"
               >
-                <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-terra/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-2xl transition-opacity duration-500 group-hover:opacity-100" style={{ background: `${tone(c.tone).hex}22` }} />
                 <div className="flex items-start justify-between gap-4">
                   <span className="font-display text-3xl font-semibold text-terra/50 transition-colors duration-300 group-hover:text-terra">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3EFEA] transition-colors duration-300 group-hover:bg-forest">
-                    <c.icon className="h-5 w-5 text-forest transition-colors duration-300 group-hover:text-terra" strokeWidth={1.7} />
+                  <div className={`flex h-12 w-12 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-110 ${tone(c.tone).soft}`}>
+                    <c.icon className="h-5 w-5" strokeWidth={1.7} />
                   </div>
                 </div>
                 <p className="mt-5 font-display text-xl font-semibold leading-snug text-forest">{c.title}</p>

@@ -4,6 +4,7 @@ import { PhotoFrame, PhotoGrid, Lightbox } from "@/components/Photo";
 import { VisionPhotos } from "@/components/VisionPhotos";
 import { usePhotos } from "@/hooks/usePhotos";
 import { useSettings, youtubeId } from "@/hooks/useSettings";
+import { tone, programTone, programLabel } from "@/lib/tones";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { GoldDivider } from "@/components/Reveal";
 import {
@@ -27,7 +28,7 @@ const Table = ({ head, children }) => (
           {head.map((h) => <th key={h} className="px-4 py-3 text-xs font-bold uppercase tracking-[0.12em]">{h}</th>)}
         </tr>
       </thead>
-      <tbody className="[&_tr:nth-child(even)]:bg-[#F3EFEA] [&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_td]:text-charcoal/85">{children}</tbody>
+      <tbody className="[&_tr:nth-child(even)]:bg-[#FBF7EF] [&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_td]:text-charcoal/85">{children}</tbody>
     </table>
   </div>
 );
@@ -57,7 +58,7 @@ const WaButton = ({ msg, children, testid, gold = true }) => (
     data-testid={testid}
     onClick={() => openWhatsApp(msg)}
     className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-300 hover:scale-[1.04] ${
-      gold ? "bg-terra text-forest shadow-[0_10px_30px_-12px_rgba(200,83,41,0.9)] hover:bg-[#A9401B]" : "bg-forest text-cream hover:bg-[#1E2B25]"
+      gold ? "bg-terra text-forest shadow-[0_10px_30px_-12px_rgba(201,150,43,0.9)] hover:bg-[#A87A1E]" : "bg-forest text-cream hover:bg-[#131A33]"
     }`}
   >
     <MessageCircle className="h-4 w-4" strokeWidth={2.2} /> {children}
@@ -96,7 +97,7 @@ const FeeBody = () => (
         </tr>
       ))}
     </Table>
-    <div className="rounded-xl border border-terra/30 bg-[#F8EBE3] p-5">
+    <div className="rounded-xl border border-terra/30 bg-[#FBF3DF] p-5">
       <p className="text-sm font-bold text-forest">Demo Class: ₹2,000 · 7-day duration</p>
       <p className="mt-1 text-xs text-charcoal/60">Fee is valid till 15th March 2027 (for 2026–27 admissions starting 15th March 2026).</p>
     </div>
@@ -170,7 +171,7 @@ const ResultsBody = () => (
       <p className="eyebrow">Meet Our Achievers — Commerce with Applied Maths (11th & 12th)</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {ACHIEVERS.map((a) => (
-          <span key={a} className="rounded-full border border-terra/35 bg-[#F8EBE3] px-4 py-1.5 text-xs font-semibold text-forest">{a}</span>
+          <span key={a} className="rounded-full border border-terra/35 bg-[#FBF3DF] px-4 py-1.5 text-xs font-semibold text-forest">{a}</span>
         ))}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-charcoal/55">Mentored by <span className="font-bold text-forest">Smrati Goyal</span> — B.Com Hons, MBA (Financial Management).</p>
@@ -194,7 +195,7 @@ const CareerBody = () => (
             <div className="flex flex-wrap items-center gap-2">
               {c.roles.map((r, j) => (
                 <span key={r} className="flex items-center gap-2 text-xs font-semibold text-charcoal/75">
-                  <span className={`rounded-full px-3 py-1.5 ${j === c.roles.length - 1 ? "bg-terra text-forest" : "bg-[#F3EFEA]"}`}>{r}</span>
+                  <span className={`rounded-full px-3 py-1.5 ${j === c.roles.length - 1 ? "bg-terra text-forest" : "bg-[#FBF7EF]"}`}>{r}</span>
                   {j < c.roles.length - 1 && <span className="text-terra">→</span>}
                 </span>
               ))}
@@ -305,7 +306,7 @@ const VideosBody = () => {
     {ids.length > 0 && (
       <div data-testid="video-embeds" className={`grid gap-4 ${ids.length > 1 ? "sm:grid-cols-2" : ""}`}>
         {ids.map((id, i) => (
-          <div key={id} data-testid={`video-embed-${i}`} className="overflow-hidden rounded-2xl border border-forest/10 bg-forest shadow-[0_24px_60px_-35px_rgba(44,62,53,0.5)]">
+          <div key={id} data-testid={`video-embed-${i}`} className="overflow-hidden rounded-2xl border border-forest/10 bg-forest shadow-[0_24px_60px_-35px_rgba(27,35,64,0.5)]">
             <iframe
               className="aspect-video w-full"
               src={`https://www.youtube-nocookie.com/embed/${id}`}
@@ -339,7 +340,7 @@ const PtmBody = () => (
     <button
       data-testid="ptm-book-btn"
       onClick={() => openWhatsApp(PTM_MSG)}
-      className="inline-flex items-center gap-2 rounded-full bg-forest px-8 py-4 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#1E2B25]"
+      className="inline-flex items-center gap-2 rounded-full bg-forest px-8 py-4 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#131A33]"
     >
       <CalendarCheck className="h-4 w-4 text-terra" /> Book a PTM Appointment with Sunny Sir
     </button>
@@ -390,8 +391,11 @@ const CoursesBody = () => (
   <div className="space-y-3">
     <p className="font-display text-base italic text-charcoal/70">"Hope for Future" — a course for every dream.</p>
     {COURSES.map((c, i) => (
-      <div key={i} className="flex flex-col gap-1 rounded-xl border border-forest/10 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-display text-base font-semibold text-forest">{c.group}</p>
+      <div key={i} data-testid={`course-row-${i}`} className="flex flex-col gap-2 rounded-xl border border-forest/10 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] ${tone(programTone(c.group + " " + c.detail)).solid}`}>{programLabel(programTone(c.group + " " + c.detail))}</span>
+          <p className="font-display text-lg font-semibold text-forest">{c.group}</p>
+        </div>
         <p className="text-sm text-charcoal/70">{c.detail}</p>
       </div>
     ))}

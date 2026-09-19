@@ -125,7 +125,7 @@ const Journey = () => (
     <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       {MILESTONES.map((m, i) => (
         <Reveal key={m.title} delay={i * 0.1}>
-          <div data-testid={`milestone-${i + 1}`} className="group flex h-full flex-col rounded-3xl border border-forest/10 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-terra/50 hover:shadow-[0_30px_60px_-35px_rgba(44,62,53,0.4)]">
+          <div data-testid={`milestone-${i + 1}`} className="group flex h-full flex-col rounded-3xl border border-forest/10 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-terra/50 hover:shadow-[0_30px_60px_-35px_rgba(27,35,64,0.4)]">
             <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-terra">{m.year}</span>
             <h3 className="mt-3 font-display text-xl font-semibold leading-snug text-forest">{m.title}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal/60">{m.desc}</p>
@@ -137,7 +137,7 @@ const Journey = () => (
 );
 
 const FacultyCard = ({ f, i }) => (
-  <div data-testid={`about-faculty-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="group h-full rounded-3xl border border-cream/10 bg-[#364B41] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/40">
+  <div data-testid={`about-faculty-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="group h-full rounded-3xl border border-cream/10 bg-[#252E52] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/40">
     <span className="font-display text-2xl font-semibold text-amber/70">{String(i + 1).padStart(2, "0")}</span>
     <p className="mt-4 font-display text-lg font-semibold">{f.name}</p>
     <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.15em] text-amber">{f.role}</p>
@@ -167,7 +167,7 @@ const UspSection = () => (
     <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {USP.map((u, i) => (
         <Reveal key={u.title} delay={(i % 3) * 0.08}>
-          <div className="h-full rounded-3xl border border-terra/25 bg-[#F8EBE3] p-7 transition-transform duration-300 hover:scale-[1.02]">
+          <div className="h-full rounded-3xl border border-terra/25 bg-[#FBF3DF] p-7 transition-transform duration-300 hover:scale-[1.02]">
             <span className="font-display text-2xl font-semibold text-terra/70">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="mt-3 font-display text-xl font-semibold text-forest">{u.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{u.desc}</p>
@@ -204,7 +204,7 @@ const GivingBack = () => {
       <Reveal delay={0.2}>
         <div className="mt-14 flex flex-col items-center gap-5 rounded-3xl bg-forest p-10 text-center text-cream">
           <p className="font-display text-2xl font-semibold sm:text-3xl">Come see the difference in person.</p>
-          <button data-testid="about-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-105 hover:bg-[#A9401B]">
+          <button data-testid="about-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-105 hover:bg-[#A87A1E]">
             <MessageCircle className="h-4 w-4" /> Book a Free Demo Class
           </button>
           <SocialIcons />

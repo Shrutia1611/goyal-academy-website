@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { UploadCloud, Trash2, ChevronLeft, ChevronRight, ImagePlus } from "lucide-react";
 import { toast } from "sonner";
-import { adminApi, errDetail, photoUrl } from "@/lib/api";
+import { adminApi, errDetail, photoUrl, isVideo } from "@/lib/api";
+import { VideoTile } from "@/components/Photo";
 import { refreshPhotos } from "@/hooks/usePhotos";
 
 export const SECTIONS = [
-  { id: "gallery", label: "Photo Gallery", hint: "Unlimited — classrooms, campus, celebrations, events. Shows on Home & the Gallery card." },
-  { id: "social", label: "Social Work", hint: "Festival celebrations, Blind School initiative and community moments." },
+  { id: "gallery", label: "Photo & Video Gallery", video: true, hint: "Unlimited photos and videos — classrooms, campus, celebrations, events. Shows on Home & the Gallery card." },
+  { id: "social", label: "Social Work", video: true, hint: "Photos and videos — festival celebrations, Blind School initiative and community moments." },
   { id: "fees", label: "Fee Structure Chart", hint: "Upload 1–2 images of the official fee chart. Shown inside the Fee Structure card." },
   { id: "vision", label: "Vision & Director's Message", hint: "2–3 photos shown beside the Director's message (About page + card)." },
   { id: "faculty", label: "Faculty Collage", hint: "Upload a collage (or a few group photos) of all teachers — shown in Faculty sections on Home, About and the Teachers card." },
@@ -16,6 +17,30 @@ export const SECTIONS = [
 ];
 
 const MAX_EDGE = 1800;
+const CHUNK = 4 * 1024 * 1024;
+const MAX_VIDEO = 80 * 1024 * 1024;
+const VIDEO_RE = /^video\/(mp4|webm|quicktime)$/;
+
+const capturePoster = (file) =>
+  new Promise((resolve) => {
+    const v = document.createElement("video");
+    const url = URL.createObjectURL(file);
+    const done = (blob) => { URL.revokeObjectURL(url); resolve(blob || null); };
+    v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = url;
+    v.onloadeddata = () => { v.currentTime = Math.min(1, (v.duration || 2) / 2); };
+    v.onseeked = () => {
+      try {
+        const c = document.createElement("canvas");
+        const scale = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+        c.width = Math.round(v.videoWidth * scale); c.height = Math.round(v.videoHeight * scale);
+        c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+        c.toBlob(done, "image/jpeg", 0.82);
+      } catch { done(null); }
+    };
+    v.onerror = () => done(null);
+    setTimeout(() => done(null), 8000);
+  });
+
 const compress = (file) =>
   new Promise((resolve) => {
     if (file.type === "image/png" && file.size < 1.5 * 1024 * 1024) return resolve(file);
@@ -53,20 +78,48 @@ export const PhotoManager = ({ onAuthError }) => {
   };
   useEffect(() => { if (!section.tags || tag) load(); }, [section, tag]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const uploadVideo = async (file, i) => {
+    if (file.size > MAX_VIDEO) throw new Error("Video is larger than 80 MB — please trim or compress it first");
+    const setPct = (pct) => setQueue((q) => q.map((x, j) => (j === i ? { ...x, pct } : x)));
+    const poster = await capturePoster(file);
+    const uploadId = crypto.randomUUID();
+    const total = Math.ceil(file.size / CHUNK);
+    for (let c = 0; c < total; c++) {
+      const fd = new FormData();
+      fd.append("upload_id", uploadId);
+      fd.append("index", String(c));
+      fd.append("file", file.slice(c * CHUNK, (c + 1) * CHUNK), "chunk");
+      await adminApi.post("/admin/uploads/chunk", fd);
+      setPct(Math.round(((c + 1) / total) * 90));
+    }
+    const fd = new FormData();
+    fd.append("upload_id", uploadId);
+    fd.append("total_chunks", String(total));
+    fd.append("section", section.id);
+    fd.append("content_type", file.type);
+    if (poster) fd.append("poster", poster, "poster.jpg");
+    await adminApi.post("/admin/uploads/complete", fd);
+    setPct(100);
+  };
+
   const upload = async (files) => {
-    const list = Array.from(files).filter((f) => /^image\/(jpeg|png|webp)$/.test(f.type));
-    if (!list.length) return toast.error("Only JPG, PNG or WEBP images are allowed");
+    const list = Array.from(files).filter((f) => /^image\/(jpeg|png|webp)$/.test(f.type) || (section.video && VIDEO_RE.test(f.type)));
+    if (!list.length) return toast.error(section.video ? "Only JPG, PNG, WEBP images or MP4, WEBM, MOV videos are allowed" : "Only JPG, PNG or WEBP images are allowed");
     if (section.single && photos.length + list.length > 1) return toast.error("This slot holds one photo — delete the current one first");
     setQueue(list.map((f) => ({ name: f.name, pct: 0 })));
     let ok = 0;
     for (let i = 0; i < list.length; i++) {
       try {
-        const file = await compress(list[i]);
-        const fd = new FormData();
-        fd.append("file", file);
-        fd.append("section", section.id);
-        if (tag) fd.append("tag", tag);
-        await adminApi.post("/admin/photos", fd, { onUploadProgress: (ev) => setQueue((q) => q.map((x, j) => (j === i ? { ...x, pct: Math.round((ev.loaded / (ev.total || 1)) * 100) } : x))) });
+        if (VIDEO_RE.test(list[i].type)) {
+          await uploadVideo(list[i], i);
+        } else {
+          const file = await compress(list[i]);
+          const fd = new FormData();
+          fd.append("file", file);
+          fd.append("section", section.id);
+          if (tag) fd.append("tag", tag);
+          await adminApi.post("/admin/photos", fd, { onUploadProgress: (ev) => setQueue((q) => q.map((x, j) => (j === i ? { ...x, pct: Math.round((ev.loaded / (ev.total || 1)) * 100) } : x))) });
+        }
         ok++;
       } catch (e) {
         if (e?.response?.status === 401) return onAuthError();
@@ -74,7 +127,7 @@ export const PhotoManager = ({ onAuthError }) => {
       }
     }
     setQueue([]);
-    if (ok) toast.success(`${ok} photo${ok > 1 ? "s" : ""} uploaded`);
+    if (ok) toast.success(`${ok} file${ok > 1 ? "s" : ""} uploaded`);
     refreshPhotos();
     load();
   };
@@ -133,20 +186,20 @@ export const PhotoManager = ({ onAuthError }) => {
           onClick={() => inputRef.current?.click()}
           className={`mt-6 flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed px-6 py-12 text-center transition-colors ${drag ? "border-terra bg-terra/5" : "border-line bg-white hover:border-terra/60"}`}
         >
-          <input ref={inputRef} data-testid="photo-file-input" type="file" accept="image/jpeg,image/png,image/webp" multiple={!section.single} className="hidden" onChange={(e) => { upload(e.target.files); e.target.value = ""; }} />
+          <input ref={inputRef} data-testid="photo-file-input" type="file" accept={section.video ? "image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" : "image/jpeg,image/png,image/webp"} multiple={!section.single} className="hidden" onChange={(e) => { upload(e.target.files); e.target.value = ""; }} />
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-forest text-amber"><UploadCloud className="h-6 w-6" /></div>
-          <p className="mt-4 font-display text-base font-bold text-ink">Drop photos here or tap to choose</p>
-          <p className="mt-1 text-xs text-dim">JPG · PNG · WEBP · up to 10 MB each — photos are optimised automatically{section.single ? " · one photo for this slot" : " · select many at once"}</p>
+          <p className="mt-4 font-display text-base font-bold text-ink">{section.video ? "Drop photos or videos here, or tap to choose" : "Drop photos here or tap to choose"}</p>
+          <p className="mt-1 text-xs text-dim">JPG · PNG · WEBP up to 10 MB{section.video ? " · MP4 / MOV / WEBM videos up to 80 MB" : ""} — photos are optimised automatically{section.single ? " · one photo for this slot" : " · select many at once"}</p>
           {queue.length > 0 && (
             <div data-testid="photo-upload-progress" className="mt-6 w-full max-w-sm">
               <div className="h-2 overflow-hidden rounded-full bg-surface"><div className="h-full rounded-full bg-terra transition-all duration-300" style={{ width: `${progress}%` }} /></div>
-              <p className="mt-2 text-xs font-semibold text-dim">Uploading {queue.length} photo{queue.length > 1 ? "s" : ""} · {progress}%</p>
+              <p className="mt-2 text-xs font-semibold text-dim">Uploading {queue.length} file{queue.length > 1 ? "s" : ""} · {progress}%</p>
             </div>
           )}
         </div>
 
         <div className="mt-8 flex items-center justify-between">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-dim"><span data-testid="photo-count">{photos.length}</span> photo{photos.length !== 1 ? "s" : ""} live{tag ? ` · ${tag}` : ""}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-dim"><span data-testid="photo-count">{photos.length}</span> {section.video ? "file" : "photo"}{photos.length !== 1 ? "s" : ""} live{tag ? ` · ${tag}` : ""}</p>
           {photos.length > 1 && <p className="text-xs text-dim">Use ‹ › to reorder — first photo shows first</p>}
         </div>
 
@@ -159,7 +212,11 @@ export const PhotoManager = ({ onAuthError }) => {
             {photos.map((p, i) => (
               <div key={p.id} data-testid={`photo-admin-item-${i}`} className="group overflow-hidden rounded-2xl border border-line bg-white">
                 <div className="relative aspect-square overflow-hidden bg-surface">
-                  <img src={photoUrl(p)} alt={p.caption || ""} className="h-full w-full object-cover" />
+                  {isVideo(p) ? (
+                    <div className="group h-full"><VideoTile p={p} className="h-full [&>img]:h-full [&>video]:h-full [&>video]:aspect-auto" /></div>
+                  ) : (
+                    <img src={photoUrl(p)} alt={p.caption || ""} className="h-full w-full object-cover" />
+                  )}
                   <div className="absolute inset-x-0 top-0 flex justify-between p-2">
                     <div className="flex gap-1">
                       <button data-testid={`photo-move-left-${i}`} onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move earlier" className="flex h-7 w-7 items-center justify-center rounded-full bg-cream/90 text-ink shadow disabled:opacity-30"><ChevronLeft className="h-4 w-4" /></button>

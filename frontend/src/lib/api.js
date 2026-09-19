@@ -4,6 +4,8 @@ export const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 export const api = axios.create({ baseURL: API });
 
 export const photoUrl = (p) => `${API}/photos/${p.id}/file`;
+export const posterUrl = (p) => `${API}/photos/${p.id}/poster`;
+export const isVideo = (p) => p?.kind === "video";
 
 export const TOKEN_KEY = "ga_admin_token";
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
