@@ -1,0 +1,31 @@
+{
+  "summary": "Iteration 2 restructure testing (Goyal Academy). Backend: 9/9 new tests pass — enquiry.school persists (with default ''), 5 new photo sections (students/results/payment_upi/payment_cash/logo) accept uploads, unknown section returns 400. Frontend: All required content restructuring verified — Home hero (15:1 badge, 2019 Interview Aspirant, tagline split), 5 program items exact match, home section order (hero → enquiry → category → demo → faculty → terms → feedback), 4 category tiles with modals (timings 6 rows, fees payment_upi/cash slots, syllabus first 2 accordions), 9 faculty (Suchita Bansal with subject+quals, Jaishri Gupta 'Qualification to be confirmed'), Terms & Feedback placeholders. Navbar: 6 links + PTM Appointment CTA, no Book Demo in nav, mobile PTM present. /content: heading, YouTube link @SunnyGoyalClasses, 10 career items with roles + intro/closing. /gallery: 3 sections in order. /results: heading, 3 Class-12 cards, 30 Class-10 items, more-section. /about: Vision → Director → Faculty order correct, 'Three Campuses' present, 'Four Campuses' absent. /visit: exactly 3 campus cards (1,2,4), no Sanskar Sarovar, Book a Demo Class without ₹2,000. Admin: all new photo sections listed, faculty tag select has all 9 new teacher names, Enquiries table has 'School' column. No console errors on any page. No mobile 390px overflow. Fixed 1 small bug (see below).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_restructure.py",
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_iter2.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "PhotoFrame previously dropped `testid` when photo was null — fixed by forwarding testid to EmptyFrame so `payment-upi-slot`/`payment-cash-slot` (and any other placeholder) always have their testids regardless of upload state.",
+    "server.py still uses synchronous requests inside async endpoints (carryover from iter 1) — non-blocking issue but consider httpx.AsyncClient for high-traffic scenarios.",
+    "Login brute-force lockout is per-process in-memory (_attempts dict) — will not survive restart; acceptable for single-admin site."
+  ],
+  "updated_files": [
+    "/app/frontend/src/components/Photo.jsx",
+    "/app/backend/tests/test_restructure.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "Admin password: Goyal@Admin2026 via POST /api/admin/login",
+  "seed_data_creation": "None — all test-created enquiries and photo uploads deleted at end; only newly-created IDs were touched. Real client media preserved.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iter 2 new tests in /app/backend/tests/test_restructure.py (9 tests, all pass). Original iter-1 backend_test.py still valid. One small fix applied: PhotoFrame now forwards testid to EmptyFrame so placeholder slots (payment_upi/payment_cash and any other empty photo section) expose their testid even before content upload.",
+  "rca of the issue": "Bug: payment-upi-slot / payment-cash-slot testids not present when no photos uploaded to those sections. RCA: PhotoFrame short-circuits to <EmptyFrame> when photo is null, but EmptyFrame hard-coded data-testid='empty-frame' and did not accept a testid prop. Fix: added testid param to EmptyFrame (defaults to 'empty-frame') and forwarded it from PhotoFrame's null branch. Re-tested: both slots render with correct testids."
+}

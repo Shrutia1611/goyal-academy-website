@@ -19,9 +19,9 @@ export const VideoTile = ({ p, className = "" }) => (
 
 const initialsOf = (s = "") => s.replace(/[^a-zA-Z ]/g, "").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
-export const EmptyFrame = ({ ratio = "aspect-[4/5]", label, initials, icon: Icon = Camera, className = "", rounded = "rounded-3xl" }) => (
+export const EmptyFrame = ({ ratio = "aspect-[4/5]", label, initials, icon: Icon = Camera, className = "", rounded = "rounded-3xl", testid }) => (
   <div
-    data-testid="empty-frame"
+    data-testid={testid || "empty-frame"}
     className={`empty-frame relative flex flex-col items-center justify-center overflow-hidden ${rounded} ${ratio} ${className}`}
     aria-hidden="true"
   >
@@ -37,7 +37,7 @@ export const EmptyFrame = ({ ratio = "aspect-[4/5]", label, initials, icon: Icon
 );
 
 export const PhotoFrame = ({ photo, ratio = "aspect-[4/5]", alt = "", className = "", rounded = "rounded-3xl", label, initials, icon, onClick, priority = false, testid }) => {
-  if (!photo) return <EmptyFrame ratio={ratio} label={label} initials={initials} icon={icon} className={className} rounded={rounded} />;
+  if (!photo) return <EmptyFrame ratio={ratio} label={label} initials={initials} icon={icon} className={className} rounded={rounded} testid={testid} />;
   return (
     <div
       data-testid={testid || `photo-${photo.section}`}

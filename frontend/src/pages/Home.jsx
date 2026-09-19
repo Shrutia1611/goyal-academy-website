@@ -104,7 +104,7 @@ const Hero = ({ onEnquire, onProgram }) => {
               <p data-testid="hero-ratio-badge" className="font-display text-lg font-bold text-forest">15:1</p>
               <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-charcoal/55">Student–Faculty</p>
             </motion.div>
-            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.35, duration: 0.7 }} className="absolute -right-4 bottom-10 rounded-2xl border border-terra/30 bg-cream/80 px-4 py-2.5 shadow-lg backdrop-blur-md">
+            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.35, duration: 0.7 }} className="absolute -right-4 bottom-44 rounded-2xl border border-terra/30 bg-cream/80 px-4 py-2.5 shadow-lg backdrop-blur-md">
               <p className="font-display text-lg font-bold text-forest">MPPSC 2019</p>
               <p data-testid="hero-mppsc-badge" className="text-[10px] font-bold uppercase tracking-[0.15em] text-charcoal/55">Prelims & Mains Cleared · 2019 Interview Aspirant</p>
             </motion.div>
