@@ -33,7 +33,7 @@ export const EnquiriesTable = ({ onAuthError }) => {
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return rows.filter((r) => (status === "all" || (r.status || "new") === status) && (!s || [r.name, r.cls, r.subject, r.contact].join(" ").toLowerCase().includes(s)));
+    return rows.filter((r) => (status === "all" || (r.status || "new") === status) && (!s || [r.name, r.cls, r.school, r.subject, r.contact].join(" ").toLowerCase().includes(s)));
   }, [rows, q, status]);
 
   const setRowStatus = async (id, st) => {
@@ -47,8 +47,8 @@ export const EnquiriesTable = ({ onAuthError }) => {
   };
 
   const exportCsv = () => {
-    const head = ["Name", "Class", "Subject", "Contact", "Status", "Date"];
-    const lines = filtered.map((r) => [r.name, r.cls, r.subject, r.contact, r.status || "new", fmt(r.timestamp)].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    const head = ["Name", "Class", "School", "Subject", "Contact", "Status", "Date"];
+    const lines = filtered.map((r) => [r.name, r.cls, r.school || "", r.subject, r.contact, r.status || "new", fmt(r.timestamp)].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
     const blob = new Blob([[head.join(","), ...lines].join("\n")], { type: "text/csv" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -93,10 +93,10 @@ export const EnquiriesTable = ({ onAuthError }) => {
           <p data-testid="enquiries-empty" className="p-10 text-center text-sm text-dim">No enquiries match.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-left text-sm">
+            <table className="w-full min-w-[940px] text-left text-sm">
               <thead>
                 <tr className="bg-surface text-[11px] font-bold uppercase tracking-[0.14em] text-dim">
-                  <th className="px-5 py-3">Student</th><th className="px-5 py-3">Class</th><th className="px-5 py-3">Subject</th><th className="px-5 py-3">Contact</th><th className="px-5 py-3">Received</th><th className="px-5 py-3">Status</th><th className="px-5 py-3"></th>
+                  <th className="px-5 py-3">Student</th><th className="px-5 py-3">Class</th><th className="px-5 py-3">School</th><th className="px-5 py-3">Subject</th><th className="px-5 py-3">Contact</th><th className="px-5 py-3">Received</th><th className="px-5 py-3">Status</th><th className="px-5 py-3"></th>
                 </tr>
               </thead>
               <tbody>
@@ -104,6 +104,7 @@ export const EnquiriesTable = ({ onAuthError }) => {
                   <tr key={r.id} data-testid={`enquiry-row-${r.id}`} className="border-t border-line align-middle transition-colors hover:bg-cream">
                     <td className="px-5 py-3.5 font-display font-semibold text-ink">{r.name}</td>
                     <td className="px-5 py-3.5 text-ink/80">{r.cls}</td>
+                    <td className="px-5 py-3.5 text-ink/80">{r.school || "—"}</td>
                     <td className="px-5 py-3.5 text-ink/80">{r.subject}</td>
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-2">

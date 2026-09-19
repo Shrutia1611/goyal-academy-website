@@ -4,15 +4,21 @@ import { toast } from "sonner";
 import { adminApi, errDetail, photoUrl, isVideo } from "@/lib/api";
 import { VideoTile } from "@/components/Photo";
 import { refreshPhotos } from "@/hooks/usePhotos";
+import { FACULTY } from "@/data/content";
 
 export const SECTIONS = [
-  { id: "gallery", label: "Photo & Video Gallery", video: true, hint: "Unlimited photos and videos — classrooms, campus, celebrations, events. Shows on Home & the Gallery card." },
-  { id: "social", label: "Social Work", video: true, hint: "Photos and videos — festival celebrations, Blind School initiative and community moments." },
+  { id: "gallery", label: "Gallery", video: true, hint: "Photos and videos of the academy — shown in the Gallery section of the Gallery page." },
+  { id: "students", label: "Hear It From Our Students", video: true, hint: "Videos of students speaking — first section of the Gallery page." },
+  { id: "social", label: "Social Events & Festivals", video: true, hint: "Photos and videos — festival celebrations, Blind School initiative and community moments." },
+  { id: "results", label: "Results & Achievements Photos", hint: "Extra photos for the Results and Achievements page." },
+  { id: "payment_upi", label: "UPI Payment QR", hint: "One image — the UPI QR code shown under Payment Options in the Fees card.", single: true },
+  { id: "payment_cash", label: "Cash / Installments Image", hint: "One image — shown under Payment Options in the Fees card.", single: true },
+  { id: "logo", label: "Site Logo", hint: "One image — replaces the 'S' monogram in the navbar, footer and browser tab (favicon). Square PNG works best.", single: true },
   { id: "fees", label: "Fee Structure Chart", hint: "Upload 1–2 images of the official fee chart. Shown inside the Fee Structure card." },
   { id: "vision", label: "Vision & Director's Message", hint: "2–3 photos shown beside the Director's message (About page + card)." },
-  { id: "faculty", label: "Faculty Collage", hint: "Upload a collage (or a few group photos) of all teachers — shown in Faculty sections on Home, About and the Teachers card." },
-  { id: "toppers", label: "Toppers Collage (Class 12th)", hint: "Upload one collage with all toppers' photos — shown in the Results section and the Results card." },
-  { id: "founder", label: "Founder Portrait", hint: "Sunny Sir's portrait — appears in the Home hero and About page.", single: true },
+  { id: "faculty", label: "Teachers / Faculty", hint: "One portrait per teacher — pick the teacher, then upload. Shown beside their name on Home and About.", tags: FACULTY.map((f) => f.name) },
+  { id: "toppers", label: "Toppers Collage (Class 12th)", hint: "Upload one collage with all toppers' photos — shown at the top of the Results and Achievements page." },
+  { id: "founder", label: "Founder Portrait", hint: "Sunny Sir's portrait — Home hero and About page.", single: true },
   { id: "cofounder", label: "Co-Founder Portrait", hint: "Aayushi Ma'am's portrait — appears on the About page.", single: true },
 ];
 

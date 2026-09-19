@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { BRAND, CAMPUSES } from "@/data/content";
 import { openWhatsApp, DEMO_MSG } from "@/lib/site";
 import { useSettings } from "@/hooks/useSettings";
+import { Logo } from "@/components/Logo";
 
 const socialToast = () => toast.info("Link coming soon — this page hasn't been added yet.");
 
@@ -44,7 +45,7 @@ export const Footer = () => (
           onClick={() => openWhatsApp(DEMO_MSG)}
           className="flex items-center gap-2 rounded-full bg-terra px-5 py-2 text-xs font-bold text-forest transition-transform duration-300 hover:scale-105"
         >
-          <MessageCircle className="h-3.5 w-3.5" strokeWidth={2.2} /> Book Free Demo
+          <MessageCircle className="h-3.5 w-3.5" strokeWidth={2.2} /> Book Demo
         </button>
       </div>
     </div>
@@ -52,7 +53,7 @@ export const Footer = () => (
     <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
       <div>
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-terra/60 font-display text-xl font-semibold text-terra">S</div>
+          <Logo size="h-11 w-11 text-xl" />
           <p className="font-display text-xl font-semibold">Goyal Academy</p>
         </div>
         <p className="mt-5 font-display text-sm italic leading-relaxed text-cream/60">"{BRAND.tagline}"</p>
@@ -75,7 +76,9 @@ export const Footer = () => (
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-terra">Quick Links</p>
         <ul className="mt-5 space-y-3 text-sm text-cream/70">
           <li><Link data-testid="footer-link-home" to="/" className="transition-colors hover:text-terra">Home</Link></li>
-          <li><Link data-testid="footer-link-menu" to="/explore" className="transition-colors hover:text-terra">Menu — Explore Everything</Link></li>
+          <li><Link data-testid="footer-link-content" to="/content" className="transition-colors hover:text-terra">Content</Link></li>
+          <li><Link data-testid="footer-link-gallery" to="/gallery" className="transition-colors hover:text-terra">Gallery</Link></li>
+          <li><Link data-testid="footer-link-results" to="/results" className="transition-colors hover:text-terra">Results and Achievements</Link></li>
           <li><Link data-testid="footer-link-about" to="/about" className="transition-colors hover:text-terra">About Us</Link></li>
           <li><Link data-testid="footer-link-visit" to="/visit" className="transition-colors hover:text-terra">Visit Us</Link></li>
           <li><a data-testid="footer-link-instagram" href={BRAND.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-terra">Instagram {BRAND.instagramHandle}</a></li>

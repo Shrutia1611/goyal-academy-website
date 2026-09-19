@@ -5,7 +5,10 @@ import { Toaster } from "sonner";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import Home from "@/pages/Home";
-import Explore from "@/pages/Explore";
+import Content from "@/pages/Content";
+import Gallery from "@/pages/Gallery";
+import Results from "@/pages/Results";
+import { useFavicon } from "@/components/Logo";
 import About from "@/pages/About";
 import Visit from "@/pages/Visit";
 import Admin from "@/pages/Admin";
@@ -33,13 +36,17 @@ const LenisRoot = ({ children }) => {
 
 const Shell = () => {
   const { pathname } = useLocation();
+  useFavicon();
   const isAdmin = pathname.startsWith("/admin");
   return (
     <div className="min-h-screen bg-cream">
       {!isAdmin && <Navbar />}
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/explore" element={<Explore />} />
+        <Route path="/content" element={<Content />} />
+        <Route path="/explore" element={<Content />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/results" element={<Results />} />
         <Route path="/about" element={<About />} />
         <Route path="/visit" element={<Visit />} />
         <Route path="/admin" element={<Admin />} />

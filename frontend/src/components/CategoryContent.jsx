@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, MessageCircle, Phone, Star, ExternalLink, HeartHandshake, CalendarCheck, ZoomIn } from "lucide-react";
+import { ChevronDown, MessageCircle, Phone, Star, ExternalLink, HeartHandshake, CalendarCheck, ZoomIn, IndianRupee } from "lucide-react";
 import { PhotoFrame, PhotoGrid, Lightbox } from "@/components/Photo";
 import { VisionPhotos } from "@/components/VisionPhotos";
 import { usePhotos } from "@/hooks/usePhotos";
@@ -8,8 +8,8 @@ import { tone, programTone, programLabel } from "@/lib/tones";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { GoldDivider } from "@/components/Reveal";
 import {
-  FEES, FEE_NOTE, TIMINGS, TERMS, COURSES, USP, REASONS, FACULTY,
-  RESULTS_10, RESULTS_12, ACHIEVERS, CAREERS, CAREER_REALITY, EXAM_PATTERN,
+  FEES, FEE_NOTE, TIMINGS, TERMS, COURSES, SYLLABUS, USP, REASONS, FACULTY,
+  RESULTS_10, RESULTS_12, ACHIEVERS, CAREERS, EXAM_PATTERN,
   SYLLABUS_OVERLAP, PREP_STRATEGY, PREP_TIP, NOTES_GROUPS, QUOTES, BRAND,
 } from "@/data/content";
 import { openWhatsApp, PTM_MSG, DEMO_MSG, notesMessage } from "@/lib/site";
@@ -86,6 +86,28 @@ const FeeChart = () => {
   );
 };
 
+const PaymentSlot = ({ section, label, testid }) => {
+  const { first } = usePhotos(section);
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-2xl" label={label} icon={IndianRupee} alt={label} onClick={first ? () => setOpen(true) : undefined} testid={testid} />
+      <p className="mt-2 text-center text-xs font-bold uppercase tracking-[0.15em] text-forest/70">{label}</p>
+      {first && <Lightbox photos={[first]} index={open ? 0 : null} onClose={() => setOpen(false)} onIndex={() => {}} />}
+    </div>
+  );
+};
+
+const PaymentOptions = () => (
+  <div data-testid="payment-options">
+    <p className="eyebrow">Payment Options</p>
+    <div className="mt-3 grid grid-cols-2 gap-4">
+      <PaymentSlot section="payment_upi" label="UPI Payment" testid="payment-upi-slot" />
+      <PaymentSlot section="payment_cash" label="Cash / Installments" testid="payment-cash-slot" />
+    </div>
+  </div>
+);
+
 const FeeBody = () => (
   <div className="space-y-6">
     <FeeChart />
@@ -98,26 +120,24 @@ const FeeBody = () => (
       ))}
     </Table>
     <div className="rounded-xl border border-terra/30 bg-[#FBF3DF] p-5">
-      <p className="text-sm font-bold text-forest">Demo Class: ₹2,000 · 7-day duration</p>
       <p className="mt-1 text-xs text-charcoal/60">Fee is valid till 15th March 2027 (for 2026–27 admissions starting 15th March 2026).</p>
     </div>
     <p className="rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-display text-sm italic leading-relaxed text-charcoal/80">"{FEE_NOTE}"</p>
-    <WaButton msg={DEMO_MSG} testid="fees-demo-btn">Book Free Demo Class — ₹2,000 / 7 Days</WaButton>
+    <PaymentOptions />
+    <WaButton msg={DEMO_MSG} testid="fees-demo-btn">Book Demo</WaButton>
   </div>
 );
 
 const TimingsBody = () => (
   <div className="space-y-6">
-    <Table head={["Class", "Main Batch Time", "Extra / Backlog Time"]}>
+    <Table head={["Class", "Batch Time"]}>
       {TIMINGS.map((t) => (
-        <tr key={t.cls}>
-          <td className="font-semibold text-forest">Class {t.cls}</td>
-          <td>{t.main}</td>
-          <td className="text-charcoal/60">{t.extra}<span className="block text-[11px] text-charcoal/40">Sheets · Self-Study · Notes · Test</span></td>
+        <tr key={t.cls} data-testid={`timing-row-${t.cls.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
+          <td className="font-semibold text-forest">{t.cls}</td>
+          <td>{t.time}</td>
         </tr>
       ))}
     </Table>
-    <p className="text-xs leading-relaxed text-charcoal/55">Backlog batches give every student dedicated time to catch up on sheets, revise notes, self-study and attempt tests — with a teacher present.</p>
   </div>
 );
 
@@ -138,9 +158,9 @@ const CollageBlock = ({ section, testid }) => {
   return <PhotoGrid photos={photos} cols={photos.length > 1 ? "columns-1 sm:columns-2" : "columns-1"} testid={testid} />;
 };
 
-const ResultsBody = () => (
+export const ResultsBody = ({ collage = true }) => (
   <div className="space-y-10">
-    <CollageBlock section="toppers" testid="modal-toppers-collage" />
+    {collage && <CollageBlock section="toppers" testid="modal-toppers-collage" />}
     <div>
       <p className="eyebrow">Class 12th — Highlights</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -178,17 +198,17 @@ const ResultsBody = () => (
     </div>
     <div className="rounded-2xl border border-terra/30 bg-forest p-6 text-cream">
       <p className="text-xs font-bold uppercase tracking-[0.25em] text-terra">Founder's Own Milestone</p>
-      <p className="mt-3 font-display text-lg leading-snug">MPPSC 2019 — Prelims & Mains Cleared</p>
+      <p className="mt-3 font-display text-lg leading-snug">MPPSC 2019 — Prelims & Mains Cleared · 2019 Interview Aspirant</p>
       <p className="mt-2 text-sm text-cream/60">Photographed outside the MP Public Service Commission, Indore — proof that our mentorship is lived, not just taught.</p>
     </div>
   </div>
 );
 
-const CareerBody = () => (
+export const CareerBody = () => (
   <div className="space-y-10">
     <div>
       <p className="eyebrow">Career Guide — After 12th Commerce</p>
-      <h3 className="mt-3 font-display text-2xl font-semibold text-forest">10 paths. Unlimited opportunities.</h3>
+      <p data-testid="career-intro" className="mt-3 font-display text-xl italic leading-relaxed text-forest sm:text-2xl">Endless opportunities await you after 12th Commerce — commerce is not only B.Com + Accountant. Multiple paths, unlimited opportunities.</p>
       <div className="mt-5 space-y-3">
         {CAREERS.map((c, i) => (
           <AccordionItem key={c.title} title={`${String(i + 1).padStart(2, "0")} · ${c.title}`} testid={`career-item-${i + 1}`}>
@@ -203,7 +223,7 @@ const CareerBody = () => (
           </AccordionItem>
         ))}
       </div>
-      <p className="mt-5 rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-display text-sm italic leading-relaxed text-charcoal/80">Reality check: "{CAREER_REALITY}"</p>
+      <p data-testid="career-closing" className="mt-5 rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-display text-sm italic leading-relaxed text-charcoal/80">Choose your interest. Build your skills. Stay consistent. Keep growing.</p>
     </div>
 
     <div>
@@ -251,7 +271,7 @@ const CareerBody = () => (
   </div>
 );
 
-const NotesBody = () => (
+export const NotesBody = () => (
   <div className="space-y-3">
     <p className="text-sm leading-relaxed text-charcoal/70">Classwise notes, practice sheets and test papers are organised on our drive. Tap your group below — we'll share access on WhatsApp.</p>
     {NOTES_GROUPS.map((n) => (
@@ -298,7 +318,7 @@ const SocialBody = () => {
   );
 };
 
-const VideosBody = () => {
+export const VideosBody = () => {
   const { videos } = useSettings();
   const ids = videos.map(youtubeId).filter(Boolean);
   return (
@@ -420,7 +440,7 @@ const ReasonsBody = () => (
 const SyllabusBody = () => (
   <div className="space-y-3">
     <p className="text-sm leading-relaxed text-charcoal/70">Our syllabus follows the school board curriculum, strengthened with concept-first teaching, practice sheets and regular tests. Expand your class group below.</p>
-    {COURSES.map((c, i) => (
+    {SYLLABUS.map((c, i) => (
       <AccordionItem key={i} title={c.group} testid={`syllabus-group-${i}`}>
         <p className="text-sm text-charcoal/70">{c.detail}</p>
         <p className="mt-2 text-xs text-charcoal/50">Detailed chapter plans and test schedules are shared with enrolled students on WhatsApp.</p>

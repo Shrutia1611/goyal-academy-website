@@ -159,6 +159,7 @@ class Enquiry(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     cls: str
+    school: str = ""
     subject: str
     contact: str
     status: str = "new"
@@ -168,6 +169,7 @@ class Enquiry(BaseModel):
 class EnquiryCreate(BaseModel):
     name: str = Field(min_length=1)
     cls: str = Field(min_length=1)
+    school: str = Field(default="", max_length=120)
     subject: str = Field(min_length=1)
     contact: str = Field(min_length=10, max_length=10, pattern=r"^\d{10}$")
 
@@ -217,8 +219,8 @@ async def delete_enquiry(enquiry_id: str, _: bool = Depends(require_admin)):
 
 
 # ---------------- Photos ----------------
-SECTIONS = {"gallery", "social", "fees", "vision", "faculty", "toppers", "founder", "cofounder"}
-VIDEO_SECTIONS = {"gallery", "social"}
+SECTIONS = {"gallery", "social", "students", "results", "fees", "vision", "faculty", "toppers", "founder", "cofounder", "payment_upi", "payment_cash", "logo"}
+VIDEO_SECTIONS = {"gallery", "social", "students"}
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 VIDEO_TYPES = {"video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov"}
 MAX_BYTES = 10 * 1024 * 1024

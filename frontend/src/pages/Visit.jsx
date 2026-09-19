@@ -1,6 +1,5 @@
 import { MapPin, Phone, Navigation, CalendarCheck, MessageCircle } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/Reveal";
-import { SocialWall } from "@/pages/Home";
 import { CAMPUSES, BRAND } from "@/data/content";
 import { mapsEmbed, mapsDirections, openWhatsApp, PTM_MSG, DEMO_MSG } from "@/lib/site";
 
@@ -13,7 +12,7 @@ const VisitHero = () => (
           Visit Our Campus — <span className="italic text-terra">Learning Happens Here.</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-charcoal/70 sm:text-base">
-          Four campuses across Indore, one promise in each — small batches, personal attention, and teachers who know your child's name.
+          Three campuses across Indore, one promise in each — small batches, personal attention, and teachers who know your child's name.
         </p>
       </Reveal>
       <Reveal delay={0.15}>
@@ -102,8 +101,8 @@ const ContactBlock = () => (
             className="flex w-full items-center justify-between gap-4 rounded-3xl bg-terra p-7 text-left transition-all duration-300 hover:scale-[1.02] hover:bg-[#A87A1E]"
           >
             <div>
-              <p className="font-display text-xl font-semibold text-forest">Book a Free Demo Class</p>
-              <p className="mt-1.5 text-sm text-forest/70">₹2,000 · 7 days — experience the teaching before you decide.</p>
+              <p className="font-display text-xl font-semibold text-forest">Book a Demo Class</p>
+              <p className="mt-1.5 text-sm text-forest/70">Experience the teaching before you decide.</p>
             </div>
             <MessageCircle className="h-8 w-8 shrink-0 text-forest" strokeWidth={1.5} />
           </button>
@@ -118,12 +117,11 @@ export default function Visit() {
     <main>
       <VisitHero />
       <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {CAMPUSES.map((c, i) => <CampusCard key={c.id} c={c} i={i} />)}
         </div>
       </section>
       <ContactBlock />
-      <SocialWall />
     </main>
   );
 }

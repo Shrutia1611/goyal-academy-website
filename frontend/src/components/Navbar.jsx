@@ -1,21 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, MessageCircle } from "lucide-react";
-import { openWhatsApp, DEMO_MSG } from "@/lib/site";
+import { Menu, X, CalendarCheck } from "lucide-react";
+import { openWhatsApp, PTM_MSG } from "@/lib/site";
+import { Logo } from "@/components/Logo";
 
 const LINKS = [
   { to: "/", label: "Home" },
-  { to: "/explore", label: "Menu" },
+  { to: "/content", label: "Content" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/results", label: "Results" },
   { to: "/about", label: "About Us" },
   { to: "/visit", label: "Visit Us" },
 ];
-
-const Monogram = ({ size = "h-10 w-10 text-lg" }) => (
-  <div className={`flex ${size} items-center justify-center rounded-full border border-terra/60 bg-forest font-display font-semibold text-terra shadow-[0_0_20px_-6px_rgba(201,150,43,0.6)]`}>
-    S
-  </div>
-);
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -43,14 +40,14 @@ export const Navbar = () => {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
           <Link to="/" data-testid="nav-logo" className="flex items-center gap-3">
-            <Monogram size={scrolled ? "h-9 w-9 text-base" : "h-10 w-10 text-lg"} />
+            <Logo size={scrolled ? "h-9 w-9 text-base" : "h-10 w-10 text-lg"} />
             <div className="leading-tight">
               <p className="font-display text-base font-semibold text-forest sm:text-lg">Goyal Academy</p>
               <p className="hidden text-[10px] uppercase tracking-[0.22em] text-terra sm:block">Learn · Grow · Succeed</p>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
             {LINKS.map((l) => (
               <NavLink
                 key={l.to}
@@ -69,12 +66,12 @@ export const Navbar = () => {
 
           <div className="flex items-center gap-3">
             <button
-              data-testid="nav-book-demo-btn"
-              onClick={() => openWhatsApp(DEMO_MSG)}
+              data-testid="nav-ptm-btn"
+              onClick={() => openWhatsApp(PTM_MSG)}
               className="hidden items-center gap-2 rounded-full bg-terra px-5 py-2.5 text-sm font-bold text-forest shadow-[0_8px_24px_-10px_rgba(201,150,43,0.8)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#A87A1E] sm:flex"
             >
-              <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
-              Book Free Demo
+              <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
+              PTM Appointment
             </button>
             <button
               data-testid="nav-mobile-menu-btn"
@@ -100,7 +97,7 @@ export const Navbar = () => {
           >
             <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-3">
-                <Monogram />
+                <Logo />
                 <p className="font-display text-lg font-semibold text-cream">Goyal Academy</p>
               </div>
               <button data-testid="mobile-menu-close-btn" onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream">
@@ -120,15 +117,15 @@ export const Navbar = () => {
                 </motion.div>
               ))}
               <motion.button
-                data-testid="mobile-book-demo-btn"
+                data-testid="mobile-ptm-btn"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                onClick={() => openWhatsApp(DEMO_MSG)}
+                onClick={() => openWhatsApp(PTM_MSG)}
                 className="mt-10 flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest"
               >
-                <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
-                Book Free Demo Class
+                <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
+                PTM Appointment
               </motion.button>
             </nav>
             <p className="px-8 pb-8 font-display text-sm italic text-cream/40">An Investment In Knowledge Pays The Best Interest.</p>
