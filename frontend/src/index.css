@@ -353,3 +353,12 @@ button.bg-forest *, a.bg-forest *, button.bg-terra *, a.bg-terra * { color: #fff
 .empty-frame [class*="text-cream"], .empty-frame .text-amber { color: rgba(28, 31, 38, 0.75) !important; }
 .empty-frame .bg-cream\/10 { background: rgba(28, 31, 38, 0.06) !important; }
 .empty-frame .ring-cream\/20 { --tw-ring-color: rgba(28, 31, 38, 0.15) !important; }
+/* buttons inside light-forced sections keep white text */
+:is(section, div, main, footer).bg-forest :is(button, a).bg-forest,
+:is(section, div, main, footer).bg-forest :is(button, a).bg-forest *,
+:is(section, div, main, footer).bg-forest :is(button, a).bg-terra,
+:is(section, div, main, footer).bg-forest :is(button, a).bg-terra *,
+:is(button, a).bg-forest, :is(button, a).bg-forest *,
+:is(button, a).bg-terra, :is(button, a).bg-terra * {
+    color: #fff !important;
+}
