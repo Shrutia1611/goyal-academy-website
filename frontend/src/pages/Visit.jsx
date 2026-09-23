@@ -16,7 +16,7 @@ const VisitHero = () => (
         </p>
       </Reveal>
       <Reveal delay={0.15}>
-        <div data-testid="admissions-banner" className="mx-auto mt-10 max-w-2xl rounded-2xl border border-terra/40 bg-[#FBF3DF] px-6 py-4">
+        <div data-testid="admissions-banner" className="mx-auto mt-10 max-w-2xl rounded-2xl border border-terra/40 bg-[#F9EAEE] px-6 py-4">
           <p className="text-sm font-bold text-forest">Admissions Open for Session 2026–27</p>
           <p className="mt-1 text-xs text-charcoal/60">Starts 15th March 2026 · Limited Seats — Hurry Up!</p>
         </div>
@@ -98,7 +98,7 @@ const ContactBlock = () => (
           <button
             data-testid="visit-demo-btn"
             onClick={() => openWhatsApp(DEMO_MSG)}
-            className="flex w-full items-center justify-between gap-4 rounded-3xl bg-terra p-7 text-left transition-all duration-300 hover:scale-[1.02] hover:bg-[#A87A1E]"
+            className="flex w-full items-center justify-between gap-4 rounded-3xl bg-terra p-7 text-left transition-all duration-300 hover:scale-[1.02] hover:bg-[#9C4458]"
           >
             <div>
               <p className="font-display text-xl font-semibold text-forest">Book a Demo Class</p>

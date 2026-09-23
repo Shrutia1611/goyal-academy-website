@@ -1,0 +1,37 @@
+{
+  "summary": "Iteration 3 pastel-3D + mobile-fix testing (Goyal Academy). Comprehensive backend + frontend validation. Backend: 2/2 new driveLinks tests pass (roundtrip + restore) plus previous 9 restructure tests still valid. Frontend mobile (390x844): Home has NO horizontal overflow (scrollWidth=390 on Home/Content/Results/Gallery/About/Visit); all required hero testids present (hero-tagline, hero-programs-box, hero-enquire-btn, hero-demo-btn, hero-mppsc-box); founder-line-0..3 render exact expected text; program-stack / hero-ratio-badge / program-card-* completely absent as required; 13 faculty cards with Vishika & Jaishri removed; faculty-lavanya-ma-am shows 'BBA (FT), B.Ed (Pursuing)', faculty-ananya-patel-ma-am 'B.A. (History Major)', faculty-gaurav-makode 'Pursuing BDS, 2nd Year'; faculty-chakresh-sir & faculty-aditi-ma-am have name only (no qualification text); faculty-ankit-pasari 2 lines, faculty-smrati-goyal 2 lines, faculty-khushi-mangal 3 lines all correct. Terms: 13 EN + 12 HI items stacked vertically on mobile (EN y=9446 < HI y=10899) and side-by-side on desktop (both at y=5650). founder-message has 3 paragraphs; vision-card + mission-card both present. mobile-cta-bar with demo/enquire/call visible; call href=tel:+919711177809. Native scroll works (scrollY 0→444 via window.scrollTo). /content: careers-section, career-flow, 10 career-node-* cards. /results: result12-peehu-gupta/kabeer/tushar-sharma each with topper-photo-* placeholder + toppers-slider. /about: vision-mission and founder-message present. Desktop pastel: correct section order (hero → enquiry → category-grid → demo-banner → faculty → founder-message → vision-mission → terms → feedback-section); faculty-section background is transparent (light). site-logo is IMG, height=36px. Fees modal: payment-upi ('1 · UPI Payment', shows QR slot) and payment-cash ('2 · Cash / Installments', text-only, no image); no 'Cash' text inside UPI block. Admin: photo-section-toppers tag options ['Collage (all toppers)','Peehu Gupta','Kabeer','Tushar Sharma']; photo-section-faculty tag options = 13 mentors (Vishika/Jaishri absent); Links & Videos tab shows 4 settings-drive-* inputs (class-1st-6th, class-7th-10th, class-11th-12th, ipmat-cuet) and preserves 4 client YouTube videos. Drive-link E2E: after PUT with 'Class 1st – 6th'→test URL, /content notes-group-class-1st-6th expands, notes-drive-class-1st-6th button clickable, TWO popups fire on click (drive URL + wa.me WhatsApp alert to 919711177809). Settings RESTORED exactly (videos count 4, driveLinks {} → verified). Enquiry regression: submit blocked without T&C ('Please accept the terms and conditions to continue' shown); submits with T&C, created enquiry deleted via API. No console/pageerror across all pages/viewports.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Footer (desktop)", "issues": ["Footer background is dark forest green rgb(46,74,63) (luminance 0.25). Rest of the site is pastel/light. If the design intent is 'no dark section backgrounds anywhere', the footer needs a light pastel background too. If the user considers footer branded/dark by intent, this is acceptable — flag for confirmation."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iter3_drivelinks.py",
+    "/app/backend/tests/test_restructure.py",
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_iter3.xml"
+  ],
+  "action_items": [
+    "Optional: confirm whether the dark forest-green footer is intentional. Every other section is light pastel per the redesign; footer is the only dark surface remaining on desktop.",
+    "Optional: mobile hamburger menu opens correctly and shows Home/Content/Gallery/Results/About Us/Visit Us + PTM Appointment CTA, but the individual mobile menu links do NOT expose data-testid=\"nav-mobile-link-*\" (0 found). Recommend adding data-testid to each mobile <Link> for future test stability."
+  ],
+  "critical_code_review_comments": [
+    "Excellent testid coverage — every requirement from the request maps to a discoverable data-testid.",
+    "Photo tag select is a single element that changes based on active section (not per-section) — works fine but slightly non-obvious; documented for future testers.",
+    "MobileCtaBar is `fixed inset-x-3 bottom-3 z-40` — verify it doesn't overlap key content on very short screens or block the final form field on the enquiry page. In our tests we could still tap all form fields and the submit button, so no functional issue.",
+    "Iter-2 comments still stand: sync requests inside async endpoints, per-process brute-force lockout — acceptable for this app."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iter3_drivelinks.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "Admin password Goyal@Admin2026 via POST /api/admin/login",
+  "seed_data_creation": "None persisted. driveLinks setting was temporarily set and restored to exactly the original ({} + 4 original YouTube videos preserved). Test enquiry (TEST_<ts>) was created via UI submit and deleted via DELETE /api/admin/enquiries/{id}. No client photos or media touched.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All iter-3 requirements verified. Backend tests: /app/backend/tests/test_iter3_drivelinks.py (2 tests). Combined with iter-2 (9 tests) and iter-1 (backend_test.py), the app has strong regression coverage. The only open feedback item is the dark forest-green footer (design intent question). Mobile scroll, mobile CTA bar, terms stacking, faculty roster, drive-link WhatsApp+Drive dual-popup flow, fees modal cash/UPI separation, admin tag selects, and all section testids are all verified working.",
+  "rca of the issue": "N/A — no bugs found this iteration."
+}

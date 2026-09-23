@@ -146,7 +146,7 @@ const UspSection = () => (
     <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {USP.map((u, i) => (
         <Reveal key={u.title} delay={(i % 3) * 0.08}>
-          <div className="h-full rounded-3xl border border-terra/25 bg-[#FBF3DF] p-7 transition-transform duration-300 hover:scale-[1.02]">
+          <div className="h-full rounded-3xl border border-terra/25 bg-[#F9EAEE] p-7 transition-transform duration-300 hover:scale-[1.02]">
             <span className="font-display text-2xl font-semibold text-terra/70">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="mt-3 font-display text-xl font-semibold text-forest">{u.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{u.desc}</p>
@@ -183,7 +183,7 @@ const GivingBack = () => {
       <Reveal delay={0.2}>
         <div className="mt-14 flex flex-col items-center gap-5 rounded-3xl bg-forest p-10 text-center text-cream">
           <p className="font-display text-2xl font-semibold sm:text-3xl">Come see the difference in person.</p>
-          <button data-testid="about-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-105 hover:bg-[#A87A1E]">
+          <button data-testid="about-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-105 hover:bg-[#9C4458]">
             <MessageCircle className="h-4 w-4" /> Book a Demo Class
           </button>
           <SocialIcons />

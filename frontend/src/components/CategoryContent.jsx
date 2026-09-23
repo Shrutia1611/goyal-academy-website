@@ -59,7 +59,7 @@ const WaButton = ({ msg, children, testid, gold = true }) => (
     data-testid={testid}
     onClick={() => openWhatsApp(msg)}
     className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-300 hover:scale-[1.04] ${
-      gold ? "bg-terra text-forest shadow-[0_10px_30px_-12px_rgba(201,150,43,0.9)] hover:bg-[#A87A1E]" : "bg-forest text-cream hover:bg-[#131A33]"
+      gold ? "bg-terra text-forest shadow-[0_10px_30px_-12px_rgba(184,86,107,0.9)] hover:bg-[#9C4458]" : "bg-forest text-cream hover:bg-[#131A33]"
     }`}
   >
     <MessageCircle className="h-4 w-4" strokeWidth={2.2} /> {children}
@@ -124,7 +124,7 @@ const FeeBody = () => (
         </tr>
       ))}
     </Table>
-    <div className="rounded-xl border border-terra/30 bg-[#FBF3DF] p-5">
+    <div className="rounded-xl border border-terra/30 bg-[#F9EAEE] p-5">
       <p className="mt-1 text-xs text-charcoal/60">Fee is valid till 15th March 2027 (for 2026–27 admissions starting 15th March 2026).</p>
     </div>
     <p className="rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-display text-sm italic leading-relaxed text-charcoal/80">"{FEE_NOTE}"</p>
@@ -202,7 +202,7 @@ export const ResultsBody = ({ collage = true }) => (
       <p className="eyebrow">Meet Our Achievers — Commerce with Applied Maths (11th & 12th)</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {ACHIEVERS.map((a) => (
-          <span key={a} className="rounded-full border border-terra/35 bg-[#FBF3DF] px-4 py-1.5 text-xs font-semibold text-forest">{a}</span>
+          <span key={a} className="rounded-full border border-terra/35 bg-[#F9EAEE] px-4 py-1.5 text-xs font-semibold text-forest">{a}</span>
         ))}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-charcoal/55">Mentored by <span className="font-bold text-forest">Smrati Goyal</span> — B.Com Hons, MBA (Financial Management).</p>

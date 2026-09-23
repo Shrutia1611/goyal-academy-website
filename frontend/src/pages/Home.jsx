@@ -73,7 +73,7 @@ const Hero = ({ onEnquire }) => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="inline-flex items-center gap-2 rounded-full border border-terra/40 bg-[#FBF3DF] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-forest"
+            className="inline-flex items-center gap-2 rounded-full border border-terra/40 bg-[#F9EAEE] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-forest"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-terra" /> Admissions Open · Session 2026–27
           </motion.p>
@@ -91,7 +91,7 @@ const Hero = ({ onEnquire }) => {
             <button data-testid="hero-enquire-btn" onClick={onEnquire} className="flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-cream shadow-[0_18px_40px_-16px_rgba(27,35,64,0.6)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#131A33]">
               <Mail className="h-4 w-4 text-terra" /> Enquire Now
             </button>
-            <button data-testid="hero-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest shadow-[0_18px_40px_-16px_rgba(201,150,43,0.7)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#A87A1E]">
+            <button data-testid="hero-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest shadow-[0_18px_40px_-16px_rgba(184,86,107,0.7)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#9C4458]">
               <CalendarCheck className="h-4 w-4" /> Book Demo
             </button>
           </motion.div>
@@ -166,7 +166,7 @@ const DemoBanner = () => (
           <p className="eyebrow">Experience The Teaching</p>
           <p className="mt-3 font-display text-2xl font-semibold sm:text-3xl">Sit in a class before you decide.</p>
         </div>
-        <button data-testid="banner-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex shrink-0 items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-[1.04] hover:bg-[#A87A1E]">
+        <button data-testid="banner-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex shrink-0 items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-[1.04] hover:bg-[#9C4458]">
           <MessageCircle className="h-4 w-4" /> Book Demo
         </button>
       </div>

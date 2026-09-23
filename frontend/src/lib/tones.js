@@ -1,5 +1,5 @@
 export const TONES = {
-  gold: { solid: "bg-terra text-forest", soft: "bg-terra/12 text-[#8a6412] border-terra/30", text: "text-terra", ring: "ring-terra/40", dot: "bg-terra", hex: "#C9962B" },
+  gold: { solid: "bg-terra text-white", soft: "bg-terra/12 text-[#7d3346] border-terra/30", text: "text-terra", ring: "ring-terra/40", dot: "bg-terra", hex: "#B8566B" },
   teal: { solid: "bg-teal text-white", soft: "bg-teal/10 text-teal border-teal/25", text: "text-teal", ring: "ring-teal/40", dot: "bg-teal", hex: "#0E7368" },
   violet: { solid: "bg-violet text-white", soft: "bg-violet/10 text-violet border-violet/25", text: "text-violet", ring: "ring-violet/40", dot: "bg-violet", hex: "#5B3B8C" },
   berry: { solid: "bg-berry text-white", soft: "bg-berry/10 text-berry border-berry/25", text: "text-berry", ring: "ring-berry/40", dot: "bg-berry", hex: "#A62F45" },

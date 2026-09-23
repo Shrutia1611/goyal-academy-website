@@ -68,7 +68,7 @@ export const Navbar = () => {
             <button
               data-testid="nav-ptm-btn"
               onClick={() => openWhatsApp(PTM_MSG)}
-              className="hidden items-center gap-2 rounded-full bg-terra px-5 py-2.5 text-sm font-bold text-forest shadow-[0_8px_24px_-10px_rgba(201,150,43,0.8)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#A87A1E] sm:flex"
+              className="hidden items-center gap-2 rounded-full bg-terra px-5 py-2.5 text-sm font-bold text-forest shadow-[0_8px_24px_-10px_rgba(184,86,107,0.8)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#9C4458] sm:flex"
             >
               <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
               PTM Appointment

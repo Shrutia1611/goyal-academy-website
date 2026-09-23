@@ -88,7 +88,7 @@ export const EnquiryForm = ({ compact = false }) => {
           data-testid="enquiry-terms-checkbox"
           checked={accepted}
           onChange={(e) => setAccepted(e.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[#C9962B]"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[#B8566B]"
         />
         <span className="text-sm leading-relaxed text-charcoal/80">I have read and I accept all the terms and conditions mentioned.</span>
       </label>

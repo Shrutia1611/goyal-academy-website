@@ -16,7 +16,7 @@ export const FounderMessage = () => (
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="glass relative rounded-[2rem] p-8 sm:p-12"
           >
-            <span className="absolute -top-7 left-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-terra text-white shadow-[0_18px_40px_-14px_rgba(201,150,43,0.8)]"><Quote className="h-6 w-6" /></span>
+            <span className="absolute -top-7 left-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-terra text-white shadow-[0_18px_40px_-14px_rgba(184,86,107,0.8)]"><Quote className="h-6 w-6" /></span>
             {QUOTES.message.split("\n\n").map((para, i) => (
               <p key={i} data-testid={`founder-message-para-${i}`} className="mt-5 font-display text-lg leading-[1.9] text-forest first:mt-2 sm:text-xl">{para}</p>
             ))}
