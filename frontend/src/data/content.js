@@ -19,6 +19,16 @@ export const PROGRAMS = [
   { name: "Commerce", tone: "gold", detail: "11th – 12th · Accounts · Eco · BST · Applied Maths", tag: "IPMAT / CUET" },
 ];
 
+export const DRIVE_GROUPS = [
+  { group: "Class 6th", kind: "Class" }, { group: "Class 7th", kind: "Class" }, { group: "Class 8th", kind: "Class" },
+  { group: "Class 9th", kind: "Class" }, { group: "Class 10th", kind: "Class" },
+  { group: "Class 11th Commerce", kind: "Class" }, { group: "Class 12th Commerce", kind: "Class" },
+  { group: "Class 11th PCM", kind: "Class" }, { group: "Class 12th PCM", kind: "Class" },
+  { group: "Class 11th PCB", kind: "Class" }, { group: "Class 12th PCB", kind: "Class" },
+  { group: "Applied Maths", kind: "Course" }, { group: "IPMAT", kind: "Course" }, { group: "CUET", kind: "Course" },
+  { group: "NPAT", kind: "Course" }, { group: "SET", kind: "Course" },
+];
+
 export const PROGRAM_LIST = [
   "Classes 1–6",
   "Classes 7–10",

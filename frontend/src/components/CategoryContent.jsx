@@ -10,10 +10,10 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { GoldDivider } from "@/components/Reveal";
 import {
   FEES, FEE_NOTE, TIMINGS, TERMS, COURSES, SYLLABUS, USP, REASONS, FACULTY,
-  RESULTS_10, RESULTS_12, ACHIEVERS, EXAM_PATTERN,
-  SYLLABUS_OVERLAP, PREP_STRATEGY, PREP_TIP, NOTES_GROUPS, QUOTES, BRAND,
+  RESULTS_10, RESULTS_12, ACHIEVERS, EXAM_PATTERN, DRIVE_GROUPS,
+  SYLLABUS_OVERLAP, PREP_STRATEGY, PREP_TIP, QUOTES, BRAND,
 } from "@/data/content";
-import { openWhatsApp, PTM_MSG, DEMO_MSG, notesMessage } from "@/lib/site";
+import { openWhatsApp, PTM_MSG, DEMO_MSG } from "@/lib/site";
 
 const Stars = ({ n }) => (
   <span className="whitespace-nowrap text-amber" aria-label={n === 0 ? "Not applicable" : `${n} out of 3`}>
@@ -269,34 +269,39 @@ export const CareerBody = () => (
   </div>
 );
 
-const DriveLink = ({ group }) => {
+const DriveCard = ({ group }) => {
   const { driveLinks = {} } = useSettings();
   const url = driveLinks[group];
-  if (!url) return null;
   const slug = group.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const open = () => {
     openWhatsApp(`Drive access alert: a student just opened the Notes / Sheets drive link for ${group} on the Goyal Academy website.`);
     window.open(url, "_blank", "noopener,noreferrer");
   };
   return (
-    <button data-testid={`notes-drive-${slug}`} onClick={open} className="inline-flex items-center gap-2 rounded-full bg-terra px-5 py-2.5 text-sm font-bold text-forest transition-transform duration-300 hover:scale-105">
-      <ExternalLink className="h-4 w-4" /> Open Drive — {group}
-    </button>
+    <div data-testid={`notes-card-${slug}`} className="glass flex items-center justify-between gap-3 rounded-2xl p-4">
+      <p className="font-display text-lg font-semibold text-forest">{group}</p>
+      {url ? (
+        <button data-testid={`notes-drive-${slug}`} onClick={open} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-terra px-4 py-2 text-xs font-bold text-white transition-transform duration-300 hover:scale-105">
+          <ExternalLink className="h-3.5 w-3.5" /> Open Drive
+        </button>
+      ) : (
+        <span data-testid={`notes-pending-${slug}`} className="shrink-0 rounded-full border border-forest/15 px-3 py-1.5 text-[11px] font-semibold text-charcoal/60">Link coming soon</span>
+      )}
+    </div>
   );
 };
 
 export const NotesBody = () => (
-  <div className="space-y-3">
-    <p className="text-sm leading-relaxed text-charcoal/70">Classwise notes, practice sheets and test papers are organised on our drive. Tap your group below — we'll share access on WhatsApp.</p>
-    {NOTES_GROUPS.map((n) => (
-      <AccordionItem key={n.group} title={n.group} testid={`notes-group-${n.group.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
-        <p className="text-sm text-charcoal/70">{n.detail}</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <DriveLink group={n.group} />
-          <WaButton msg={notesMessage(n.group)} testid={`notes-request-${n.group.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} gold={false}>Request Access on WhatsApp</WaButton>
+  <div className="space-y-8">
+    {["Class", "Course"].map((kind) => (
+      <div key={kind}>
+        <p className="eyebrow">{kind === "Class" ? "Class-wise Notes" : "Course-wise Notes"}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {DRIVE_GROUPS.filter((g) => g.kind === kind).map((g) => <DriveCard key={g.group} group={g.group} />)}
         </div>
-      </AccordionItem>
+      </div>
     ))}
+    <p className="text-xs text-charcoal/60">Drive access is for enrolled students. Tap a link — a WhatsApp confirmation opens first, then the Drive folder.</p>
   </div>
 );
 

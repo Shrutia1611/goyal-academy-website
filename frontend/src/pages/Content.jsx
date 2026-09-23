@@ -39,8 +39,7 @@ const Notes = () => (
   <section id="notes" data-testid="notes-section" className="bg-ivory py-20">
     <div className="mx-auto max-w-5xl px-5 sm:px-8">
       <SectionHeading align="left" eyebrow="02" title="Notes and Study Material" sub="Downloadable and linked study material, organised class-wise." />
-      <div className="mt-10"><PlaceholderBlock testid="notes-placeholder" label="Study material links will be added here soon." /></div>
-      <div className="mt-8"><NotesBody /></div>
+      <div className="mt-10"><NotesBody /></div>
     </div>
   </section>
 );
