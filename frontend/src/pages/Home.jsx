@@ -73,7 +73,7 @@ const Hero = ({ onEnquire }) => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="inline-flex items-center gap-2 rounded-full border border-terra/40 bg-[#F9EAEE] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-forest"
+            className="inline-flex items-center gap-2 rounded-full border border-terra/40 bg-[#EEF2F0] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-forest"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-terra" /> Admissions Open · Session 2026–27
           </motion.p>
@@ -88,10 +88,10 @@ const Hero = ({ onEnquire }) => {
           </h1>
           <ProgramsBox />
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.0 }} className="mt-8 flex flex-wrap items-center gap-4">
-            <button data-testid="hero-enquire-btn" onClick={onEnquire} className="flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-cream shadow-[0_18px_40px_-16px_rgba(27,35,64,0.6)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#131A33]">
+            <button data-testid="hero-enquire-btn" onClick={onEnquire} className="flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-cream shadow-[0_18px_40px_-16px_rgba(28,35,51,0.6)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#0F141F]">
               <Mail className="h-4 w-4 text-terra" /> Enquire Now
             </button>
-            <button data-testid="hero-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest shadow-[0_18px_40px_-16px_rgba(184,86,107,0.7)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#9C4458]">
+            <button data-testid="hero-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest shadow-[0_18px_40px_-16px_rgba(14,90,71,0.7)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#0A4636]">
               <CalendarCheck className="h-4 w-4" /> Book Demo
             </button>
           </motion.div>
@@ -99,7 +99,7 @@ const Hero = ({ onEnquire }) => {
 
         <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto w-full max-w-sm">
           <HeroTilt>
-            <PhotoFrame photo={founder} priority ratio="aspect-[4/5]" label="Sunny Goyal — Founder" alt="Sunny Goyal — Founder" className="shadow-[0_40px_90px_-40px_rgba(46,74,63,0.45)]" testid="hero-founder-photo" />
+            <PhotoFrame photo={founder} priority ratio="aspect-[4/5]" label="Sunny Goyal — Founder" alt="Sunny Goyal — Founder" className="shadow-[0_40px_90px_-40px_rgba(28,35,51,0.45)]" testid="hero-founder-photo" />
           </HeroTilt>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.7 }} data-testid="hero-mppsc-box" className="glass mx-auto mt-6 w-full rounded-3xl p-5 text-center">
             <p className="font-display text-2xl font-bold text-forest">MPPSC 2019</p>
@@ -140,7 +140,7 @@ const CategoryGrid = ({ onOpen }) => (
     <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {CATEGORIES.map((c, i) => (
         <Reveal key={c.id} delay={i * 0.07}>
-          <button data-testid={`category-tile-${c.id}`} onClick={() => onOpen(c)} className="group flex min-h-[150px] w-full flex-col justify-between gap-4 rounded-3xl border border-forest/10 bg-white p-6 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/50 hover:shadow-[0_24px_50px_-24px_rgba(27,35,64,0.35)]">
+          <button data-testid={`category-tile-${c.id}`} onClick={() => onOpen(c)} className="group flex min-h-[150px] w-full flex-col justify-between gap-4 rounded-3xl border border-forest/10 bg-white p-6 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/50 hover:shadow-[0_24px_50px_-24px_rgba(28,35,51,0.35)]">
             <div className="flex items-start justify-between">
               <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-110 ${tone(c.tone).soft}`}>
                 <c.icon className="h-5 w-5" strokeWidth={1.7} />
@@ -166,7 +166,7 @@ const DemoBanner = () => (
           <p className="eyebrow">Experience The Teaching</p>
           <p className="mt-3 font-display text-2xl font-semibold sm:text-3xl">Sit in a class before you decide.</p>
         </div>
-        <button data-testid="banner-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex shrink-0 items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-[1.04] hover:bg-[#9C4458]">
+        <button data-testid="banner-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex shrink-0 items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-[1.04] hover:bg-[#0A4636]">
           <MessageCircle className="h-4 w-4" /> Book Demo
         </button>
       </div>

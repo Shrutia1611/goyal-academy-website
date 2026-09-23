@@ -70,7 +70,7 @@ export const SettingsPanel = ({ onAuthError }) => {
           </div>
         </div>
 
-        <button data-testid="settings-save" onClick={save} disabled={busy} className="flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-bold text-cream transition-colors hover:bg-[#131A33] disabled:opacity-50"><Save className="h-4 w-4 text-amber" /> {busy ? "Saving…" : "Save changes"}</button>
+        <button data-testid="settings-save" onClick={save} disabled={busy} className="flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-bold text-cream transition-colors hover:bg-[#0F141F] disabled:opacity-50"><Save className="h-4 w-4 text-amber" /> {busy ? "Saving…" : "Save changes"}</button>
       </div>
     </section>
   );

@@ -59,7 +59,7 @@ const WaButton = ({ msg, children, testid, gold = true }) => (
     data-testid={testid}
     onClick={() => openWhatsApp(msg)}
     className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-300 hover:scale-[1.04] ${
-      gold ? "bg-terra text-forest shadow-[0_10px_30px_-12px_rgba(184,86,107,0.9)] hover:bg-[#9C4458]" : "bg-forest text-cream hover:bg-[#131A33]"
+      gold ? "bg-terra text-forest shadow-[0_10px_30px_-12px_rgba(14,90,71,0.9)] hover:bg-[#0A4636]" : "bg-forest text-cream hover:bg-[#0F141F]"
     }`}
   >
     <MessageCircle className="h-4 w-4" strokeWidth={2.2} /> {children}
@@ -124,7 +124,7 @@ const FeeBody = () => (
         </tr>
       ))}
     </Table>
-    <div className="rounded-xl border border-terra/30 bg-[#F9EAEE] p-5">
+    <div className="rounded-xl border border-terra/30 bg-[#EEF2F0] p-5">
       <p className="mt-1 text-xs text-charcoal/60">Fee is valid till 15th March 2027 (for 2026–27 admissions starting 15th March 2026).</p>
     </div>
     <p className="rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-display text-sm italic leading-relaxed text-charcoal/80">"{FEE_NOTE}"</p>
@@ -202,7 +202,7 @@ export const ResultsBody = ({ collage = true }) => (
       <p className="eyebrow">Meet Our Achievers — Commerce with Applied Maths (11th & 12th)</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {ACHIEVERS.map((a) => (
-          <span key={a} className="rounded-full border border-terra/35 bg-[#F9EAEE] px-4 py-1.5 text-xs font-semibold text-forest">{a}</span>
+          <span key={a} className="rounded-full border border-terra/35 bg-[#EEF2F0] px-4 py-1.5 text-xs font-semibold text-forest">{a}</span>
         ))}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-charcoal/55">Mentored by <span className="font-bold text-forest">Smrati Goyal</span> — B.Com Hons, MBA (Financial Management).</p>
@@ -343,7 +343,7 @@ export const VideosBody = () => {
     {ids.length > 0 && (
       <div data-testid="video-embeds" className={`grid gap-4 ${ids.length > 1 ? "sm:grid-cols-2" : ""}`}>
         {ids.map((id, i) => (
-          <div key={id} data-testid={`video-embed-${i}`} className="overflow-hidden rounded-2xl border border-forest/10 bg-forest shadow-[0_24px_60px_-35px_rgba(27,35,64,0.5)]">
+          <div key={id} data-testid={`video-embed-${i}`} className="overflow-hidden rounded-2xl border border-forest/10 bg-forest shadow-[0_24px_60px_-35px_rgba(28,35,51,0.5)]">
             <iframe
               className="aspect-video w-full"
               src={`https://www.youtube-nocookie.com/embed/${id}`}
@@ -377,7 +377,7 @@ const PtmBody = () => (
     <button
       data-testid="ptm-book-btn"
       onClick={() => openWhatsApp(PTM_MSG)}
-      className="inline-flex items-center gap-2 rounded-full bg-forest px-8 py-4 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#131A33]"
+      className="inline-flex items-center gap-2 rounded-full bg-forest px-8 py-4 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#0F141F]"
     >
       <CalendarCheck className="h-4 w-4 text-terra" /> Book a PTM Appointment with Sunny Sir
     </button>

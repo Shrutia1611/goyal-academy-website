@@ -35,7 +35,7 @@ export const SocialIcons = ({ light = true }) => {
 
 export const Footer = () => (
   <footer data-testid="site-footer" className="bg-forest pb-24 text-cream lg:pb-0">
-    <div className="border-b border-terra/15 bg-[#252E52]">
+    <div className="border-b border-terra/15 bg-[#F3F5F7]">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-5 sm:flex-row sm:px-8">
         <p data-testid="footer-admissions-banner" className="text-center text-sm font-semibold tracking-wide text-terra">
           Admissions Open for Session 2026–27 · Starts 15th March 2026 · Limited Seats — Hurry Up!

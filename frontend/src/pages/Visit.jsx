@@ -16,7 +16,7 @@ const VisitHero = () => (
         </p>
       </Reveal>
       <Reveal delay={0.15}>
-        <div data-testid="admissions-banner" className="mx-auto mt-10 max-w-2xl rounded-2xl border border-terra/40 bg-[#F9EAEE] px-6 py-4">
+        <div data-testid="admissions-banner" className="mx-auto mt-10 max-w-2xl rounded-2xl border border-terra/40 bg-[#EEF2F0] px-6 py-4">
           <p className="text-sm font-bold text-forest">Admissions Open for Session 2026–27</p>
           <p className="mt-1 text-xs text-charcoal/60">Starts 15th March 2026 · Limited Seats — Hurry Up!</p>
         </div>
@@ -27,7 +27,7 @@ const VisitHero = () => (
 
 const CampusCard = ({ c, i }) => (
   <Reveal delay={(i % 2) * 0.1}>
-    <div data-testid={`campus-card-${c.id}`} className="flex h-full flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-[0_24px_60px_-40px_rgba(27,35,64,0.35)] transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/40">
+    <div data-testid={`campus-card-${c.id}`} className="flex h-full flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-[0_24px_60px_-40px_rgba(28,35,51,0.35)] transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/40">
       <div className="p-7 pb-5">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-forest font-display text-sm font-bold text-terra">{i + 1}</span>
@@ -56,7 +56,7 @@ const CampusCard = ({ c, i }) => (
           href={mapsDirections(c.address)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#131A33]"
+          className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#0F141F]"
         >
           <Navigation className="h-4 w-4 text-terra" /> Get Directions
         </a>
@@ -98,7 +98,7 @@ const ContactBlock = () => (
           <button
             data-testid="visit-demo-btn"
             onClick={() => openWhatsApp(DEMO_MSG)}
-            className="flex w-full items-center justify-between gap-4 rounded-3xl bg-terra p-7 text-left transition-all duration-300 hover:scale-[1.02] hover:bg-[#9C4458]"
+            className="flex w-full items-center justify-between gap-4 rounded-3xl bg-terra p-7 text-left transition-all duration-300 hover:scale-[1.02] hover:bg-[#0A4636]"
           >
             <div>
               <p className="font-display text-xl font-semibold text-forest">Book a Demo Class</p>

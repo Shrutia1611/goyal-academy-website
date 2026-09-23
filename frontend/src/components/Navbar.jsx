@@ -34,7 +34,7 @@ export const Navbar = () => {
         data-testid="main-navbar"
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-cream/90 py-2 shadow-[0_12px_40px_-18px_rgba(27,35,64,0.35)] backdrop-blur-md"
+            ? "bg-cream/90 py-2 shadow-[0_12px_40px_-18px_rgba(28,35,51,0.35)] backdrop-blur-md"
             : "bg-cream/70 py-4 backdrop-blur-sm"
         }`}
       >
@@ -68,7 +68,7 @@ export const Navbar = () => {
             <button
               data-testid="nav-ptm-btn"
               onClick={() => openWhatsApp(PTM_MSG)}
-              className="hidden items-center gap-2 rounded-full bg-terra px-5 py-2.5 text-sm font-bold text-forest shadow-[0_8px_24px_-10px_rgba(184,86,107,0.8)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#9C4458] sm:flex"
+              className="hidden items-center gap-2 rounded-full bg-terra px-5 py-2.5 text-sm font-bold text-forest shadow-[0_8px_24px_-10px_rgba(14,90,71,0.8)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#0A4636] sm:flex"
             >
               <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
               PTM Appointment

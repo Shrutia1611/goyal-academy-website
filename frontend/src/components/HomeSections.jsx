@@ -16,7 +16,7 @@ export const FounderMessage = () => (
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="glass relative rounded-[2rem] p-8 sm:p-12"
           >
-            <span className="absolute -top-7 left-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-terra text-white shadow-[0_18px_40px_-14px_rgba(184,86,107,0.8)]"><Quote className="h-6 w-6" /></span>
+            <span className="absolute -top-7 left-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-terra text-white shadow-[0_18px_40px_-14px_rgba(14,90,71,0.8)]"><Quote className="h-6 w-6" /></span>
             {QUOTES.message.split("\n\n").map((para, i) => (
               <p key={i} data-testid={`founder-message-para-${i}`} className="mt-5 font-display text-lg leading-[1.9] text-forest first:mt-2 sm:text-xl">{para}</p>
             ))}
@@ -36,7 +36,7 @@ const VmCard = ({ icon: Icon, label, text, bg, testid, delay }) => (
     viewport={{ once: true, margin: "-60px" }}
     transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
     style={{ transformStyle: "preserve-3d" }}
-    className={`tilt-card relative overflow-hidden rounded-[2rem] border border-white/70 p-8 shadow-[0_30px_70px_-40px_rgba(46,74,63,0.35)] sm:p-10 ${bg}`}
+    className={`tilt-card relative overflow-hidden rounded-[2rem] border border-white/70 p-8 shadow-[0_30px_70px_-40px_rgba(28,35,51,0.35)] sm:p-10 ${bg}`}
   >
     <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/50 blur-2xl" />
     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-terra shadow-md"><Icon className="h-5 w-5" /></span>

@@ -50,7 +50,7 @@ export const EnquiryForm = ({ compact = false }) => {
   };
 
   return (
-    <form data-testid="enquiry-form" onSubmit={submit} noValidate className={compact ? "" : "rounded-3xl border border-terra/30 bg-white p-6 shadow-[0_30px_80px_-40px_rgba(27,35,64,0.35)] sm:p-8"}>
+    <form data-testid="enquiry-form" onSubmit={submit} noValidate className={compact ? "" : "rounded-3xl border border-terra/30 bg-white p-6 shadow-[0_30px_80px_-40px_rgba(28,35,51,0.35)] sm:p-8"}>
       <div className="space-y-4">
         <div>
           <label htmlFor="enquiry-name" className={labelCls}>Name</label>
@@ -88,7 +88,7 @@ export const EnquiryForm = ({ compact = false }) => {
           data-testid="enquiry-terms-checkbox"
           checked={accepted}
           onChange={(e) => setAccepted(e.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[#B8566B]"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[#0E5A47]"
         />
         <span className="text-sm leading-relaxed text-charcoal/80">I have read and I accept all the terms and conditions mentioned.</span>
       </label>
@@ -97,7 +97,7 @@ export const EnquiryForm = ({ compact = false }) => {
         data-testid="enquiry-submit-button"
         type="submit"
         disabled={sending}
-        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.02] hover:bg-[#131A33] disabled:opacity-60"
+        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.02] hover:bg-[#0F141F] disabled:opacity-60"
       >
         <Send className="h-4 w-4" strokeWidth={2} />
         {sending ? "Opening WhatsApp…" : "Send Enquiry on WhatsApp"}
