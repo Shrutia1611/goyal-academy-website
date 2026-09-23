@@ -3,6 +3,8 @@ import { Facebook, Linkedin, Youtube, Plus, Trash2, Save } from "lucide-react";
 import { toast } from "sonner";
 import { adminApi, errDetail } from "@/lib/api";
 import { loadSettings, youtubeId } from "@/hooks/useSettings";
+import { NOTES_GROUPS } from "@/data/content";
+import { FolderOpen } from "lucide-react";
 
 const Field = ({ icon: Icon, label, value, onChange, placeholder, testid }) => (
   <label className="block">
@@ -12,7 +14,7 @@ const Field = ({ icon: Icon, label, value, onChange, placeholder, testid }) => (
 );
 
 export const SettingsPanel = ({ onAuthError }) => {
-  const [s, setS] = useState({ facebook: "", linkedin: "", videos: [] });
+  const [s, setS] = useState({ facebook: "", linkedin: "", videos: [], driveLinks: {} });
   const [busy, setBusy] = useState(false);
 
   useEffect(() => { loadSettings(true).then(setS).catch(() => {}); }, []);
@@ -55,6 +57,16 @@ export const SettingsPanel = ({ onAuthError }) => {
             {s.videos.length < 12 && (
               <button data-testid="settings-video-add" onClick={() => setS((x) => ({ ...x, videos: [...x.videos, ""] }))} className="flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-terra"><Plus className="h-3.5 w-3.5" /> Add video link</button>
             )}
+          </div>
+        </div>
+
+        <div>
+          <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-terra"><FolderOpen className="h-3.5 w-3.5" /> Google Drive links (Notes & Study Material)</span>
+          <p className="mt-1 text-xs text-dim">When a student taps a Drive link on the site, a WhatsApp alert opens to Sunny Sir's number before the Drive opens.</p>
+          <div className="mt-2 space-y-2">
+            {NOTES_GROUPS.map((n) => (
+              <input key={n.group} data-testid={`settings-drive-${n.group.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} value={(s.driveLinks || {})[n.group] || ""} onChange={(e) => setS((x) => ({ ...x, driveLinks: { ...(x.driveLinks || {}), [n.group]: e.target.value } }))} placeholder={`${n.group} — https://drive.google.com/…`} className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-terra" />
+            ))}
           </div>
         </div>
 

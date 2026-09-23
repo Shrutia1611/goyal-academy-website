@@ -105,16 +105,56 @@ export const REASONS = [
 ];
 
 export const FACULTY = [
-  { name: "Suchita Bansal", subject: "Commerce", qualification: "B.Com, B.Ed, MTT (Montessori Teachers Training)" },
-  { name: "Dakshita Shrivastava", qualification: "B.Sc (Biotechnology, Chemistry), M.Sc Chemistry (Pursuing)" },
-  { name: "Jaishri Gupta", qualification: null },
-  { name: "Khushi Mangal", qualification: "Banking and Finance, MBA (Pursuing)" },
-  { name: "Lavanya Paniwani", qualification: null },
-  { name: "Rajesh Deshmukh", subject: "Maths", qualification: "BBA (FT), B.E. Civil Engineering, B.Ed (Pursuing)" },
-  { name: "Kalpana Rathore", qualification: "M.A (Geography), MBA (HR)" },
-  { name: "Vishika Sharma", qualification: "Pursuing B.Sc Hons. Pharmaceutical Chemistry (R&D)" },
-  { name: "Kunal Bansal", qualification: "Pursuing BDS (Bachelor of Dental Surgery)" },
+  { name: "Suchita Bansal", subject: "Commerce", lines: ["B.Com, B.Ed, MTT (Montessori Teachers Training)"] },
+  { name: "Dakshita Shrivastava", lines: ["B.Sc (Biotechnology, Chemistry), M.Sc Chemistry (Pursuing)"] },
+  { name: "Khushi Mangal", lines: ["B.Voc in Banking and Finance", "B.Ed (Pursuing)", "MBA in Finance (Pursuing)"] },
+  { name: "Lavanya ma'am", lines: ["BBA (FT), B.Ed (Pursuing)"] },
+  { name: "Rajesh Deshmukh", subject: "Maths", lines: ["BBA (FT), B.E. Civil Engineering, B.Ed (Pursuing)"] },
+  { name: "Kalpana Rathore", lines: ["M.A (Geography), MBA (HR)"] },
+  { name: "Ananya Patel ma'am", lines: ["B.A. (History Major)"] },
+  { name: "Ankit Pasari", lines: ["MBA (ITM, Mumbai)", "Online Educator / Visiting Lecturer"] },
+  { name: "Smrati Goyal", lines: ["B.Com (Hons.)", "MBA (Financial Management)"] },
+  { name: "Chakresh Sir", lines: [] },
+  { name: "Gaurav Makode", lines: ["Pursuing BDS, 2nd Year"] },
+  { name: "Aditi ma'am", lines: [] },
+  { name: "Kunal Bansal", lines: ["Pursuing BDS (Bachelor of Dental Surgery)"] },
 ];
+
+export const TERMS_EN = [
+  "Phone calls will be handled by the management team. The Director (Sir) will not personally attend to calls; all queries should be directed to and will be addressed by management.",
+  "Attendance at PTMs is compulsory for all parents.",
+  "The academy has no connection with, and takes no responsibility for, school-related work. School homework, school worksheets, and school tests will not be addressed, solved, or assisted with at the academy.",
+  "The academy does not teach Hindi, AI, English, or French. Only Mathematics, Science, and Social Studies are taught, and strictly according to the academy's own curriculum.",
+  "Every school follows a different syllabus, test schedule, and course structure. The academy does not align its teaching with any individual school's calendar. It follows its own courses, syllabus, and test schedule, independent of any school.",
+  "Fees are fixed and non-negotiable. There will be no bargaining on fee amounts.",
+  "If fees are not paid on time, the student's access/enrollment will be removed from the system.",
+  "In the case of indiscipline, or if the Director/faculty has any concern regarding a student's conduct, the management reserves the right to remove/expel the student from the academy at any time, without prior notice.",
+  "If a student travels to the academy on a two-wheeler (e.g., Activa) without a valid license, the academy holds no responsibility for this; it remains entirely the student's/parent's responsibility.",
+  "Parents are required to check their child's notebook daily and provide their signature as confirmation.",
+  "Any topics missed by a student will be covered/completed at the end of the course or session — not in the middle of an ongoing session.",
+  "The academy operates according to the Director's decisions and policies. Parents/students are advised to take admission only after careful consideration of these terms.",
+  "Parents and students are expected to communicate with faculty members respectfully at all times.",
+];
+
+export const TERMS_HI = [
+  "किसी भी समस्या या शिकायत के लिए अभिभावक सीधे विषय-शिक्षक से बात न करें। इसके लिए मैनेजमेंट/प्रबंधन शिक्षक से संपर्क करें।",
+  "PTM (Parent-Teacher Meeting) में उपस्थित होना अनिवार्य है।",
+  "स्कूल का होमवर्क और स्कूल की वर्कशीट Goyal Academy में नहीं करवाई जाएगी।",
+  "हिंदी, AI और इंग्लिश का कार्य/क्लास Goyal Academy में नहीं करवाया जाएगा। केवल Maths, Social Science और Science का कार्य Academy के साप्ताहिक सिलेबस के अनुसार करवाया जाएगा।",
+  "फीस निर्धारित रहेगी, इसमें किसी प्रकार की बार्गेनिंग नहीं होगी। फीस समय पर जमा करना अनिवार्य है। समय पर फीस जमा नहीं होने पर सॉफ्टवेयर/सिस्टम से सुविधा हटा दी जाएगी।",
+  "किसी भी प्रकार की अनुशासनहीनता या विद्यार्थी से संबंधित समस्या होने पर संबंधित शिक्षक से बात की जाएगी। शिक्षक को समस्या का समाधान करने का पूरा अधिकार होगा और इस दौरान किसी प्रकार का अनावश्यक विवाद या बहस नहीं की जाएगी।",
+  "बाइक से आने वाले विद्यार्थियों के पास वैध ड्राइविंग लाइसेंस होना अनिवार्य है। सभी विद्यार्थियों को यातायात एवं सुरक्षा नियमों का पालन करना होगा।",
+  "विद्यार्थियों की कॉपियाँ प्रतिदिन चेक की जाएँगी और अभिभावकों से नियमित रूप से हस्ताक्षर करवाए जाएँगे।",
+  "यदि किसी विद्यार्थी का कोई टॉपिक छूट जाता है, तो विद्यार्थी की जिम्मेदारी होगी कि वह उस टॉपिक को पूरा करे और छूटा हुआ कार्य समय पर पूरा करे।",
+  "Academy में एडमिशन से संबंधित प्रक्रिया एवं चार्ट के अनुसार ही प्रवेश दिया जाएगा। एडमिशन की निर्धारित तिथि एवं प्रक्रिया का पालन करना अनिवार्य होगा।",
+  "सभी विद्यार्थियों को सभी शिक्षकों एवं स्टाफ के साथ सम्मानपूर्वक व्यवहार करना अनिवार्य है।",
+  "विद्यार्थियों के अच्छे अंक सुनिश्चित करने के लिए नियमित उपस्थिति, कक्षा में सक्रिय सहभागिता, दिए गए कार्य को समय पर पूरा करना तथा Academy के नियमों का पालन करना आवश्यक है।",
+];
+
+export const VISION_MISSION = {
+  vision: "To be Indore's most trusted learning home — where every child discovers the joy of understanding, builds unshakeable concepts, and grows into a confident, curious and compassionate individual ready for any examination and for life.",
+  mission: "To nurture academic excellence and all-round development through small batches, caring and committed teachers, concept-first teaching, honest guidance and a disciplined, encouraging environment — so that every student is seen, heard and helped to blossom.",
+};
 
 export const RESULTS_12 = [
   { name: "Peehu Gupta", scores: [["Economics", 93], ["Accounts", 81], ["Business Studies", 83]], highest: 93 },
@@ -198,7 +238,8 @@ export const CAMPUSES = [
 export const QUOTES = {
   founder: "Students don't need a perfect teacher. Students need a happy teacher, who's gonna make them excited to come to school and grow a love for learning.",
   vision: "The right guidance at the right time can change a student's life.",
-  message: "Dear Parents, At Goyal Academy, we believe education is not just about marks — it's about building confidence, character, and a successful future. Choose quality over shortcuts. Build strong concepts, not just exam preparation. The right teacher can change a student's direction. Consistent guidance creates lifelong confidence. Invest in learning today for a brighter tomorrow. Every child deserves the right environment to grow. Education is the best investment that never loses its value. Thank you for trusting Goyal Academy with your child's future.",
+  message: "The core purpose of education is to provide children with a learning environment which brings out the best in them. We believe that every child is possessed with a unique set of attributes and abilities which need to be nurtured so that they blossom. Therefore every child deserves an education that fosters academic excellence and all-round development. We are inspired by these tenets in everything that we do at Goyal Academy.\n\nAt Goyal Academy we provide an environment that inspires and motivates children and encourages them to explore limitless possibilities in their quest for knowledge. Our caring and committed teachers are our pillars of strength, and they teach our children not just with minds but with their hearts.\n\nI warmly invite you to explore Goyal Academy as we re-dedicate ourselves every day to enhance the best education for young minds.",
+  oldMessage: "Dear Parents, At Goyal Academy, we believe education is not just about marks — it's about building confidence, character, and a successful future. Choose quality over shortcuts. Build strong concepts, not just exam preparation. The right teacher can change a student's direction. Consistent guidance creates lifelong confidence. Invest in learning today for a brighter tomorrow. Every child deserves the right environment to grow. Education is the best investment that never loses its value. Thank you for trusting Goyal Academy with your child's future.",
   philosophy: "The core purpose of education is to provide children with a learning environment which brings out the best in them. Every child possesses a unique set of attributes and abilities which need to be nurtured so they blossom. At Goyal Academy we provide an environment that inspires and motivates children to explore limitless possibilities in their quest for knowledge. Our caring and committed teachers are our pillars of strength — they teach not just with minds, but with their hearts.",
   testimonial: "Thanks for acknowledging our efforts from parents — Student Tanishk.",
   testimonialNote: "Because a Teacher doesn't just do a job — they shape many lives.",
@@ -206,8 +247,9 @@ export const QUOTES = {
 
 export const FOUNDER = {
   name: "Sunny Goyal",
-  title: "Founder, Managing Director & CEO",
+  title: "Founder of Goyal Academy",
   line: "Engineer | Entrepreneur | Educationist",
+  lines: ["Founder of Goyal Academy", "MPPSC - 2019", "Civil Service Aspirant", "Engineer | Entrepreneur | Educationist"],
   badges: ["MPPSC 2019 — Prelims & Mains Cleared", "2019 Interview Aspirant", "B.Tech Mechanical, NIT Karnataka", "XII — 91% (PCM)", "X — CGPA 9.04 / 10", "Ex-Assistant Manager, Maruti Suzuki India Ltd"],
   bio: "A civil-service aspirant who cleared MPPSC 2019 Prelims & Mains, a Mechanical Engineer from NIT Karnataka, and a former Assistant Manager at Maruti Suzuki India Ltd — Sunny Sir brings the discipline of engineering and the rigour of civil-services preparation into every classroom at Goyal Academy.",
 };

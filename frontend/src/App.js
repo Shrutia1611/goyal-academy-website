@@ -9,6 +9,7 @@ import Content from "@/pages/Content";
 import Gallery from "@/pages/Gallery";
 import Results from "@/pages/Results";
 import { useFavicon } from "@/components/Logo";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 import About from "@/pages/About";
 import Visit from "@/pages/Visit";
 import Admin from "@/pages/Admin";
@@ -24,6 +25,7 @@ const ScrollManager = () => {
 
 const LenisRoot = ({ children }) => {
   useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return undefined;
     const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     window.__lenis = lenis;
     let raf;
@@ -39,7 +41,13 @@ const Shell = () => {
   useFavicon();
   const isAdmin = pathname.startsWith("/admin");
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="relative min-h-screen bg-cream">
+      {!isAdmin && (
+        <div className="orbs" aria-hidden="true">
+          <div className="orb orb-1" /><div className="orb orb-2" /><div className="orb orb-3" /><div className="orb orb-4" />
+        </div>
+      )}
+      <div className="relative z-10">
       {!isAdmin && <Navbar />}
       <Routes>
         <Route path="/" element={<Home />} />
@@ -52,6 +60,8 @@ const Shell = () => {
         <Route path="/admin" element={<Admin />} />
       </Routes>
       {!isAdmin && <Footer />}
+      {!isAdmin && <MobileCtaBar />}
+      </div>
     </div>
   );
 };

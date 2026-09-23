@@ -10,16 +10,16 @@ const FacultyRow = ({ f, light }) => {
   return (
     <div
       data-testid={`faculty-${slug(f.name)}`}
-      className={`flex items-center gap-5 rounded-3xl border p-5 transition-all duration-300 hover:-translate-y-1 ${light ? "border-cream/10 bg-[#252E52] hover:border-terra/40" : "border-forest/10 bg-white hover:border-terra/50"}`}
+      className="tilt-card glass flex items-center gap-5 rounded-3xl p-5"
     >
       <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-2xl" initials={f.name} alt={f.name} className="w-24 shrink-0 sm:w-28" testid={`faculty-photo-${slug(f.name)}`} />
       <div className="min-w-0">
         <p className={`font-display text-xl font-semibold leading-tight ${light ? "text-cream" : "text-forest"}`}>{f.name}</p>
         {f.subject && <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-terra">Subject: {f.subject}</p>}
-        {f.qualification ? (
-          <p className={`mt-2 text-sm leading-relaxed ${light ? "text-cream/70" : "text-charcoal/70"}`}>{f.qualification}</p>
-        ) : (
-          <p data-testid={`faculty-qualification-pending-${slug(f.name)}`} className={`mt-2 text-xs italic ${light ? "text-cream/45" : "text-charcoal/45"}`}>Qualification to be confirmed</p>
+        {f.lines.length > 0 && (
+          <ul className={`mt-2 space-y-0.5 text-sm leading-relaxed ${light ? "text-cream/70" : "text-charcoal/70"}`}>
+            {f.lines.map((l) => <li key={l}>{l}</li>)}
+          </ul>
         )}
       </div>
     </div>

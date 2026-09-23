@@ -8,9 +8,10 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { CategoryModal } from "@/components/CategoryModal";
 import { FacultyList } from "@/components/FacultyList";
 import { PlaceholderSection } from "@/components/Placeholder";
-import { CATEGORIES, BRAND, PROGRAM_LIST } from "@/data/content";
+import { FounderMessage, VisionMissionCards, TermsSection } from "@/components/HomeSections";
+import { CATEGORIES, BRAND, PROGRAM_LIST, FOUNDER } from "@/data/content";
 import { tone } from "@/lib/tones";
-import { ProgramStack, useCanHover } from "@/components/ProgramStack";
+import { useCanHover } from "@/components/ProgramStack";
 import { openWhatsApp, DEMO_MSG, scrollToId } from "@/lib/site";
 
 const HEADLINE = [
@@ -59,7 +60,7 @@ const ProgramsBox = () => (
   </motion.div>
 );
 
-const Hero = ({ onEnquire, onProgram }) => {
+const Hero = ({ onEnquire }) => {
   const { first: founder } = usePhotos("founder");
   return (
     <section data-testid="hero-section" className="texture-grain relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-28 lg:pt-44">
@@ -96,22 +97,18 @@ const Hero = ({ onEnquire, onProgram }) => {
           </motion.div>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto w-full max-w-sm lg:mb-24">
+        <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto w-full max-w-sm">
           <HeroTilt>
-            <div className="hero-ring" />
-            <PhotoFrame photo={founder} priority ratio="aspect-[4/5]" label="Sunny Goyal — Founder & Managing Director" alt="Sunny Goyal — Founder & Managing Director" className="shadow-[0_40px_90px_-40px_rgba(27,35,64,0.55)]" testid="hero-founder-photo" />
-            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.7 }} className="absolute -left-5 top-8 rounded-2xl border border-terra/30 bg-cream/80 px-4 py-2.5 shadow-lg backdrop-blur-md">
-              <p data-testid="hero-ratio-badge" className="font-display text-lg font-bold text-forest">15:1</p>
-              <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-charcoal/55">Student–Faculty</p>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.35, duration: 0.7 }} className="absolute -right-4 bottom-44 rounded-2xl border border-terra/30 bg-cream/80 px-4 py-2.5 shadow-lg backdrop-blur-md">
-              <p className="font-display text-lg font-bold text-forest">MPPSC 2019</p>
-              <p data-testid="hero-mppsc-badge" className="text-[10px] font-bold uppercase tracking-[0.15em] text-charcoal/55">Prelims & Mains Cleared · 2019 Interview Aspirant</p>
-            </motion.div>
+            <PhotoFrame photo={founder} priority ratio="aspect-[4/5]" label="Sunny Goyal — Founder" alt="Sunny Goyal — Founder" className="shadow-[0_40px_90px_-40px_rgba(46,74,63,0.45)]" testid="hero-founder-photo" />
           </HeroTilt>
-          <div className="mt-12 flex justify-center lg:absolute lg:-bottom-24 lg:-left-20 lg:mt-0 lg:block xl:-left-28">
-            <ProgramStack onSelect={onProgram} />
-          </div>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.7 }} data-testid="hero-mppsc-box" className="glass mx-auto mt-6 w-full rounded-3xl p-5 text-center">
+            <p className="font-display text-2xl font-bold text-forest">MPPSC 2019</p>
+            <p data-testid="hero-mppsc-badge" className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-charcoal/55">Prelims & Mains Cleared · 2019 Interview Aspirant</p>
+            <div className="mx-auto my-4 h-px w-16 bg-terra/40" />
+            {FOUNDER.lines.map((l, i) => (
+              <p key={l} data-testid={`founder-line-${i}`} className={i === 0 ? "font-display text-lg font-semibold text-forest" : "mt-1 text-sm text-charcoal/75"}>{l}</p>
+            ))}
+          </motion.div>
         </motion.div>
       </div>
     </section>
@@ -182,6 +179,10 @@ const FacultySection = () => (
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
       <SectionHeading light eyebrow="Teachers & Faculty" title="The Mentors Behind the Results" />
       <div className="mt-14"><FacultyList light /></div>
+      <div className="mt-12 flex flex-wrap justify-center gap-3">
+        <button data-testid="faculty-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-[1.04]"><CalendarCheck className="h-4 w-4" /> Book Demo</button>
+        <button data-testid="faculty-enquire-btn" onClick={() => scrollToId("enquiry")} className="flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04]"><Mail className="h-4 w-4 text-terra" /> Enquire Now</button>
+      </div>
     </div>
   </section>
 );
@@ -190,12 +191,14 @@ export default function Home() {
   const [modal, setModal] = useState(null);
   return (
     <main>
-      <Hero onEnquire={() => scrollToId("enquiry")} onProgram={() => setModal(CATEGORIES.find((c) => c.id === "courses"))} />
+      <Hero onEnquire={() => scrollToId("enquiry")} />
       <EnquirySection />
       <CategoryGrid onOpen={setModal} />
       <DemoBanner />
       <FacultySection />
-      <PlaceholderSection id="terms" testid="terms-section" eyebrow="Policies" title="Terms and Conditions" label="Terms and conditions will be published here soon." />
+      <FounderMessage />
+      <VisionMissionCards />
+      <TermsSection />
       <PlaceholderSection id="feedback" testid="feedback-section" eyebrow="Parents' Voices" title="Parents' Feedback" label="Parents' feedback will be added here soon." />
       <CategoryModal category={modal} onClose={() => setModal(null)} />
     </main>

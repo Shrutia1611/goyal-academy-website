@@ -34,7 +34,7 @@ export const SocialIcons = ({ light = true }) => {
 };
 
 export const Footer = () => (
-  <footer data-testid="site-footer" className="bg-forest text-cream">
+  <footer data-testid="site-footer" className="bg-forest pb-24 text-cream lg:pb-0">
     <div className="border-b border-terra/15 bg-[#252E52]">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-5 sm:flex-row sm:px-8">
         <p data-testid="footer-admissions-banner" className="text-center text-sm font-semibold tracking-wide text-terra">
@@ -53,7 +53,7 @@ export const Footer = () => (
     <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
       <div>
         <div className="flex items-center gap-3">
-          <Logo size="h-11 w-11 text-xl" />
+          <Logo size="h-9 w-9 text-base" />
           <p className="font-display text-xl font-semibold">Goyal Academy</p>
         </div>
         <p className="mt-5 font-display text-sm italic leading-relaxed text-cream/60">"{BRAND.tagline}"</p>

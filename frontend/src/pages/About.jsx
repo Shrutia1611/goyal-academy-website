@@ -2,6 +2,7 @@ import { BadgeCheck, HeartHandshake, MessageCircle } from "lucide-react";
 import { PhotoFrame, PhotoGrid } from "@/components/Photo";
 import { VisionPhotos } from "@/components/VisionPhotos";
 import { FacultyList } from "@/components/FacultyList";
+import { VisionMissionCards, FounderMessage } from "@/components/HomeSections";
 import { usePhotos } from "@/hooks/usePhotos";
 import { Reveal, SectionHeading, GoldDivider } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
@@ -112,17 +113,6 @@ const VisionMission = () => (
   </section>
 );
 
-const DirectorMessage = () => (
-  <section data-testid="director-message" className="mx-auto max-w-5xl px-5 py-24 sm:px-8">
-    <SectionHeading eyebrow="From The Director" title="Director's Message" />
-    <Reveal className="mt-12">
-      <div className="rounded-3xl border border-terra/30 bg-forest p-8 text-cream sm:p-10">
-        <p className="text-sm leading-[2] text-cream/80 sm:text-base">{QUOTES.message}</p>
-        <p className="mt-6 font-display text-base font-semibold text-terra">— Sunny Goyal, Founder & Director</p>
-      </div>
-    </Reveal>
-  </section>
-);
 
 const Journey = () => (
   <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
@@ -208,8 +198,9 @@ export default function About() {
   return (
     <main>
       <AboutHero />
+      <VisionMissionCards />
       <VisionMission />
-      <DirectorMessage />
+      <FounderMessage />
       <FacultyGrid />
       <Marquee />
       <FounderStory />

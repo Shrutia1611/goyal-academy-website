@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 
-const EMPTY = { facebook: "", linkedin: "", videos: [] };
+const EMPTY = { facebook: "", linkedin: "", videos: [], driveLinks: {} };
 let cache = null;
 let inflight = null;
 

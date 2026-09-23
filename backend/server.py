@@ -431,6 +431,7 @@ class Settings(BaseModel):
     facebook: str = ""
     linkedin: str = ""
     videos: List[str] = Field(default_factory=list, max_length=12)
+    driveLinks: dict = Field(default_factory=dict)
 
 
 @api_router.get("/settings", response_model=Settings)

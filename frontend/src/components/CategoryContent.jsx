@@ -5,11 +5,12 @@ import { VisionPhotos } from "@/components/VisionPhotos";
 import { usePhotos } from "@/hooks/usePhotos";
 import { useSettings, youtubeId } from "@/hooks/useSettings";
 import { tone, programTone, programLabel } from "@/lib/tones";
+import { CareerFlow } from "@/components/CareerFlow";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { GoldDivider } from "@/components/Reveal";
 import {
   FEES, FEE_NOTE, TIMINGS, TERMS, COURSES, SYLLABUS, USP, REASONS, FACULTY,
-  RESULTS_10, RESULTS_12, ACHIEVERS, CAREERS, EXAM_PATTERN,
+  RESULTS_10, RESULTS_12, ACHIEVERS, EXAM_PATTERN,
   SYLLABUS_OVERLAP, PREP_STRATEGY, PREP_TIP, NOTES_GROUPS, QUOTES, BRAND,
 } from "@/data/content";
 import { openWhatsApp, PTM_MSG, DEMO_MSG, notesMessage } from "@/lib/site";
@@ -86,27 +87,31 @@ const FeeChart = () => {
   );
 };
 
-const PaymentSlot = ({ section, label, testid }) => {
-  const { first } = usePhotos(section);
-  const [open, setOpen] = useState(false);
+const PaymentOptions = () => {
+  const a = usePhotos("payment_upi").photos;
+  const b = usePhotos("payment_cash").photos;
+  const upi = [...a, ...b];
+  const [idx, setIdx] = useState(null);
   return (
-    <div>
-      <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-2xl" label={label} icon={IndianRupee} alt={label} onClick={first ? () => setOpen(true) : undefined} testid={testid} />
-      <p className="mt-2 text-center text-xs font-bold uppercase tracking-[0.15em] text-forest/70">{label}</p>
-      {first && <Lightbox photos={[first]} index={open ? 0 : null} onClose={() => setOpen(false)} onIndex={() => {}} />}
+    <div data-testid="payment-options" className="space-y-4">
+      <p className="eyebrow">Payment Options</p>
+      <div data-testid="payment-upi" className="rounded-2xl border border-forest/10 bg-white p-4">
+        <p className="font-display text-lg font-semibold text-forest">1 · UPI Payment</p>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          {upi.length ? upi.map((p, i) => (
+            <PhotoFrame key={p.id} photo={p} ratio="aspect-square" rounded="rounded-xl" alt="UPI payment QR" onClick={() => setIdx(i)} testid={`payment-upi-qr-${i}`} />
+          )) : <PhotoFrame ratio="aspect-square" rounded="rounded-xl" label="UPI QR code" icon={IndianRupee} testid="payment-upi-slot" />}
+        </div>
+        <p className="mt-2 text-xs text-charcoal/55">Scan the QR to pay via any UPI app.</p>
+        <Lightbox photos={upi} index={idx} onClose={() => setIdx(null)} onIndex={setIdx} />
+      </div>
+      <div data-testid="payment-cash" className="rounded-2xl border border-forest/10 bg-white p-4">
+        <p className="font-display text-lg font-semibold text-forest">2 · Cash / Installments</p>
+        <p className="mt-1 text-sm text-charcoal/70">Cash and installment payments are also accepted — please speak to the management team at the campus.</p>
+      </div>
     </div>
   );
 };
-
-const PaymentOptions = () => (
-  <div data-testid="payment-options">
-    <p className="eyebrow">Payment Options</p>
-    <div className="mt-3 grid grid-cols-2 gap-4">
-      <PaymentSlot section="payment_upi" label="UPI Payment" testid="payment-upi-slot" />
-      <PaymentSlot section="payment_cash" label="Cash / Installments" testid="payment-cash-slot" />
-    </div>
-  </div>
-);
 
 const FeeBody = () => (
   <div className="space-y-6">
@@ -158,6 +163,11 @@ const CollageBlock = ({ section, testid }) => {
   return <PhotoGrid photos={photos} cols={photos.length > 1 ? "columns-1 sm:columns-2" : "columns-1"} testid={testid} />;
 };
 
+const TopperPhoto = ({ name }) => {
+  const { first } = usePhotos("toppers", name);
+  return <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-full" initials={name} label={first ? undefined : name} alt={name} className="mx-auto w-28 ring-4 ring-ivory" testid={`topper-photo-${name.toLowerCase().replace(/\s+/g, "-")}`} />;
+};
+
 export const ResultsBody = ({ collage = true }) => (
   <div className="space-y-10">
     {collage && <CollageBlock section="toppers" testid="modal-toppers-collage" />}
@@ -166,7 +176,8 @@ export const ResultsBody = ({ collage = true }) => (
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         {RESULTS_12.map((r) => (
           <div key={r.name} data-testid={`result12-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="rounded-2xl border border-terra/30 bg-white p-5 text-center shadow-sm">
-            <p className="font-display text-lg font-semibold text-forest">{r.name}</p>
+            <TopperPhoto name={r.name} />
+            <p className="mt-4 font-display text-lg font-semibold text-forest">{r.name}</p>
             <p className="mt-1 text-xs font-bold uppercase tracking-[0.15em] text-terra">Highest — {r.highest}</p>
             <ul className="mt-3 space-y-1 text-xs text-charcoal/65">
               {r.scores.map(([s, m]) => <li key={s} className="flex justify-between gap-2"><span>{s}</span><span className="font-bold text-forest">{m}</span></li>)}
@@ -209,20 +220,7 @@ export const CareerBody = () => (
     <div>
       <p className="eyebrow">Career Guide — After 12th Commerce</p>
       <p data-testid="career-intro" className="mt-3 font-display text-xl italic leading-relaxed text-forest sm:text-2xl">Endless opportunities await you after 12th Commerce — commerce is not only B.Com + Accountant. Multiple paths, unlimited opportunities.</p>
-      <div className="mt-5 space-y-3">
-        {CAREERS.map((c, i) => (
-          <AccordionItem key={c.title} title={`${String(i + 1).padStart(2, "0")} · ${c.title}`} testid={`career-item-${i + 1}`}>
-            <div className="flex flex-wrap items-center gap-2">
-              {c.roles.map((r, j) => (
-                <span key={r} className="flex items-center gap-2 text-xs font-semibold text-charcoal/75">
-                  <span className={`rounded-full px-3 py-1.5 ${j === c.roles.length - 1 ? "bg-terra text-forest" : "bg-[#FBF7EF]"}`}>{r}</span>
-                  {j < c.roles.length - 1 && <span className="text-terra">→</span>}
-                </span>
-              ))}
-            </div>
-          </AccordionItem>
-        ))}
-      </div>
+      <div className="mt-8"><CareerFlow /></div>
       <p data-testid="career-closing" className="mt-5 rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-display text-sm italic leading-relaxed text-charcoal/80">Choose your interest. Build your skills. Stay consistent. Keep growing.</p>
     </div>
 
@@ -271,13 +269,32 @@ export const CareerBody = () => (
   </div>
 );
 
+const DriveLink = ({ group }) => {
+  const { driveLinks = {} } = useSettings();
+  const url = driveLinks[group];
+  if (!url) return null;
+  const slug = group.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const open = () => {
+    openWhatsApp(`Drive access alert: a student just opened the Notes / Sheets drive link for ${group} on the Goyal Academy website.`);
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+  return (
+    <button data-testid={`notes-drive-${slug}`} onClick={open} className="inline-flex items-center gap-2 rounded-full bg-terra px-5 py-2.5 text-sm font-bold text-forest transition-transform duration-300 hover:scale-105">
+      <ExternalLink className="h-4 w-4" /> Open Drive — {group}
+    </button>
+  );
+};
+
 export const NotesBody = () => (
   <div className="space-y-3">
     <p className="text-sm leading-relaxed text-charcoal/70">Classwise notes, practice sheets and test papers are organised on our drive. Tap your group below — we'll share access on WhatsApp.</p>
     {NOTES_GROUPS.map((n) => (
       <AccordionItem key={n.group} title={n.group} testid={`notes-group-${n.group.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
         <p className="text-sm text-charcoal/70">{n.detail}</p>
-        <div className="mt-4"><WaButton msg={notesMessage(n.group)} testid={`notes-request-${n.group.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>Request Access on WhatsApp</WaButton></div>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <DriveLink group={n.group} />
+          <WaButton msg={notesMessage(n.group)} testid={`notes-request-${n.group.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} gold={false}>Request Access on WhatsApp</WaButton>
+        </div>
       </AccordionItem>
     ))}
   </div>

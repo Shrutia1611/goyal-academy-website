@@ -40,7 +40,7 @@ export const Navbar = () => {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
           <Link to="/" data-testid="nav-logo" className="flex items-center gap-3">
-            <Logo size={scrolled ? "h-9 w-9 text-base" : "h-10 w-10 text-lg"} />
+            <Logo size={scrolled ? "h-8 w-8 text-sm" : "h-9 w-9 text-base"} />
             <div className="leading-tight">
               <p className="font-display text-base font-semibold text-forest sm:text-lg">Goyal Academy</p>
               <p className="hidden text-[10px] uppercase tracking-[0.22em] text-terra sm:block">Learn · Grow · Succeed</p>
@@ -97,7 +97,7 @@ export const Navbar = () => {
           >
             <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-3">
-                <Logo />
+                <Logo size="h-8 w-8 text-sm" />
                 <p className="font-display text-lg font-semibold text-cream">Goyal Academy</p>
               </div>
               <button data-testid="mobile-menu-close-btn" onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream">
