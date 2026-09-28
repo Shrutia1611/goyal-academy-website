@@ -1,0 +1,39 @@
+{
+  "summary": "Iteration 4 testing (faculty CRUD API + banner/reviews redesign + tone-card categories + reviews showcase + drive-links reduction + admin faculty panel). Backend: 7/7 new tests pass in test_iter4_faculty.py — GET /api/faculty returns exactly 13 members ordered ('Suchita Bansal' first, 'Chakresh Sir' present); unauth POST returns 401; admin CRUD lifecycle (create → verify 14 via list → update name → verify persistence → reorder to front → verify → restore order → delete → 404 on repeat delete → back to 13 real members with Suchita Bansal first) all pass; JPEG uploads to sections banner/reviews/couple/founder2 all accepted, appear in GET /api/photos?section=..., and cleaned up. Frontend Home: body bg computed rgb(242,238,228) on both desktop 1920x1080 and mobile 390x844; banner-section is first section (top=0) with banner-slot present (already contains a client-uploaded banner image); hero-tagline text = 'An Investment In Knowledge Pays The Best Interest.' in white (rgb(255,255,255)); hero-enquire-btn and hero-demo-btn visible; enquiry-section follows banner directly (mobile Y=468 after banner Y=0), then hero-section (Y=1701 mobile / Y=1424 desktop); no horizontal overflow (scrollWidth = clientWidth on both viewports). Category tiles: 4 tone-badge backgrounds distinct — syllabus teal rgb(14,115,104), courses violet rgb(91,59,140), fees gold rgb(201,150,43) = #C9962B, timings berry rgb(166,47,69); clicking category-tile-timings opens category-modal-title = 'Batch Timings' with 6 timing rows + header. Faculty: faculty-list renders 13 cards from /api/faculty (Suchita Bansal + Chakresh Sir confirmed). Reviews-section heading = 'Why Students Choose Us'; reviews-showcase has 5 review-slide-* placeholders, exactly one data-center='true' at a time; centre changed from review-slide-0 → review-slide-2 within 4.5s (auto-rotate working); centre slide has pointer-events:none (non-clickable, no navigation); no 'Parents Feedback' text. founder-message + founder-side-photo both render on desktop. /content: exactly 9 notes-card-* (Class 6th, 7th, 8th, 9th, 10th, 11th Commerce, 12th Commerce, 11th PCM, Applied Maths) — none of Class 12th PCM/PCB/11th PCB/IPMAT/CUET/NPAT/SET drive cards present (note: 'IPMAT/CUET/NPAT/SET' words still appear in careers-section career-path text on /content, which appears intentional as career pathway content, not drive/notes cards). /results: results-heading → results-more-section with 'Moments of Achievement' + results-photos-grid (populated with client toppers photos), NO toppers-slider anywhere, NO result12-*, NO topper-photo-* placeholders; general results list includes result10-peehu-gupta-12th, result10-kabeer-12th, result10-tushar-sharma-12th in same format as other result10 rows (after minor testid regex fix — see updated_files). /about: couple-section at top with couple-photo + couple-caption ('Founder & Co-Founder'), vision-mission + founder-message (with founder-side-photo) + about-faculty (13) all render. Admin (/admin, Goyal@Admin2026): admin-tab-faculty → admin-faculty panel lists 13 rows with name/subject/qualification/save/up/down/delete + photo buttons; add flow: faculty-add-name 'TEST_Test Teacher' + faculty-add-qual 'B.Sc' + faculty-add-btn → row 13 appears (14 total); edit faculty-admin-name-13 → 'TEST_Test Teacher 2' + save → persists after page reload; faculty-admin-up-13 moves it to row 12; delete with confirm dialog cleans it up → back to 13 with Suchita Bansal at top. Photos tab lists 16 sections including photo-section-banner, -reviews, -couple, -founder2; NO photo-section-faculty. Links & Videos tab shows exactly 9 settings-drive-* inputs matching DRIVE_GROUPS. Regression: no console/pageerror on /, /content, /gallery, /results, /about, /visit; enquiry form checkbox flow still present; mobile-cta-bar present with only a subtle 1px rgba(255,255,255,0.7) top border (essentially transparent — not 'coloured'). All test data (test faculty member + uploaded test JPEGs) cleaned up; no client data touched.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/content (careers-section)", "issues": ["Body text of /content still contains the strings 'IPMAT', 'CUET', 'NPAT', 'SET' inside the careers-section pathway list. The spec's 'None of: ... IPMAT, CUET, NPAT, SET' referred to drive/notes cards (which are correctly removed), but if the intent is to purge these acronyms from the whole /content page as well, careers-section copy needs a trim. Flag for confirmation."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iter4_faculty.py",
+    "/app/backend/tests/backend_test.py",
+    "/app/backend/tests/test_iter3_drivelinks.py",
+    "/app/backend/tests/test_restructure.py",
+    "/app/test_reports/pytest/pytest_iter4.xml"
+  ],
+  "action_items": [
+    "Optional: confirm whether the words IPMAT/CUET/NPAT/SET should also be removed from careers-section copy on /content (drive/notes cards are already correctly reduced to 9)."
+  ],
+  "critical_code_review_comments": [
+    "Fixed a minor testid slug bug in CategoryContent.jsx ResultsBody: slug regex left trailing dashes when name ended with '(12th)' — e.g. 'Peehu Gupta (12th)' produced data-testid='result10-peehu-gupta-12th-'. Added a trim step (`.replace(/^-+|-+$/g, '')`) so the testids match the spec exactly ('result10-peehu-gupta-12th'). Recommend applying the same trim wherever this slug pattern is used to prevent similar future drift.",
+    "Testid coverage is excellent across faculty CRUD, banner, reviews-showcase, category tiles, admin panels — every required data-testid is discoverable.",
+    "Faculty CRUD backend endpoints correctly exclude MongoDB _id from responses.",
+    "Seed logic (`seed_faculty`) is idempotent — good.",
+    "Photo-section faculty was intentionally removed from admin SECTIONS list per spec (photos now attach via the FacultyPanel per-row photo button, not the generic Photos tab). Verified."
+  ],
+  "updated_files": [
+    "/app/frontend/src/components/CategoryContent.jsx",
+    "/app/backend/tests/test_iter4_faculty.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "Admin password Goyal@Admin2026 via POST /api/admin/login (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "None persisted. Test faculty member 'TEST_Test Teacher'/'TEST_Test Teacher 2' created via API + admin UI, then deleted. JPEG photos to sections banner/reviews/couple/founder2 uploaded and deleted in same test. Faculty list confirmed to end at 13 real members with 'Suchita Bansal' first. No client photos/videos/settings touched.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iter-4 fully verified. Backend regression coverage now includes: test_iter4_faculty.py (7 tests — faculty CRUD + new photo sections), test_iter3_drivelinks.py (2), test_restructure.py (~9), backend_test.py (auth/enquiries/photos ~20). Frontend: banner/enquiry/hero section order, tone-badge colours, 5-slide auto-rotating reviews showcase with pointer-events:none, couple-section on /about, results page without toppers-slider, admin faculty panel with add/edit/reorder/delete, 9 drive-link inputs, 4 new photo sections in admin. Only open flag is whether IPMAT/CUET/NPAT/SET should also be scrubbed from /content careers-section prose (drive cards are already clean).",
+  "rca of the issue": "Minor bug fixed in-place: ResultsBody testid slug regex `.replace(/[^a-z0-9]+/g, '-')` produced trailing dashes for names ending in ')' e.g. 'Peehu Gupta (12th)' → 'peehu-gupta-12th-'. Root cause: no post-trim of leading/trailing hyphens. Mitigation: appended `.replace(/^-+|-+$/g, '')`. Verified peehu/kabeer/tushar testids now match spec exactly."
+}

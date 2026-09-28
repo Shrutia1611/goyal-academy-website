@@ -6,10 +6,11 @@ import { usePhotos } from "@/hooks/usePhotos";
 import { useSettings, youtubeId } from "@/hooks/useSettings";
 import { tone, programTone, programLabel } from "@/lib/tones";
 import { CareerFlow } from "@/components/CareerFlow";
+import { FacultyList } from "@/components/FacultyList";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { GoldDivider } from "@/components/Reveal";
 import {
-  FEES, FEE_NOTE, TIMINGS, TERMS, COURSES, SYLLABUS, USP, REASONS, FACULTY,
+  FEES, FEE_NOTE, TIMINGS, TERMS, COURSES, SYLLABUS, USP, REASONS,
   RESULTS_10, ACHIEVERS, EXAM_PATTERN, DRIVE_GROUPS,
   SYLLABUS_OVERLAP, PREP_STRATEGY, PREP_TIP, QUOTES, BRAND,
 } from "@/data/content";
@@ -164,7 +165,7 @@ export const ResultsBody = () => (
       <p className="mt-2 text-xs text-charcoal/50">Class 12th: subject-wise marks. Class 10th: Social Science / Science / Maths (out of 100) where available.</p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {RESULTS_10.map(([name, score]) => (
-          <div key={name} data-testid={`result10-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="rounded-xl border border-forest/10 bg-white px-4 py-3">
+          <div key={name} data-testid={`result10-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`} className="rounded-xl border border-forest/10 bg-white px-4 py-3">
             <p className="text-sm font-semibold text-forest">{name}</p>
             <p className="mt-0.5 text-xs font-bold text-terra">{score}</p>
           </div>
@@ -386,19 +387,7 @@ const UspBody = () => (
 
 const FacultyBody = () => (
   <div className="space-y-6">
-    <CollageBlock section="faculty" testid="modal-faculty-collage" />
-    <div className="grid gap-4 sm:grid-cols-2">
-      {FACULTY.map((f, i) => (
-        <div key={f.name} data-testid={`faculty-card-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="flex items-start gap-4 rounded-2xl border border-forest/10 bg-white p-4">
-          <span className="font-display text-xl font-semibold text-terra/70">{String(i + 1).padStart(2, "0")}</span>
-          <div>
-            <p className="font-display text-base font-semibold text-forest">{f.name}</p>
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-terra">{f.role}</p>
-            <p className="mt-1 text-xs leading-relaxed text-charcoal/60">{f.bio}</p>
-          </div>
-        </div>
-      ))}
-    </div>
+    <FacultyList />
   </div>
 );
 
