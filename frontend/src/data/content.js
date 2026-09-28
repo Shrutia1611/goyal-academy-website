@@ -23,10 +23,9 @@ export const DRIVE_GROUPS = [
   { group: "Class 6th", kind: "Class" }, { group: "Class 7th", kind: "Class" }, { group: "Class 8th", kind: "Class" },
   { group: "Class 9th", kind: "Class" }, { group: "Class 10th", kind: "Class" },
   { group: "Class 11th Commerce", kind: "Class" }, { group: "Class 12th Commerce", kind: "Class" },
-  { group: "Class 11th PCM", kind: "Class" }, { group: "Class 12th PCM", kind: "Class" },
-  { group: "Class 11th PCB", kind: "Class" }, { group: "Class 12th PCB", kind: "Class" },
-  { group: "Applied Maths", kind: "Course" }, { group: "IPMAT", kind: "Course" }, { group: "CUET", kind: "Course" },
-  { group: "NPAT", kind: "Course" }, { group: "SET", kind: "Course" },
+  { group: "Class 11th PCM", kind: "Class" },
+  
+  { group: "Applied Maths", kind: "Course" }, 
 ];
 
 export const PROGRAM_LIST = [
@@ -173,6 +172,7 @@ export const RESULTS_12 = [
 ];
 
 export const RESULTS_10 = [
+  ["Peehu Gupta (12th)", "Eco 93 / Acc 81 / BST 83"], ["Kabeer (12th)", "Acc 95 / Eco 86 / BST 81 / App. Maths 70"], ["Tushar Sharma (12th)", "Eco 90 / Acc 88 / BST 71 / App. Maths 70"],
   ["Daksh Jhiriwal", "92 / 97 / 98"], ["Anvita Hardia", "95 / 97 / 93"], ["Unnati Chouhan", "93 / 88 / 75"],
   ["Ridhima Khandelwal", "94 / 82 / 73"], ["Vatsh Agrawal", "87 / 97 / 98"], ["Atharv Agrawal", "69 / 86 / 60"],
   ["Swasti Trivedi", "82 / 81 / –"], ["Avni", "91 / 93 / 84"], ["Kushal", "97 / 90 / 86"],

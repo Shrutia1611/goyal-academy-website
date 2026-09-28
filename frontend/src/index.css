@@ -4,7 +4,7 @@
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
+        --background: 40 33% 92%;
         --foreground: 227 41% 18%;
         --card: 0 0% 100%;
         --card-foreground: 227 41% 18%;
@@ -362,3 +362,18 @@ button.bg-forest *, a.bg-forest *, button.bg-terra *, a.bg-terra * { color: #fff
 :is(button, a).bg-terra, :is(button, a).bg-terra * {
     color: #fff !important;
 }
+
+/* ------- Colourful boxes: rotating accent per card ------- */
+.glass:not(.rounded-full):nth-child(4n+1), .bg-white.rounded-3xl:nth-child(4n+1) { border-top: 4px solid #C9962B; }
+.glass:not(.rounded-full):nth-child(4n+2), .bg-white.rounded-3xl:nth-child(4n+2) { border-top: 4px solid #0E7368; }
+.glass:not(.rounded-full):nth-child(4n+3), .bg-white.rounded-3xl:nth-child(4n+3) { border-top: 4px solid #5B3B8C; }
+.glass:not(.rounded-full):nth-child(4n+4), .bg-white.rounded-3xl:nth-child(4n+4) { border-top: 4px solid #A62F45; }
+.tone-gold { --tone: #C9962B; --tone-soft: #F7EEDC; }
+.tone-teal { --tone: #0E7368; --tone-soft: #DDEFEC; }
+.tone-violet { --tone: #5B3B8C; --tone-soft: #EBE4F5; }
+.tone-berry { --tone: #A62F45; --tone-soft: #F6E1E6; }
+.tone-navy { --tone: #1B2340; --tone-soft: #E4E7F0; }
+.tone-card { background: linear-gradient(160deg, #fff 0%, var(--tone-soft) 100%); border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent); box-shadow: 0 1px 2px rgba(28,31,38,.05), 0 18px 40px -20px color-mix(in srgb, var(--tone) 45%, transparent); }
+.tone-card:hover { box-shadow: 0 2px 4px rgba(28,31,38,.06), 0 30px 60px -24px color-mix(in srgb, var(--tone) 60%, transparent); }
+.tone-badge { background: var(--tone); color: #fff; }
+.tone-text { color: var(--tone); }

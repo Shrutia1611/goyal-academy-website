@@ -1,16 +1,16 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Mail, CalendarCheck, ArrowUpRight, Phone, MessageCircle } from "lucide-react";
-import { PhotoFrame } from "@/components/Photo";
+import { PhotoFrame, EmptyFrame } from "@/components/Photo";
+import { photoUrl } from "@/lib/api";
 import { usePhotos } from "@/hooks/usePhotos";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { CategoryModal } from "@/components/CategoryModal";
 import { FacultyList } from "@/components/FacultyList";
-import { PlaceholderSection } from "@/components/Placeholder";
 import { FounderMessage, VisionMissionCards, TermsSection } from "@/components/HomeSections";
+import { ReviewsShowcase } from "@/components/ReviewsShowcase";
 import { CATEGORIES, BRAND, PROGRAM_LIST, FOUNDER } from "@/data/content";
-import { tone } from "@/lib/tones";
 import { useCanHover } from "@/components/ProgramStack";
 import { openWhatsApp, DEMO_MSG, scrollToId } from "@/lib/site";
 
@@ -60,41 +60,50 @@ const ProgramsBox = () => (
   </motion.div>
 );
 
-const Hero = ({ onEnquire }) => {
-  const { first: founder } = usePhotos("founder");
+const Banner = ({ onEnquire }) => {
+  const { first: banner } = usePhotos("banner");
   return (
-    <section data-testid="hero-section" className="texture-grain relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-28 lg:pt-44">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-terra/10 blur-3xl" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-[380px] w-[380px] rounded-full bg-forest/5 blur-3xl" />
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-        <div>
-          <motion.p
-            data-testid="hero-admissions-eyebrow"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="inline-flex items-center gap-2 rounded-full border border-terra/40 bg-[#EEF2F0] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-forest"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-terra" /> Admissions Open · Session 2026–27
-          </motion.p>
-          <h1 data-testid="hero-tagline" className="mt-7 font-display text-4xl font-bold leading-[1.08] tracking-tight text-forest sm:text-5xl lg:text-[3.8rem]">
+    <section data-testid="banner-section" className="relative pt-20 sm:pt-24">
+      <div className="relative mx-auto max-w-[1400px] px-3 sm:px-6">
+        <div data-testid="banner-slot" className="relative overflow-hidden rounded-[2rem] shadow-layered">
+          {banner ? (
+            <img src={photoUrl(banner)} alt="Goyal Academy building" className="h-[46vh] min-h-[300px] w-full object-cover sm:h-[60vh]" />
+          ) : (
+            <EmptyFrame ratio="h-[46vh] min-h-[300px] sm:h-[60vh]" label="Goyal Academy — building photo" rounded="rounded-[2rem]" />
+          )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1B2340]/70 via-[#1B2340]/20 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-12">
+            <h1 data-testid="hero-tagline" className="max-w-3xl font-display text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl [text-shadow:0_2px_24px_rgba(0,0,0,.35)]">
             {HEADLINE.map((l, i) => (
               <span key={i} className="block overflow-hidden pb-1">
-                <motion.span className={`block ${l.gold ? "italic text-terra" : ""}`} initial={{ y: "115%" }} animate={{ y: 0 }} transition={{ delay: 0.25 + i * 0.13, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}>
+                <motion.span className={`block ${l.gold ? "italic text-[#E8C878]" : ""}`} initial={{ y: "115%" }} animate={{ y: 0 }} transition={{ delay: 0.25 + i * 0.13, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}>
                   {l.text}
                 </motion.span>
               </span>
             ))}
           </h1>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button data-testid="hero-enquire-btn" onClick={onEnquire} className="flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold !text-[#1B2340] shadow-lg transition-transform hover:scale-105"><Mail className="h-4 w-4 !text-[#1B2340]" /> Enquire Now</button>
+              <button data-testid="hero-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-6 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"><CalendarCheck className="h-4 w-4" /> Book Demo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Hero = () => {
+  const { first: founder } = usePhotos("founder");
+  return (
+    <section data-testid="hero-section" className="texture-grain relative overflow-hidden py-20 lg:py-24">
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-terra/10 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-[380px] w-[380px] rounded-full bg-forest/5 blur-3xl" />
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+        <div>
+          <p className="eyebrow">Founder & Director</p>
+          <h2 className="mt-4 font-display text-3xl font-bold text-forest sm:text-4xl">Sunny Goyal</h2>
           <ProgramsBox />
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.0 }} className="mt-8 flex flex-wrap items-center gap-4">
-            <button data-testid="hero-enquire-btn" onClick={onEnquire} className="flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-cream shadow-[0_18px_40px_-16px_rgba(28,35,51,0.6)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#0F141F]">
-              <Mail className="h-4 w-4 text-terra" /> Enquire Now
-            </button>
-            <button data-testid="hero-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest shadow-[0_18px_40px_-16px_rgba(14,90,71,0.7)] transition-all duration-300 hover:scale-[1.04] hover:bg-[#0A4636]">
-              <CalendarCheck className="h-4 w-4" /> Book Demo
-            </button>
-          </motion.div>
         </div>
 
         <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto w-full max-w-sm">
@@ -140,18 +149,19 @@ const CategoryGrid = ({ onOpen }) => (
     <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {CATEGORIES.map((c, i) => (
         <Reveal key={c.id} delay={i * 0.07}>
-          <button data-testid={`category-tile-${c.id}`} onClick={() => onOpen(c)} className="group flex min-h-[150px] w-full flex-col justify-between gap-4 rounded-3xl border border-forest/10 bg-white p-6 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/50 hover:shadow-[0_24px_50px_-24px_rgba(28,35,51,0.35)]">
+          <motion.button whileTap={{ scale: 0.96 }} data-testid={`category-tile-${c.id}`} onClick={() => onOpen(c)} className={`tone-card tone-${c.tone} group flex min-h-[210px] w-full flex-col justify-between gap-4 rounded-3xl p-6 text-left transition-all duration-300 hover:-translate-y-2`}>
             <div className="flex items-start justify-between">
-              <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-110 ${tone(c.tone).soft}`}>
-                <c.icon className="h-5 w-5" strokeWidth={1.7} />
+              <div className="tone-badge flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                <c.icon className="h-8 w-8" strokeWidth={1.6} />
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-charcoal/25 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-terra" />
+              <ArrowUpRight className="tone-text h-5 w-5 shrink-0 transition-all duration-300 group-hover:translate-x-0.5" />
             </div>
             <div>
               <p className="font-display text-2xl font-semibold leading-snug text-forest">{c.title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-charcoal/55">{c.desc}</p>
+              <p className="mt-1 text-xs leading-relaxed text-charcoal/70">{c.desc}</p>
+              <span className="tone-text mt-3 inline-block text-[11px] font-bold uppercase tracking-[0.18em]">Tap to open →</span>
             </div>
-          </button>
+          </motion.button>
         </Reveal>
       ))}
     </div>
@@ -191,15 +201,16 @@ export default function Home() {
   const [modal, setModal] = useState(null);
   return (
     <main>
-      <Hero onEnquire={() => scrollToId("enquiry")} />
+      <Banner onEnquire={() => scrollToId("enquiry")} />
       <EnquirySection />
+      <Hero />
       <CategoryGrid onOpen={setModal} />
       <DemoBanner />
       <FacultySection />
       <FounderMessage />
       <VisionMissionCards />
       <TermsSection />
-      <PlaceholderSection id="feedback" testid="feedback-section" eyebrow="Parents' Voices" title="Parents' Feedback" label="Parents' feedback will be added here soon." />
+      <ReviewsShowcase />
       <CategoryModal category={modal} onClose={() => setModal(null)} />
     </main>
   );

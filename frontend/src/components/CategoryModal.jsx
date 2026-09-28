@@ -20,7 +20,8 @@ export const CategoryModal = ({ category, onClose }) => {
   return (
     <AnimatePresence>
       {category && (
-        <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={category.title}>
+        <div className={`modal-tone tone-${category.tone || "navy"} fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6`} role="dialog" aria-modal="true" aria-label={category.title}>
+          <style>{`.modal-tone .eyebrow{color:var(--tone)!important}`}</style>
           <motion.div
             data-testid="category-modal-backdrop"
             initial={{ opacity: 0 }}
@@ -40,7 +41,7 @@ export const CategoryModal = ({ category, onClose }) => {
           >
             <div className="flex items-center justify-between gap-4 border-b border-terra/20 bg-[#FBF7EF] px-6 py-4 sm:px-8">
               <div className="flex items-center gap-3.5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-terra/50 bg-forest">
+                <div className="tone-badge flex h-11 w-11 items-center justify-center rounded-full">
                   <category.icon className="h-5 w-5 text-terra" strokeWidth={1.7} />
                 </div>
                 <div>

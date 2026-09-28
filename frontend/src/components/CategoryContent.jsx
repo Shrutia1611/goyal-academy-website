@@ -10,7 +10,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { GoldDivider } from "@/components/Reveal";
 import {
   FEES, FEE_NOTE, TIMINGS, TERMS, COURSES, SYLLABUS, USP, REASONS, FACULTY,
-  RESULTS_10, RESULTS_12, ACHIEVERS, EXAM_PATTERN, DRIVE_GROUPS,
+  RESULTS_10, ACHIEVERS, EXAM_PATTERN, DRIVE_GROUPS,
   SYLLABUS_OVERLAP, PREP_STRATEGY, PREP_TIP, QUOTES, BRAND,
 } from "@/data/content";
 import { openWhatsApp, PTM_MSG, DEMO_MSG } from "@/lib/site";
@@ -157,38 +157,11 @@ const TermsBody = () => (
   </ol>
 );
 
-const CollageBlock = ({ section, testid }) => {
-  const { photos } = usePhotos(section);
-  if (!photos.length) return null;
-  return <PhotoGrid photos={photos} cols={photos.length > 1 ? "columns-1 sm:columns-2" : "columns-1"} testid={testid} />;
-};
-
-const TopperPhoto = ({ name }) => {
-  const { first } = usePhotos("toppers", name);
-  return <PhotoFrame photo={first} ratio="aspect-square" rounded="rounded-full" initials={name} label={first ? undefined : name} alt={name} className="mx-auto w-28 ring-4 ring-ivory" testid={`topper-photo-${name.toLowerCase().replace(/\s+/g, "-")}`} />;
-};
-
-export const ResultsBody = ({ collage = true }) => (
+export const ResultsBody = () => (
   <div className="space-y-10">
-    {collage && <CollageBlock section="toppers" testid="modal-toppers-collage" />}
     <div>
-      <p className="eyebrow">Class 12th — Highlights</p>
-      <div className="mt-4 grid gap-4 sm:grid-cols-3">
-        {RESULTS_12.map((r) => (
-          <div key={r.name} data-testid={`result12-${r.name.toLowerCase().replace(/\s+/g, "-")}`} className="rounded-2xl border border-terra/30 bg-white p-5 text-center shadow-sm">
-            <TopperPhoto name={r.name} />
-            <p className="mt-4 font-display text-lg font-semibold text-forest">{r.name}</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-[0.15em] text-terra">Highest — {r.highest}</p>
-            <ul className="mt-3 space-y-1 text-xs text-charcoal/65">
-              {r.scores.map(([s, m]) => <li key={s} className="flex justify-between gap-2"><span>{s}</span><span className="font-bold text-forest">{m}</span></li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-    <div>
-      <p className="eyebrow">Class 10th Result 2025 — Congratulations Batch</p>
-      <p className="mt-2 text-xs text-charcoal/50">Scores shown as Social Science / Science / Maths (out of 100) where available.</p>
+      <p className="eyebrow">Results 2025 — Congratulations Batch</p>
+      <p className="mt-2 text-xs text-charcoal/50">Class 12th: subject-wise marks. Class 10th: Social Science / Science / Maths (out of 100) where available.</p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {RESULTS_10.map(([name, score]) => (
           <div key={name} data-testid={`result10-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="rounded-xl border border-forest/10 bg-white px-4 py-3">

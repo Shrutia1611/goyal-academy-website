@@ -21,9 +21,9 @@ module.exports = {
       colors: {
         forest: '#1C2333',
         terra: '#0E5A47',
-        cream: '#FFFFFF',
-        ivory: '#F7F6F2',
-        surface: '#F7F6F2',
+        cream: '#F2EEE4',
+        ivory: '#EDE8DC',
+        surface: '#EDE8DC',
         sage: '#EEF2F0',
         blush: '#F3F1EC',
         lavender: '#EDF0F5',

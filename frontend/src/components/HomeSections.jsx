@@ -1,13 +1,18 @@
 import { motion } from "framer-motion";
 import { Quote, Eye, Target } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/Reveal";
+import { PhotoFrame } from "@/components/Photo";
+import { usePhotos } from "@/hooks/usePhotos";
 import { QUOTES, VISION_MISSION, TERMS_EN, TERMS_HI } from "@/data/content";
 
-export const FounderMessage = () => (
+export const FounderMessage = () => {
+  const { first } = usePhotos("founder2");
+  return (
   <section id="founder-message" data-testid="founder-message" className="py-24">
-    <div className="mx-auto max-w-4xl px-5 sm:px-8">
+    <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <SectionHeading eyebrow="A Signature Statement" title="Message From Founder" />
       <Reveal className="mt-12">
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_360px]">
         <div className="relative [perspective:1400px]">
           <motion.div
             initial={{ rotateX: 10, y: 30, opacity: 0 }}
@@ -23,10 +28,13 @@ export const FounderMessage = () => (
             <p className="mt-8 text-xs font-bold uppercase tracking-[0.25em] text-terra">— Sunny Goyal · Founder, Goyal Academy</p>
           </motion.div>
         </div>
+        <PhotoFrame photo={first} ratio="aspect-[4/5]" label="Founder — Sunny Goyal" alt="Sunny Goyal" className="lg:sticky lg:top-28" testid="founder-side-photo" />
+        </div>
       </Reveal>
     </div>
   </section>
-);
+  );
+};
 
 const VmCard = ({ icon: Icon, label, text, bg, testid, delay }) => (
   <motion.div

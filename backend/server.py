@@ -219,7 +219,7 @@ async def delete_enquiry(enquiry_id: str, _: bool = Depends(require_admin)):
 
 
 # ---------------- Photos ----------------
-SECTIONS = {"gallery", "social", "students", "results", "fees", "vision", "faculty", "toppers", "founder", "cofounder", "payment_upi", "payment_cash", "logo"}
+SECTIONS = {"gallery", "social", "students", "results", "banner", "reviews", "couple", "founder2", "fees", "vision", "faculty", "toppers", "founder", "cofounder", "payment_upi", "payment_cash", "logo"}
 VIDEO_SECTIONS = {"gallery", "social", "students"}
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 VIDEO_TYPES = {"video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov"}
@@ -448,6 +448,86 @@ async def put_settings(body: Settings, _: bool = Depends(require_admin)):
     return data
 
 
+# ---------------- Faculty ----------------
+SEED_FACULTY = [
+    {"name": "Suchita Bansal", "subject": "Commerce", "qualification": "B.Com, B.Ed, MTT (Montessori Teachers Training)"},
+    {"name": "Dakshita Shrivastava", "subject": "", "qualification": "B.Sc (Biotechnology, Chemistry), M.Sc Chemistry (Pursuing)"},
+    {"name": "Khushi Mangal", "subject": "", "qualification": "B.Voc in Banking and Finance\nB.Ed (Pursuing)\nMBA in Finance (Pursuing)"},
+    {"name": "Lavanya ma'am", "subject": "", "qualification": "BBA (FT), B.Ed (Pursuing)"},
+    {"name": "Rajesh Deshmukh", "subject": "Maths", "qualification": "BBA (FT), B.E. Civil Engineering, B.Ed (Pursuing)"},
+    {"name": "Kalpana Rathore", "subject": "", "qualification": "M.A (Geography), MBA (HR)"},
+    {"name": "Ananya Patel ma'am", "subject": "", "qualification": "B.A. (History Major)"},
+    {"name": "Ankit Pasari", "subject": "", "qualification": "MBA (ITM, Mumbai)\nOnline Educator / Visiting Lecturer"},
+    {"name": "Smrati Goyal", "subject": "", "qualification": "B.Com (Hons.)\nMBA (Financial Management)"},
+    {"name": "Chakresh Sir", "subject": "", "qualification": ""},
+    {"name": "Gaurav Makode", "subject": "", "qualification": "Pursuing BDS, 2nd Year"},
+    {"name": "Aditi ma'am", "subject": "", "qualification": ""},
+    {"name": "Kunal Bansal", "subject": "", "qualification": "Pursuing BDS (Bachelor of Dental Surgery)"},
+]
+
+
+class Faculty(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    name: str
+    subject: str = ""
+    qualification: str = ""
+    order: int = 0
+
+
+class FacultyInput(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    subject: str = Field(default="", max_length=80)
+    qualification: str = Field(default="", max_length=600)
+
+
+async def seed_faculty():
+    if await db.faculty.count_documents({}) > 0:
+        return
+    for i, f in enumerate(SEED_FACULTY):
+        fid = str(uuid.uuid4())
+        await db.faculty.insert_one({"id": fid, "order": i, **f})
+        await db.photos.update_many({"section": "faculty", "tag": f["name"]}, {"$set": {"tag": fid}})
+
+
+@api_router.get("/faculty", response_model=List[Faculty])
+async def list_faculty():
+    return await db.faculty.find({}, {"_id": 0}).sort("order", 1).to_list(200)
+
+
+@api_router.post("/admin/faculty", response_model=Faculty)
+async def create_faculty(body: FacultyInput, _: bool = Depends(require_admin)):
+    last = await db.faculty.find_one({}, sort=[("order", -1)])
+    doc = {"id": str(uuid.uuid4()), "order": (last["order"] + 1) if last else 0, **body.model_dump()}
+    await db.faculty.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api_router.put("/admin/faculty/{fid}", response_model=Faculty)
+async def update_faculty(fid: str, body: FacultyInput, _: bool = Depends(require_admin)):
+    res = await db.faculty.update_one({"id": fid}, {"$set": body.model_dump()})
+    if res.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Faculty not found")
+    return await db.faculty.find_one({"id": fid}, {"_id": 0})
+
+
+@api_router.delete("/admin/faculty/{fid}")
+async def delete_faculty(fid: str, _: bool = Depends(require_admin)):
+    res = await db.faculty.delete_one({"id": fid})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Faculty not found")
+    await db.photos.update_many({"section": "faculty", "tag": fid}, {"$set": {"is_deleted": True}})
+    return {"ok": True}
+
+
+@api_router.patch("/admin/faculty/reorder")
+async def reorder_faculty(body: ReorderInput, _: bool = Depends(require_admin)):
+    for i, fid in enumerate(body.ids):
+        await db.faculty.update_one({"id": fid}, {"$set": {"order": i}})
+    return {"ok": True}
+
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -463,6 +543,7 @@ app.add_middleware(
 async def startup():
     await db.photos.create_index([("section", 1), ("is_deleted", 1), ("order", 1)])
     await db.enquiries.create_index("timestamp")
+    await seed_faculty()
     try:
         init_storage()
         logger.info("Storage initialized")

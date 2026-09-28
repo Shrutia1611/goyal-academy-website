@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Lock, LogOut, Inbox, Images, Link2, ArrowLeft } from "lucide-react";
+import { Lock, LogOut, Inbox, Images, Link2, Users, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { api, adminApi, getToken, setToken, errDetail } from "@/lib/api";
 import { EnquiriesTable } from "@/components/admin/EnquiriesTable";
 import { PhotoManager } from "@/components/admin/PhotoManager";
 import { SettingsPanel } from "@/components/admin/SettingsPanel";
+import { FacultyPanel } from "@/components/admin/FacultyPanel";
 
 const Login = ({ onDone }) => {
   const [pw, setPw] = useState("");
@@ -61,6 +62,7 @@ const TABS = [
   { id: "enquiries", label: "Enquiries", icon: Inbox },
   { id: "photos", label: "Photos", icon: Images },
   { id: "links", label: "Links & Videos", icon: Link2 },
+  { id: "faculty", label: "Faculty", icon: Users },
 ];
 
 export default function Admin() {
@@ -107,7 +109,7 @@ export default function Admin() {
         </div>
       </header>
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
-        {tab === "enquiries" ? <EnquiriesTable onAuthError={logout} /> : tab === "links" ? <SettingsPanel onAuthError={logout} /> : <PhotoManager onAuthError={logout} />}
+        {tab === "enquiries" ? <EnquiriesTable onAuthError={logout} /> : tab === "links" ? <SettingsPanel onAuthError={logout} /> : tab === "faculty" ? <FacultyPanel /> : <PhotoManager onAuthError={logout} />}
       </div>
     </main>
   );

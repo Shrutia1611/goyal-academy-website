@@ -68,6 +68,18 @@ const FounderStory = () => (
   </section>
 );
 
+const CouplePhoto = () => {
+  const { first } = usePhotos("couple");
+  return (
+    <section data-testid="couple-section" className="mx-auto max-w-4xl px-5 pb-8 sm:px-8">
+      <Reveal>
+        <PhotoFrame photo={first} ratio="aspect-[16/10]" label="Founder & Co-Founder — together" alt="Founder and Co-Founder" testid="couple-photo" />
+        <p data-testid="couple-caption" className="mt-4 text-center font-display text-lg italic text-charcoal/80">{first?.caption || "Founder & Co-Founder"}</p>
+      </Reveal>
+    </section>
+  );
+};
+
 const CoFounderPhoto = () => {
   const { first } = usePhotos("cofounder");
   return <PhotoFrame photo={first} ratio="aspect-[4/3]" label="Aayushi Goyal — Co-Founder" alt="Aayushi Goyal — Co-Founder" testid="about-cofounder-photo" />;
@@ -198,6 +210,7 @@ export default function About() {
   return (
     <main>
       <AboutHero />
+      <CouplePhoto />
       <VisionMissionCards />
       <VisionMission />
       <FounderMessage />
