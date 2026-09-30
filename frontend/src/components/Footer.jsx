@@ -1,10 +1,19 @@
 import { Link } from "react-router-dom";
-import { Phone, Instagram, Youtube, Facebook, Linkedin, MessageCircle } from "lucide-react";
+import { Phone, Instagram, Youtube, Facebook, Linkedin, MessageCircle, MapPin, Home, BookOpen, Images, Trophy, Users, Navigation } from "lucide-react";
 import { toast } from "sonner";
 import { BRAND, CAMPUSES } from "@/data/content";
 import { openWhatsApp, DEMO_MSG } from "@/lib/site";
 import { useSettings } from "@/hooks/useSettings";
 import { Logo } from "@/components/Logo";
+
+const QUICK_LINKS = [
+  { to: "/", label: "Home", icon: Home, id: "home" },
+  { to: "/content", label: "Content", icon: BookOpen, id: "content" },
+  { to: "/gallery", label: "Gallery", icon: Images, id: "gallery" },
+  { to: "/results", label: "Results and Achievements", icon: Trophy, id: "results" },
+  { to: "/about", label: "About Us", icon: Users, id: "about" },
+  { to: "/visit", label: "Visit Us", icon: Navigation, id: "visit" },
+];
 
 const socialToast = () => toast.info("Link coming soon — this page hasn't been added yet.");
 
@@ -64,9 +73,12 @@ export const Footer = () => (
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-terra">Our Campuses</p>
         <ul className="mt-5 space-y-4">
           {CAMPUSES.map((c) => (
-            <li key={c.id} data-testid={`footer-${c.id}`}>
-              <p className="text-sm font-semibold text-cream/90">{c.name}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-cream/50">{c.address}</p>
+            <li key={c.id} data-testid={`footer-${c.id}`} className="flex gap-2.5">
+              <MapPin data-testid={`footer-${c.id}-icon`} className="mt-0.5 h-4 w-4 shrink-0 text-terra" strokeWidth={1.8} />
+              <div>
+                <p className="text-sm font-semibold text-cream/90">{c.name}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-cream/50">{c.address}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -75,14 +87,15 @@ export const Footer = () => (
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-terra">Quick Links</p>
         <ul className="mt-5 space-y-3 text-sm text-cream/70">
-          <li><Link data-testid="footer-link-home" to="/" className="transition-colors hover:text-terra">Home</Link></li>
-          <li><Link data-testid="footer-link-content" to="/content" className="transition-colors hover:text-terra">Content</Link></li>
-          <li><Link data-testid="footer-link-gallery" to="/gallery" className="transition-colors hover:text-terra">Gallery</Link></li>
-          <li><Link data-testid="footer-link-results" to="/results" className="transition-colors hover:text-terra">Results and Achievements</Link></li>
-          <li><Link data-testid="footer-link-about" to="/about" className="transition-colors hover:text-terra">About Us</Link></li>
-          <li><Link data-testid="footer-link-visit" to="/visit" className="transition-colors hover:text-terra">Visit Us</Link></li>
-          <li><a data-testid="footer-link-instagram" href={BRAND.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-terra">Instagram {BRAND.instagramHandle}</a></li>
-          <li><a data-testid="footer-link-youtube" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-terra">YouTube — Goyal Academy</a></li>
+          {QUICK_LINKS.map((l) => (
+            <li key={l.id}>
+              <Link data-testid={`footer-link-${l.id}`} to={l.to} className="flex items-center gap-2.5 transition-colors hover:text-terra">
+                <l.icon data-testid={`footer-link-${l.id}-icon`} className="h-4 w-4 shrink-0 text-terra" strokeWidth={1.8} /> {l.label}
+              </Link>
+            </li>
+          ))}
+          <li><a data-testid="footer-link-instagram" href={BRAND.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 transition-colors hover:text-terra"><Instagram data-testid="footer-link-instagram-icon" className="h-4 w-4 shrink-0 text-terra" strokeWidth={1.8} /> Instagram {BRAND.instagramHandle}</a></li>
+          <li><a data-testid="footer-link-youtube" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 transition-colors hover:text-terra"><Youtube data-testid="footer-link-youtube-icon" className="h-4 w-4 shrink-0 text-terra" strokeWidth={1.8} /> YouTube — Goyal Academy</a></li>
         </ul>
       </div>
 

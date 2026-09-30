@@ -6,9 +6,9 @@ import { photoUrl, posterUrl, isVideo } from "@/lib/api";
 export const VideoTile = ({ p, className = "" }) => (
   <div className={`relative bg-forest ${className}`}>
     {p.poster ? (
-      <img src={posterUrl(p)} alt={p.caption || "Video"} loading="lazy" className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+      <img src={posterUrl(p)} alt={p.caption || "Video"} loading="lazy" className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
     ) : (
-      <video src={`${photoUrl(p)}#t=0.5`} preload="metadata" muted playsInline className="aspect-video w-full object-cover" />
+      <video src={`${photoUrl(p)}#t=0.5`} preload="metadata" muted playsInline className="block h-auto w-full object-contain" />
     )}
     <div className="absolute inset-0 flex items-center justify-center bg-ink/20 transition-colors duration-300 group-hover:bg-ink/35">
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cream/90 text-forest shadow-xl transition-transform duration-300 group-hover:scale-110"><Play className="ml-0.5 h-6 w-6 fill-current" /></span>
@@ -42,13 +42,13 @@ export const PhotoFrame = ({ photo, ratio = "aspect-[4/5]", alt = "", className 
     <div
       data-testid={testid || `photo-${photo.section}`}
       onClick={onClick}
-      className={`group relative overflow-hidden ${rounded} border border-ink/10 bg-surface ${ratio} ${className} ${onClick ? "cursor-zoom-in" : ""}`}
+      className={`group relative overflow-hidden ${rounded} border border-ink/10 bg-surface ${className} ${onClick ? "cursor-zoom-in" : ""}`}
     >
       <img
         src={photoUrl(photo)}
         alt={alt || photo.caption || photo.tag || "Goyal Academy"}
         loading={priority ? "eager" : "lazy"}
-        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
       {photo.caption && (
         <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent px-4 pb-3 pt-10 text-xs font-semibold text-cream">{photo.caption}</p>
@@ -57,7 +57,7 @@ export const PhotoFrame = ({ photo, ratio = "aspect-[4/5]", alt = "", className 
   );
 };
 
-export const Lightbox = ({ photos, index, onClose, onIndex }) => {
+export const Lightbox = ({ photos, index, onClose, onIndex, showCaptions = true }) => {
   const open = index !== null && index !== undefined && photos[index];
   useEffect(() => {
     if (!open) return;
@@ -125,9 +125,9 @@ export const Lightbox = ({ photos, index, onClose, onIndex }) => {
             className="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl"
           />
           )}
-          {(photos[index].caption || photos.length > 1) && (
+          {((showCaptions && photos[index].caption) || photos.length > 1) && (
             <p className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-cream/10 px-4 py-1.5 text-xs font-semibold text-cream/80">
-              {photos[index].caption ? `${photos[index].caption} · ` : ""}{index + 1} / {photos.length}
+              {showCaptions && photos[index].caption ? `${photos[index].caption} · ` : ""}{index + 1} / {photos.length}
             </p>
           )}
         </motion.div>
@@ -136,7 +136,7 @@ export const Lightbox = ({ photos, index, onClose, onIndex }) => {
   );
 };
 
-export const PhotoGrid = ({ photos, cols = "columns-2 sm:columns-3", limit, emptyLabel = "Photos coming soon", emptyRatio = "aspect-[16/7]", testid = "photo-grid" }) => {
+export const PhotoGrid = ({ photos, cols = "columns-2 sm:columns-3", limit, emptyLabel = "Photos coming soon", emptyRatio = "aspect-[16/7]", testid = "photo-grid", showCaptions = true }) => {
   const [idx, setIdx] = useState(null);
   const list = limit ? photos.slice(0, limit) : photos;
   if (!photos.length) return <EmptyFrame ratio={emptyRatio} label={emptyLabel} rounded="rounded-2xl" />;
@@ -156,14 +156,14 @@ export const PhotoGrid = ({ photos, cols = "columns-2 sm:columns-3", limit, empt
               {isVideo(p) ? (
                 <VideoTile p={p} />
               ) : (
-                <img src={photoUrl(p)} alt={p.caption || ""} loading="lazy" className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+                <img src={photoUrl(p)} alt={p.caption || ""} loading="lazy" className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
               )}
-              {p.caption && <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent px-3 pb-2.5 pt-8 text-[11px] font-semibold text-cream">{p.caption}</p>}
+              {showCaptions && p.caption && <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent px-3 pb-2.5 pt-8 text-[11px] font-semibold text-cream">{p.caption}</p>}
             </div>
           </motion.div>
         ))}
       </div>
-      <Lightbox photos={list} index={idx} onClose={() => setIdx(null)} onIndex={setIdx} />
+      <Lightbox photos={list} index={idx} onClose={() => setIdx(null)} onIndex={setIdx} showCaptions={showCaptions} />
     </>
   );
 };

@@ -6,7 +6,8 @@ import { VideoTile } from "@/components/Photo";
 import { refreshPhotos } from "@/hooks/usePhotos";
 
 export const SECTIONS = [
-  { id: "banner", label: "Home Banner (Building Photo)", hint: "One wide photo of the Goyal Academy building — full-width banner at the top of Home.", single: true },
+  { id: "banner", label: "Home Banner (2 Photos)", hint: "Two photos shown side by side at the top of Home — each displays in its own original aspect ratio." },
+  { id: "roadmap", label: "Career Counselling Roadmap Images", hint: "Roadmap images shown under 'Career Counselling Roadmap' on the Content page (replaces the old text)." },
   { id: "reviews", label: "Why Students Choose Us (Reviews)", hint: "Review screenshots — shown in the 3D auto-rotating showcase on Home. Add as many as you like." },
   { id: "couple", label: "Founder & Co-Founder Photo", hint: "One photo of them together — top of About Us. Use the caption for their names.", single: true },
   { id: "founder2", label: "Founder Side Photo (Message)", hint: "Photo beside the Message From Founder section.", single: true },
@@ -221,9 +222,9 @@ export const PhotoManager = ({ onAuthError }) => {
               <div key={p.id} data-testid={`photo-admin-item-${i}`} className="group overflow-hidden rounded-2xl border border-line bg-white">
                 <div className="relative aspect-square overflow-hidden bg-surface">
                   {isVideo(p) ? (
-                    <div className="group h-full"><VideoTile p={p} className="h-full [&>img]:h-full [&>video]:h-full [&>video]:aspect-auto" /></div>
+                    <div className="group h-full"><VideoTile p={p} className="h-full [&>img]:h-full [&>img]:object-contain [&>video]:h-full [&>video]:aspect-auto" /></div>
                   ) : (
-                    <img src={photoUrl(p)} alt={p.caption || ""} className="h-full w-full object-cover" />
+                    <img src={photoUrl(p)} alt={p.caption || ""} className="h-full w-full object-contain" />
                   )}
                   <div className="absolute inset-x-0 top-0 flex justify-between p-2">
                     <div className="flex gap-1">

@@ -36,7 +36,7 @@ export const ReviewsShowcase = () => {
               key={p.id}
               data-testid={`review-slide-${i}`}
               data-center={off === 0 ? "true" : "false"}
-              className="pointer-events-none absolute left-1/2 top-0 h-full w-[62%] max-w-[420px] sm:w-[46%]"
+              className="pointer-events-none absolute left-1/2 top-0 flex h-full w-[62%] max-w-[420px] items-center justify-center sm:w-[46%]"
               style={{
                 transform: `translateX(calc(-50% + ${x}%)) translateZ(${-abs * 160}px) rotateY(${-off * 28}deg) scale(${1 - abs * 0.08})`,
                 opacity: visible ? 1 - abs * 0.28 : 0,
@@ -48,7 +48,7 @@ export const ReviewsShowcase = () => {
               {p.placeholder ? (
                 <EmptyFrame ratio="h-full" label="Review screenshot" rounded="rounded-3xl" className="h-full shadow-layered" />
               ) : (
-                <img src={photoUrl(p)} alt="" draggable={false} className="h-full w-full rounded-3xl border border-white/70 object-cover shadow-layered" />
+                <img src={photoUrl(p)} alt="" draggable={false} className="max-h-full w-auto max-w-full rounded-3xl border border-white/70 object-contain shadow-layered" />
               )}
             </div>
           );

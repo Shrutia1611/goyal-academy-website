@@ -219,7 +219,7 @@ async def delete_enquiry(enquiry_id: str, _: bool = Depends(require_admin)):
 
 
 # ---------------- Photos ----------------
-SECTIONS = {"gallery", "social", "students", "results", "banner", "reviews", "couple", "founder2", "fees", "vision", "faculty", "toppers", "founder", "cofounder", "payment_upi", "payment_cash", "logo"}
+SECTIONS = {"gallery", "social", "students", "results", "banner", "reviews", "couple", "founder2", "fees", "vision", "faculty", "toppers", "founder", "cofounder", "payment_upi", "payment_cash", "logo", "roadmap"}
 VIDEO_SECTIONS = {"gallery", "social", "students"}
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 VIDEO_TYPES = {"video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov"}
@@ -427,42 +427,116 @@ async def reorder_photos(body: ReorderInput, _: bool = Depends(require_admin)):
 
 
 # ---------------- Settings (links & videos) ----------------
+DEFAULT_FEES = [
+    {"course": "Class 1st to 6th", "fee": "₹40,000/-", "note": ""},
+    {"course": "Class 7", "fee": "₹45,000", "note": ""},
+    {"course": "Class 8", "fee": "₹45,000", "note": ""},
+    {"course": "Class 9", "fee": "₹48,000", "note": ""},
+    {"course": "Class 10", "fee": "₹48,000", "note": ""},
+    {"course": "Applied Maths (Class 11 / 12)", "fee": "₹32,000 each", "note": ""},
+    {"course": "Core Mathematics (Class 11 / 12)", "fee": "₹48,000 each", "note": ""},
+    {"course": "IIT Mathematics (Class 11 / 12)", "fee": "₹60,000 each", "note": ""},
+    {"course": "Commerce (Class 11 / 12)", "fee": "₹48,000 each", "note": ""},
+    {"course": "IPMAT / NMIMS / CET / CUET", "fee": "₹1,21,000", "note": "2-year course fee"},
+]
+DEFAULT_FEE_NOTE = "Fees should never be a barrier for a deserving student. If your current financial situation makes it difficult, please talk to us openly — we'll try to find a solution that understands your situation."
+DEFAULT_FEE_VALIDITY = "Fee is valid till 15th March 2027 (for 2026–27 admissions starting 15th March 2026)."
+
+
+class FeeRow(BaseModel):
+    course: str = Field(max_length=120)
+    fee: str = Field(max_length=60)
+    note: str = Field(default="", max_length=120)
+
+
 class Settings(BaseModel):
     facebook: str = ""
     linkedin: str = ""
     videos: List[str] = Field(default_factory=list, max_length=12)
     driveLinks: dict = Field(default_factory=dict)
+    fees: List[FeeRow] = Field(default_factory=lambda: [FeeRow(**f) for f in DEFAULT_FEES], max_length=40)
+    feeNote: str = Field(default=DEFAULT_FEE_NOTE, max_length=600)
+    feeValidity: str = Field(default=DEFAULT_FEE_VALIDITY, max_length=300)
+    campusMaps: dict = Field(default_factory=dict)
 
 
 @api_router.get("/settings", response_model=Settings)
 async def get_settings():
     doc = await db.settings.find_one({"id": "site"}, {"_id": 0, "id": 0})
-    return doc or Settings()
+    return Settings(**doc) if doc else Settings()
 
 
 @api_router.put("/admin/settings", response_model=Settings)
 async def put_settings(body: Settings, _: bool = Depends(require_admin)):
     data = body.model_dump()
     data["videos"] = [v.strip() for v in data["videos"] if v.strip()]
+    data["fees"] = [f for f in data["fees"] if f["course"].strip() or f["fee"].strip()]
     await db.settings.update_one({"id": "site"}, {"$set": data}, upsert=True)
     return data
 
 
+# ---------------- Announcements ----------------
+class Announcement(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    text: str
+    ends_at: str
+    created_at: str
+
+
+class AnnouncementInput(BaseModel):
+    text: str = Field(min_length=1, max_length=400)
+    ends_at: datetime
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+@api_router.get("/announcements", response_model=List[Announcement])
+async def list_active_announcements():
+    return await db.announcements.find({"ends_at": {"$gt": _now_iso()}}, {"_id": 0}).sort("created_at", -1).to_list(50)
+
+
+@api_router.get("/admin/announcements", response_model=List[Announcement])
+async def list_all_announcements(_: bool = Depends(require_admin)):
+    return await db.announcements.find({}, {"_id": 0}).sort("created_at", -1).to_list(200)
+
+
+@api_router.post("/admin/announcements", response_model=Announcement)
+async def create_announcement(body: AnnouncementInput, _: bool = Depends(require_admin)):
+    ends = body.ends_at if body.ends_at.tzinfo else body.ends_at.replace(tzinfo=timezone.utc)
+    if ends <= datetime.now(timezone.utc):
+        raise HTTPException(status_code=400, detail="End date must be in the future")
+    doc = {"id": str(uuid.uuid4()), "text": body.text.strip(), "ends_at": ends.astimezone(timezone.utc).isoformat(), "created_at": _now_iso()}
+    await db.announcements.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api_router.delete("/admin/announcements/{aid}")
+async def delete_announcement(aid: str, _: bool = Depends(require_admin)):
+    res = await db.announcements.delete_one({"id": aid})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Announcement not found")
+    return {"ok": True}
+
+
 # ---------------- Faculty ----------------
 SEED_FACULTY = [
+    {"name": "Smrati Goyal", "subject": "", "qualification": "B.Com (Hons.)\nMBA (Financial Management)"},
+    {"name": "Khushi Mangal", "subject": "", "qualification": "B.Voc in Banking and Finance\nB.Ed (Pursuing)\nMBA in Finance (Pursuing)"},
     {"name": "Suchita Bansal", "subject": "Commerce", "qualification": "B.Com, B.Ed, MTT (Montessori Teachers Training)"},
     {"name": "Dakshita Shrivastava", "subject": "", "qualification": "B.Sc (Biotechnology, Chemistry), M.Sc Chemistry (Pursuing)"},
-    {"name": "Khushi Mangal", "subject": "", "qualification": "B.Voc in Banking and Finance\nB.Ed (Pursuing)\nMBA in Finance (Pursuing)"},
-    {"name": "Lavanya ma'am", "subject": "", "qualification": "BBA (FT), B.Ed (Pursuing)"},
-    {"name": "Rajesh Deshmukh", "subject": "Maths", "qualification": "BBA (FT), B.E. Civil Engineering, B.Ed (Pursuing)"},
     {"name": "Kalpana Rathore", "subject": "", "qualification": "M.A (Geography), MBA (HR)"},
+    {"name": "Lavanya ma'am", "subject": "", "qualification": "BBA (FT), B.Ed (Pursuing)"},
     {"name": "Ananya Patel ma'am", "subject": "", "qualification": "B.A. (History Major)"},
-    {"name": "Ankit Pasari", "subject": "", "qualification": "MBA (ITM, Mumbai)\nOnline Educator / Visiting Lecturer"},
-    {"name": "Smrati Goyal", "subject": "", "qualification": "B.Com (Hons.)\nMBA (Financial Management)"},
-    {"name": "Chakresh Sir", "subject": "", "qualification": ""},
-    {"name": "Gaurav Makode", "subject": "", "qualification": "Pursuing BDS, 2nd Year"},
-    {"name": "Aditi ma'am", "subject": "", "qualification": ""},
     {"name": "Kunal Bansal", "subject": "", "qualification": "Pursuing BDS (Bachelor of Dental Surgery)"},
+    {"name": "Rajesh Deshmukh", "subject": "Maths", "qualification": "BBA (FT), B.E. Civil Engineering, B.Ed (Pursuing)"},
+    {"name": "Ankit Pasari", "subject": "", "qualification": "MBA (ITM, Mumbai)\nOnline Educator / Visiting Lecturer"},
+    {"name": "Aditi ma'am", "subject": "", "qualification": ""},
+    {"name": "Gaurav Makode", "subject": "", "qualification": "Pursuing BDS, 2nd Year"},
+    {"name": "Chakresh Sir", "subject": "", "qualification": ""},
 ]
 
 

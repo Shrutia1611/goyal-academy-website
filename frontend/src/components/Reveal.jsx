@@ -16,10 +16,16 @@ export const GoldDivider = ({ className = "" }) => (
   <div className={`gold-rule mx-auto w-40 ${className}`} aria-hidden="true" />
 );
 
+export const PageTitle = ({ children, testid, className = "" }) => (
+  <h1 data-testid={testid} className={`mt-5 font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-forest sm:text-6xl lg:text-7xl ${className}`}>
+    {children}
+  </h1>
+);
+
 export const SectionHeading = ({ eyebrow, title, sub, light = false, align = "center" }) => (
   <div className={`${align === "center" ? "text-center mx-auto" : "text-left"} max-w-3xl`}>
     {eyebrow && <p className="eyebrow" data-testid={`eyebrow-${eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{eyebrow}</p>}
-    <h2 className={`mt-4 font-display text-2xl font-semibold leading-[1.15] tracking-tight sm:text-3xl lg:text-4xl ${light ? "text-cream" : "text-forest"}`}>
+    <h2 className={`mt-4 font-display text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl ${light ? "text-cream" : "text-forest"}`}>
       {title}
     </h2>
     {sub && <p className={`mt-4 text-sm leading-relaxed sm:text-base ${light ? "text-cream/70" : "text-charcoal/70"}`}>{sub}</p>}

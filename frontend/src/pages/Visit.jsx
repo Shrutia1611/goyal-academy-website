@@ -1,16 +1,19 @@
 import { MapPin, Phone, Navigation, CalendarCheck, MessageCircle } from "lucide-react";
-import { Reveal, SectionHeading } from "@/components/Reveal";
+import { Reveal, SectionHeading, PageTitle } from "@/components/Reveal";
 import { CAMPUSES, BRAND } from "@/data/content";
+import { useSettings } from "@/hooks/useSettings";
 import { mapsEmbed, mapsDirections, openWhatsApp, PTM_MSG, DEMO_MSG } from "@/lib/site";
 
+const isEmbedUrl = (u = "") => /\/maps\/embed|output=embed/.test(u);
+
 const VisitHero = () => (
-  <section className="texture-grain pb-16 pt-32 sm:pt-40">
+  <section className="texture-grain pb-16 pt-36 sm:pt-44">
     <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
       <Reveal>
         <p className="eyebrow">Visit Us</p>
-        <h1 className="mt-5 font-display text-4xl font-bold leading-[1.12] tracking-tight text-forest sm:text-5xl lg:text-6xl">
+        <PageTitle testid="visit-heading">
           Visit Our Campus — <span className="italic text-terra">Learning Happens Here.</span>
-        </h1>
+        </PageTitle>
         <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-charcoal/70 sm:text-base">
           Three campuses across Indore, one promise in each — small batches, personal attention, and teachers who know your child's name.
         </p>
@@ -25,7 +28,7 @@ const VisitHero = () => (
   </section>
 );
 
-const CampusCard = ({ c, i }) => (
+const CampusCard = ({ c, i, link }) => (
   <Reveal delay={(i % 2) * 0.1}>
     <div data-testid={`campus-card-${c.id}`} className="flex h-full flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-[0_24px_60px_-40px_rgba(28,35,51,0.35)] transition-all duration-300 hover:-translate-y-1.5 hover:border-terra/40">
       <div className="p-7 pb-5">
@@ -44,7 +47,7 @@ const CampusCard = ({ c, i }) => (
         <iframe
           data-testid={`campus-map-${c.id}`}
           title={`Map — ${c.name}`}
-          src={mapsEmbed(c.address)}
+          src={isEmbedUrl(link) ? link : mapsEmbed(c.address)}
           loading="lazy"
           className="h-48 w-full"
           referrerPolicy="no-referrer-when-downgrade"
@@ -53,7 +56,7 @@ const CampusCard = ({ c, i }) => (
       <div className="flex flex-1 items-end p-7 pt-5">
         <a
           data-testid={`campus-directions-${c.id}`}
-          href={mapsDirections(c.address)}
+          href={link || mapsDirections(c.address)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-bold text-cream transition-all duration-300 hover:scale-[1.04] hover:bg-[#0F141F]"
@@ -113,12 +116,13 @@ const ContactBlock = () => (
 );
 
 export default function Visit() {
+  const { campusMaps = {} } = useSettings();
   return (
     <main>
       <VisitHero />
       <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {CAMPUSES.map((c, i) => <CampusCard key={c.id} c={c} i={i} />)}
+          {CAMPUSES.map((c, i) => <CampusCard key={c.id} c={c} i={i} link={(campusMaps[c.id] || "").trim()} />)}
         </div>
       </section>
       <ContactBlock />

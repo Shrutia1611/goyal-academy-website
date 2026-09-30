@@ -11,7 +11,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { GoldDivider } from "@/components/Reveal";
 import {
   FEES, FEE_NOTE, TIMINGS, TERMS, COURSES, SYLLABUS, USP, REASONS,
-  RESULTS_10, ACHIEVERS, EXAM_PATTERN, DRIVE_GROUPS,
+  EXAM_PATTERN, DRIVE_GROUPS,
   SYLLABUS_OVERLAP, PREP_STRATEGY, PREP_TIP, QUOTES, BRAND,
 } from "@/data/content";
 import { openWhatsApp, PTM_MSG, DEMO_MSG } from "@/lib/site";
@@ -74,7 +74,7 @@ const FeeChart = () => {
   return (
     <div data-testid="fee-chart">
       <p className="eyebrow">Official Fee Chart</p>
-      <div className={`mt-3 grid gap-3 ${photos.length > 1 ? "sm:grid-cols-2" : ""}`}>
+      <div className={`mt-3 grid items-start gap-3 ${photos.length > 1 ? "sm:grid-cols-2" : ""}`}>
         {photos.map((p, i) => (
           <div key={p.id} className="relative">
             <PhotoFrame photo={p} ratio="aspect-[4/3]" rounded="rounded-2xl" alt="Goyal Academy fee structure chart" onClick={() => setIdx(i)} testid={`fee-chart-image-${i}`} />
@@ -98,7 +98,7 @@ const PaymentOptions = () => {
       <p className="eyebrow">Payment Options</p>
       <div data-testid="payment-upi" className="rounded-2xl border border-forest/10 bg-white p-4">
         <p className="font-display text-lg font-semibold text-forest">1 · UPI Payment</p>
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-3 grid grid-cols-2 items-start gap-3">
           {upi.length ? upi.map((p, i) => (
             <PhotoFrame key={p.id} photo={p} ratio="aspect-square" rounded="rounded-xl" alt="UPI payment QR" onClick={() => setIdx(i)} testid={`payment-upi-qr-${i}`} />
           )) : <PhotoFrame ratio="aspect-square" rounded="rounded-xl" label="UPI QR code" icon={IndianRupee} testid="payment-upi-slot" />}
@@ -114,25 +114,29 @@ const PaymentOptions = () => {
   );
 };
 
-const FeeBody = () => (
+const FeeBody = () => {
+  const s = useSettings();
+  const fees = s.fees?.length ? s.fees : FEES;
+  return (
   <div className="space-y-6">
     <FeeChart />
     <Table head={["Class / Course", "Annual Fee (Session 2026–27)"]}>
-      {FEES.map((f) => (
-        <tr key={f.course}>
+      {fees.map((f, i) => (
+        <tr key={`${f.course}-${i}`} data-testid={`fee-row-${i}`}>
           <td className="font-semibold text-forest">{f.course}</td>
           <td>{f.fee}{f.note && <span className="block text-xs text-charcoal/50">{f.note}</span>}</td>
         </tr>
       ))}
     </Table>
     <div className="rounded-xl border border-terra/30 bg-[#EEF2F0] p-5">
-      <p className="mt-1 text-xs text-charcoal/60">Fee is valid till 15th March 2027 (for 2026–27 admissions starting 15th March 2026).</p>
+      <p data-testid="fee-validity" className="mt-1 text-xs text-charcoal/60">{s.feeValidity || "Fee is valid till 15th March 2027 (for 2026–27 admissions starting 15th March 2026)."}</p>
     </div>
-    <p className="rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-display text-sm italic leading-relaxed text-charcoal/80">"{FEE_NOTE}"</p>
+    <p data-testid="fee-note" className="rounded-xl border border-leaf/25 bg-leaf/5 p-5 font-display text-sm italic leading-relaxed text-charcoal/80">"{s.feeNote || FEE_NOTE}"</p>
     <PaymentOptions />
     <WaButton msg={DEMO_MSG} testid="fees-demo-btn">Book Demo</WaButton>
   </div>
-);
+  );
+};
 
 const TimingsBody = () => (
   <div className="space-y-6">
@@ -160,28 +164,7 @@ const TermsBody = () => (
 
 export const ResultsBody = () => (
   <div className="space-y-10">
-    <div>
-      <p className="eyebrow">Results 2025 — Congratulations Batch</p>
-      <p className="mt-2 text-xs text-charcoal/50">Class 12th: subject-wise marks. Class 10th: Social Science / Science / Maths (out of 100) where available.</p>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {RESULTS_10.map(([name, score]) => (
-          <div key={name} data-testid={`result10-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`} className="rounded-xl border border-forest/10 bg-white px-4 py-3">
-            <p className="text-sm font-semibold text-forest">{name}</p>
-            <p className="mt-0.5 text-xs font-bold text-terra">{score}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-    <div>
-      <p className="eyebrow">Meet Our Achievers — Commerce with Applied Maths (11th & 12th)</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {ACHIEVERS.map((a) => (
-          <span key={a} className="rounded-full border border-terra/35 bg-[#EEF2F0] px-4 py-1.5 text-xs font-semibold text-forest">{a}</span>
-        ))}
-      </div>
-      <p className="mt-4 text-xs leading-relaxed text-charcoal/55">Mentored by <span className="font-bold text-forest">Smrati Goyal</span> — B.Com Hons, MBA (Financial Management).</p>
-    </div>
-    <div className="rounded-2xl border border-terra/30 bg-forest p-6 text-cream">
+    <div data-testid="founder-milestone-box" className="rounded-2xl border border-terra/30 bg-forest p-6 text-cream">
       <p className="text-xs font-bold uppercase tracking-[0.25em] text-terra">Founder's Own Milestone</p>
       <p className="mt-3 font-display text-lg leading-snug">MPPSC 2019 — Prelims & Mains Cleared · 2019 Interview Aspirant</p>
       <p className="mt-2 text-sm text-cream/60">Photographed outside the MP Public Service Commission, Indore — proof that our mentorship is lived, not just taught.</p>

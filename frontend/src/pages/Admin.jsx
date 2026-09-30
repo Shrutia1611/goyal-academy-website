@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Lock, LogOut, Inbox, Images, Link2, Users, ArrowLeft } from "lucide-react";
+import { Lock, LogOut, Inbox, Images, Link2, Users, ArrowLeft, IndianRupee, Megaphone } from "lucide-react";
 import { toast } from "sonner";
 import { api, adminApi, getToken, setToken, errDetail } from "@/lib/api";
 import { EnquiriesTable } from "@/components/admin/EnquiriesTable";
 import { PhotoManager } from "@/components/admin/PhotoManager";
 import { SettingsPanel } from "@/components/admin/SettingsPanel";
 import { FacultyPanel } from "@/components/admin/FacultyPanel";
+import { FeesPanel } from "@/components/admin/FeesPanel";
+import { AnnouncementsPanel } from "@/components/admin/AnnouncementsPanel";
 
 const Login = ({ onDone }) => {
   const [pw, setPw] = useState("");
@@ -63,7 +65,18 @@ const TABS = [
   { id: "photos", label: "Photos", icon: Images },
   { id: "links", label: "Links & Videos", icon: Link2 },
   { id: "faculty", label: "Faculty", icon: Users },
+  { id: "fees", label: "Fees", icon: IndianRupee },
+  { id: "announcements", label: "Announcements", icon: Megaphone },
 ];
+
+const PANELS = {
+  enquiries: EnquiriesTable,
+  links: SettingsPanel,
+  faculty: FacultyPanel,
+  fees: FeesPanel,
+  announcements: AnnouncementsPanel,
+  photos: PhotoManager,
+};
 
 export default function Admin() {
   const [authed, setAuthed] = useState(null);
@@ -109,7 +122,7 @@ export default function Admin() {
         </div>
       </header>
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
-        {tab === "enquiries" ? <EnquiriesTable onAuthError={logout} /> : tab === "links" ? <SettingsPanel onAuthError={logout} /> : tab === "faculty" ? <FacultyPanel /> : <PhotoManager onAuthError={logout} />}
+        {(() => { const Panel = PANELS[tab] || PhotoManager; return <Panel onAuthError={logout} />; })()}
       </div>
     </main>
   );

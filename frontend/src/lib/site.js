@@ -7,10 +7,10 @@ export const openWhatsApp = (msg) =>
   window.open(waLink(msg), "_blank", "noopener,noreferrer");
 
 export const DEMO_MSG =
-  "Hi, I'd like to book a Demo Class at Goyal Academy.";
+  "Hi, I'd like to book a demo class at Goyal Academy\nName-\nClass-\nContact-\nSchool-";
 
 export const PTM_MSG =
-  "Hi, I need an appointment to meet Sunny Sir for a Parent-Teacher Meeting.";
+  "I need an appointment to meet Sunny Sir for meeting.";
 
 export const enquiryMessage = ({ name, cls, school, subject, contact }) =>
   `Hi, I submitted an enquiry form. I'm interested in Goyal Academy.\nName: ${name}\nClass: ${cls}\nSchool: ${school}\nSubject: ${subject}\nContact No.: ${contact}`;

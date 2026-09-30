@@ -1,16 +1,18 @@
-import { ExternalLink, Youtube } from "lucide-react";
-import { Reveal, SectionHeading } from "@/components/Reveal";
+import { ExternalLink, Youtube, Map } from "lucide-react";
+import { Reveal, SectionHeading, PageTitle } from "@/components/Reveal";
 import { PlaceholderBlock } from "@/components/Placeholder";
-import { VideosBody, NotesBody, CareerBody } from "@/components/CategoryContent";
+import { PhotoGrid, EmptyFrame } from "@/components/Photo";
+import { VideosBody, NotesBody } from "@/components/CategoryContent";
 import { useSettings, youtubeId } from "@/hooks/useSettings";
+import { usePhotos } from "@/hooks/usePhotos";
 import { BRAND } from "@/data/content";
 
 const PageHero = () => (
-  <section className="texture-grain pb-14 pt-32 sm:pt-40">
+  <section className="texture-grain pb-14 pt-36 sm:pt-44">
     <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
       <Reveal>
         <p className="eyebrow">Learn With Us</p>
-        <h1 data-testid="content-heading" className="mt-5 font-display text-4xl font-bold leading-[1.12] tracking-tight text-forest sm:text-5xl lg:text-6xl">Content</h1>
+        <PageTitle testid="content-heading">Content</PageTitle>
       </Reveal>
     </div>
   </section>
@@ -44,10 +46,22 @@ const Notes = () => (
   </section>
 );
 
+const RoadmapSlots = () => {
+  const { photos } = usePhotos("roadmap");
+  if (photos.length) return <PhotoGrid photos={photos} cols="columns-1 sm:columns-2" testid="roadmap-grid" />;
+  return (
+    <div data-testid="roadmap-placeholders" className="grid gap-4 sm:grid-cols-2">
+      {[0, 1, 2, 3].map((i) => (
+        <EmptyFrame key={i} ratio="aspect-[4/3]" icon={Map} label={`Career roadmap image ${i + 1}`} rounded="rounded-2xl" testid={`roadmap-slot-${i}`} />
+      ))}
+    </div>
+  );
+};
+
 const Careers = () => (
   <section id="careers" data-testid="careers-section" className="mx-auto max-w-5xl px-5 py-20 sm:px-8">
     <SectionHeading align="left" eyebrow="03" title="Career Counselling Roadmap" />
-    <div className="mt-10"><CareerBody /></div>
+    <Reveal className="mt-10"><RoadmapSlots /></Reveal>
   </section>
 );
 

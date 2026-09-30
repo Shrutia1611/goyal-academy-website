@@ -34,7 +34,7 @@ const Row = ({ f, i, n, onChange, onMove, onDelete }) => {
   return (
     <div data-testid={`faculty-admin-row-${i}`} className="grid gap-3 rounded-2xl border border-line bg-white p-4 sm:grid-cols-[96px_1fr_auto]">
       <button data-testid={`faculty-admin-photo-${i}`} onClick={() => fileRef.current?.click()} className="group relative aspect-square w-24 overflow-hidden rounded-xl bg-surface" aria-label="Change photo">
-        {first ? <img src={photoUrl(first)} alt={f.name} className="h-full w-full object-cover" /> : <span className="flex h-full items-center justify-center font-display text-2xl font-bold text-dim">{f.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>}
+        {first ? <img src={photoUrl(first)} alt={f.name} className="h-full w-full object-contain" /> : <span className="flex h-full items-center justify-center font-display text-2xl font-bold text-dim">{f.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>}
         <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-forest/80 py-1 text-[10px] font-bold text-white"><Camera className="h-3 w-3" /> Photo</span>
         <input ref={fileRef} data-testid={`faculty-admin-file-${i}`} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => { upload(e.target.files[0]); e.target.value = ""; }} />
       </button>

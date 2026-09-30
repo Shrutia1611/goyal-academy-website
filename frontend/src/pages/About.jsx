@@ -4,20 +4,20 @@ import { VisionPhotos } from "@/components/VisionPhotos";
 import { FacultyList } from "@/components/FacultyList";
 import { VisionMissionCards, FounderMessage } from "@/components/HomeSections";
 import { usePhotos } from "@/hooks/usePhotos";
-import { Reveal, SectionHeading, GoldDivider } from "@/components/Reveal";
+import { Reveal, SectionHeading, GoldDivider, PageTitle } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
 import { SocialIcons } from "@/components/Footer";
 import { FOUNDER, QUOTES, MILESTONES, USP } from "@/data/content";
 import { openWhatsApp, DEMO_MSG } from "@/lib/site";
 
 const AboutHero = () => (
-  <section className="texture-grain relative overflow-hidden pb-20 pt-32 sm:pt-40">
+  <section className="texture-grain relative overflow-hidden pb-20 pt-36 sm:pt-44">
     <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
       <Reveal>
         <p className="eyebrow">About Us</p>
-        <h1 className="mt-5 font-display text-4xl font-bold leading-[1.12] tracking-tight text-forest sm:text-5xl lg:text-6xl">
+        <PageTitle testid="about-heading">
           "An Investment In Knowledge <span className="italic text-terra">Pays The Best Interest."</span>
-        </h1>
+        </PageTitle>
         <GoldDivider className="mt-10" />
         <p className="mt-8 text-sm leading-relaxed text-charcoal/70 sm:text-base">
           Goyal Academy is a family-run institute in Indore where concepts come first, batches stay small, and every student is known by name — from Class 1st foundations to IIT-JEE, NEET and IPMAT dreams.

@@ -1,16 +1,16 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Mail, CalendarCheck, ArrowUpRight, Phone, MessageCircle } from "lucide-react";
+import { Mail, CalendarCheck, ArrowUpRight, Phone, MessageCircle, Quote } from "lucide-react";
 import { PhotoFrame, EmptyFrame } from "@/components/Photo";
-import { photoUrl } from "@/lib/api";
 import { usePhotos } from "@/hooks/usePhotos";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { CategoryModal } from "@/components/CategoryModal";
 import { FacultyList } from "@/components/FacultyList";
-import { FounderMessage, VisionMissionCards, TermsSection } from "@/components/HomeSections";
+import { VisionMissionCards, TermsSection } from "@/components/HomeSections";
 import { ReviewsShowcase } from "@/components/ReviewsShowcase";
-import { CATEGORIES, BRAND, PROGRAM_LIST, FOUNDER } from "@/data/content";
+import { AnnouncementBar, useAnnouncements } from "@/components/Announcements";
+import { CATEGORIES, BRAND, PROGRAM_LIST, FOUNDER, QUOTES } from "@/data/content";
 import { useCanHover } from "@/components/ProgramStack";
 import { openWhatsApp, DEMO_MSG, scrollToId } from "@/lib/site";
 
@@ -42,50 +42,49 @@ const HeroTilt = ({ children }) => {
 };
 
 const ProgramsBox = () => (
-  <motion.div
-    data-testid="hero-programs-box"
-    initial={{ opacity: 0, y: 18 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.8, delay: 0.85 }}
-    className="mt-8 max-w-md rounded-3xl border border-terra/30 bg-white p-6 sm:p-7"
-  >
-    <p className="eyebrow">Programs</p>
-    <ul className="mt-4 divide-y divide-forest/10">
-      {PROGRAM_LIST.map((p, i) => (
-        <li key={p} data-testid={`program-item-${i}`} className="flex items-center gap-3 py-2.5 font-display text-lg font-semibold text-forest sm:text-xl">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-terra" /> {p}
-        </li>
-      ))}
-    </ul>
-  </motion.div>
+  <Reveal>
+    <div data-testid="hero-programs-box" className="tone-card tone-teal mx-auto mt-14 max-w-2xl rounded-3xl p-6 sm:p-8">
+      <p className="eyebrow">Programs</p>
+      <ul className="mt-4 divide-y divide-forest/10">
+        {PROGRAM_LIST.map((p, i) => (
+          <li key={p} data-testid={`program-item-${i}`} className="flex items-center gap-3 py-3 font-display text-xl font-extrabold tracking-tight text-forest sm:text-2xl">
+            <span className="tone-badge h-2.5 w-2.5 shrink-0 rounded-full" /> {p}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Reveal>
 );
 
-const Banner = ({ onEnquire }) => {
-  const { first: banner } = usePhotos("banner");
+const BannerSlot = ({ photo, i }) =>
+  photo ? (
+    <PhotoFrame photo={photo} priority rounded="rounded-[1.5rem]" alt={`Goyal Academy — banner ${i + 1}`} className="shadow-layered" testid={`banner-slot-${i}`} />
+  ) : (
+    <EmptyFrame ratio="aspect-[16/9]" label={`Goyal Academy — banner photo ${i + 1}`} rounded="rounded-[1.5rem]" className="shadow-layered" testid={`banner-slot-${i}`} />
+  );
+
+const Banner = ({ onEnquire, tight }) => {
+  const { photos } = usePhotos("banner");
   return (
-    <section data-testid="banner-section" className="relative pt-20 sm:pt-24">
+    <section data-testid="banner-section" className={`relative ${tight ? "pt-6" : "pt-28 sm:pt-32"}`}>
       <div className="relative mx-auto max-w-[1400px] px-3 sm:px-6">
-        <div data-testid="banner-slot" className="relative overflow-hidden rounded-[2rem] shadow-layered">
-          {banner ? (
-            <img src={photoUrl(banner)} alt="Goyal Academy building" className="h-[46vh] min-h-[300px] w-full object-cover sm:h-[60vh]" />
-          ) : (
-            <EmptyFrame ratio="h-[46vh] min-h-[300px] sm:h-[60vh]" label="Goyal Academy — building photo" rounded="rounded-[2rem]" />
-          )}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1B2340]/70 via-[#1B2340]/20 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-12">
-            <h1 data-testid="hero-tagline" className="max-w-3xl font-display text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl [text-shadow:0_2px_24px_rgba(0,0,0,.35)]">
+        <div data-testid="banner-grid" className="grid items-start gap-4 sm:grid-cols-2">
+          <BannerSlot photo={photos[0]} i={0} />
+          <BannerSlot photo={photos[1]} i={1} />
+        </div>
+        <div className="mt-10 px-2 sm:mt-12 sm:px-6">
+          <h1 data-testid="hero-tagline" className="max-w-4xl font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-forest sm:text-6xl lg:text-7xl">
             {HEADLINE.map((l, i) => (
               <span key={i} className="block overflow-hidden pb-1">
-                <motion.span className={`block ${l.gold ? "italic text-[#E8C878]" : ""}`} initial={{ y: "115%" }} animate={{ y: 0 }} transition={{ delay: 0.25 + i * 0.13, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}>
+                <motion.span className={`block ${l.gold ? "italic text-terra" : ""}`} initial={{ y: "115%" }} animate={{ y: 0 }} transition={{ delay: 0.25 + i * 0.13, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}>
                   {l.text}
                 </motion.span>
               </span>
             ))}
           </h1>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button data-testid="hero-enquire-btn" onClick={onEnquire} className="flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold !text-[#1B2340] shadow-lg transition-transform hover:scale-105"><Mail className="h-4 w-4 !text-[#1B2340]" /> Enquire Now</button>
-              <button data-testid="hero-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-6 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"><CalendarCheck className="h-4 w-4" /> Book Demo</button>
-            </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button data-testid="hero-enquire-btn" onClick={onEnquire} className="flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-bold text-cream shadow-lg transition-transform hover:scale-105"><Mail className="h-4 w-4 text-terra" /> Enquire Now</button>
+            <button data-testid="hero-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-6 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"><CalendarCheck className="h-4 w-4" /> Book Demo</button>
           </div>
         </div>
       </div>
@@ -93,32 +92,47 @@ const Banner = ({ onEnquire }) => {
   );
 };
 
-const Hero = () => {
+const DirectorMessage = () => {
   const { first: founder } = usePhotos("founder");
   return (
-    <section data-testid="hero-section" className="texture-grain relative overflow-hidden py-20 lg:py-24">
+    <section id="founder-message" data-testid="director-message" className="texture-grain relative overflow-hidden py-20 lg:py-24">
       <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-terra/10 blur-3xl" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-[380px] w-[380px] rounded-full bg-forest/5 blur-3xl" />
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-        <div>
-          <p className="eyebrow">Founder & Director</p>
-          <h2 className="mt-4 font-display text-3xl font-bold text-forest sm:text-4xl">Sunny Goyal</h2>
-          <ProgramsBox />
-        </div>
-
-        <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto w-full max-w-sm">
-          <HeroTilt>
-            <PhotoFrame photo={founder} priority ratio="aspect-[4/5]" label="Sunny Goyal — Founder" alt="Sunny Goyal — Founder" className="shadow-[0_40px_90px_-40px_rgba(28,35,51,0.45)]" testid="hero-founder-photo" />
-          </HeroTilt>
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.7 }} data-testid="hero-mppsc-box" className="glass mx-auto mt-6 w-full rounded-3xl p-5 text-center">
-            <p className="font-display text-2xl font-bold text-forest">MPPSC 2019</p>
-            <p data-testid="hero-mppsc-badge" className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-charcoal/55">Prelims & Mains Cleared · 2019 Interview Aspirant</p>
-            <div className="mx-auto my-4 h-px w-16 bg-terra/40" />
-            {FOUNDER.lines.map((l, i) => (
-              <p key={l} data-testid={`founder-line-${i}`} className={i === 0 ? "font-display text-lg font-semibold text-forest" : "mt-1 text-sm text-charcoal/75"}>{l}</p>
-            ))}
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} className="mx-auto w-full max-w-sm lg:sticky lg:top-36">
+            <HeroTilt>
+              <PhotoFrame photo={founder} priority ratio="aspect-[4/5]" label="Sunny Goyal — Founder & Director" alt="Sunny Goyal — Founder & Director" className="shadow-[0_40px_90px_-40px_rgba(28,35,51,0.45)]" testid="hero-founder-photo" />
+            </HeroTilt>
+            <div data-testid="hero-mppsc-box" className="glass mx-auto mt-6 w-full rounded-3xl p-5 text-center">
+              <p className="font-display text-2xl font-bold text-forest">MPPSC 2019</p>
+              <p data-testid="hero-mppsc-badge" className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-charcoal/55">Prelims & Mains Cleared · 2019 Interview Aspirant</p>
+              <div className="mx-auto my-4 h-px w-16 bg-terra/40" />
+              {FOUNDER.lines.map((l, i) => (
+                <p key={l} data-testid={`founder-line-${i}`} className={i === 0 ? "font-display text-lg font-semibold text-forest" : "mt-1 text-sm text-charcoal/75"}>{l}</p>
+              ))}
+            </div>
           </motion.div>
-        </motion.div>
+
+          <div className="[perspective:1400px]">
+            <p className="eyebrow">Founder & Director</p>
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-forest sm:text-5xl">Message from Director</h2>
+            <p className="mt-2 font-display text-xl italic text-charcoal/70">Sunny Goyal</p>
+            <motion.div
+              initial={{ rotateX: 10, y: 30, opacity: 0 }}
+              whileInView={{ rotateX: 0, y: 0, opacity: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+              className="glass relative mt-10 rounded-[2rem] p-8 sm:p-12"
+            >
+              <span className="absolute -top-7 left-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-terra text-white shadow-[0_18px_40px_-14px_rgba(14,90,71,0.8)]"><Quote className="h-6 w-6" /></span>
+              {QUOTES.message.split("\n\n").map((para, i) => (
+                <p key={i} data-testid={`founder-message-para-${i}`} className="mt-5 font-display text-lg leading-[1.9] text-forest first:mt-2 sm:text-xl">{para}</p>
+              ))}
+              <p className="mt-8 text-xs font-bold uppercase tracking-[0.25em] text-terra">— Sunny Goyal · Founder & Director, Goyal Academy</p>
+            </motion.div>
+          </div>
+        </div>
+        <ProgramsBox />
       </div>
     </section>
   );
@@ -199,18 +213,19 @@ const FacultySection = () => (
 
 export default function Home() {
   const [modal, setModal] = useState(null);
+  const announcements = useAnnouncements();
   return (
     <main>
-      <Banner onEnquire={() => scrollToId("enquiry")} />
+      <AnnouncementBar list={announcements} />
+      <Banner onEnquire={() => scrollToId("enquiry")} tight={announcements.length > 0} />
+      <DirectorMessage />
       <EnquirySection />
-      <Hero />
       <CategoryGrid onOpen={setModal} />
       <DemoBanner />
+      <ReviewsShowcase />
       <FacultySection />
-      <FounderMessage />
       <VisionMissionCards />
       <TermsSection />
-      <ReviewsShowcase />
       <CategoryModal category={modal} onClose={() => setModal(null)} />
     </main>
   );

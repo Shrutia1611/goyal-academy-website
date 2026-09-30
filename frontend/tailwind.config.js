@@ -9,6 +9,12 @@ module.exports = {
   ],
   theme: {
     extend: {
+      maxWidth: {
+        '4xl': '62rem',
+        '5xl': '70rem',
+        '6xl': '78rem',
+        '7xl': '86rem',
+      },
       fontFamily: {
         display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: ['Jost', 'ui-sans-serif', 'system-ui', 'sans-serif'],

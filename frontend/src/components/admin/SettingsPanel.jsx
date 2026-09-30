@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import { Facebook, Linkedin, Youtube, Plus, Trash2, Save } from "lucide-react";
+import { Facebook, Linkedin, Youtube, Plus, Trash2, Save, FolderOpen, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { adminApi, errDetail } from "@/lib/api";
 import { loadSettings, youtubeId } from "@/hooks/useSettings";
-import { DRIVE_GROUPS } from "@/data/content";
-import { FolderOpen } from "lucide-react";
+import { DRIVE_GROUPS, CAMPUSES } from "@/data/content";
 
 const Field = ({ icon: Icon, label, value, onChange, placeholder, testid }) => (
   <label className="block">
@@ -14,7 +13,7 @@ const Field = ({ icon: Icon, label, value, onChange, placeholder, testid }) => (
 );
 
 export const SettingsPanel = ({ onAuthError }) => {
-  const [s, setS] = useState({ facebook: "", linkedin: "", videos: [], driveLinks: {} });
+  const [s, setS] = useState({ facebook: "", linkedin: "", videos: [], driveLinks: {}, campusMaps: {} });
   const [busy, setBusy] = useState(false);
 
   useEffect(() => { loadSettings(true).then(setS).catch(() => {}); }, []);
@@ -66,6 +65,19 @@ export const SettingsPanel = ({ onAuthError }) => {
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {DRIVE_GROUPS.map((n) => (
               <input key={n.group} data-testid={`settings-drive-${n.group.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} value={(s.driveLinks || {})[n.group] || ""} onChange={(e) => setS((x) => ({ ...x, driveLinks: { ...(x.driveLinks || {}), [n.group]: e.target.value } }))} placeholder={`${n.group} — https://drive.google.com/…`} className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-terra" />
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-terra"><MapPin className="h-3.5 w-3.5" /> Google Maps links (Visit Us page)</span>
+          <p className="mt-1 text-xs text-dim">Paste a Google Maps link for each campus — used by the "Get Directions" button. Paste an embed URL (Share → Embed a map) and the map preview updates too.</p>
+          <div className="mt-2 space-y-2">
+            {CAMPUSES.map((c) => (
+              <label key={c.id} className="block">
+                <span className="text-xs font-semibold text-ink">{c.name}</span>
+                <input data-testid={`settings-map-${c.id}`} value={(s.campusMaps || {})[c.id] || ""} onChange={(e) => setS((x) => ({ ...x, campusMaps: { ...(x.campusMaps || {}), [c.id]: e.target.value } }))} placeholder="https://maps.app.goo.gl/… or https://www.google.com/maps/embed?…" className="mt-1 w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-terra" />
+              </label>
             ))}
           </div>
         </div>

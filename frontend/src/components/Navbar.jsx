@@ -39,11 +39,11 @@ export const Navbar = () => {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
-          <Link to="/" data-testid="nav-logo" className="flex items-center gap-3">
-            <Logo size={scrolled ? "h-8 w-8 text-sm" : "h-9 w-9 text-base"} />
+          <Link to="/" data-testid="nav-logo" className="flex items-center gap-3 sm:gap-4">
+            <Logo size={scrolled ? "h-12 w-12 text-xl" : "h-14 w-14 text-2xl sm:h-16 sm:w-16"} className="transition-all duration-500" />
             <div className="leading-tight">
-              <p className="font-display text-base font-semibold text-forest sm:text-lg">Goyal Academy</p>
-              <p className="hidden text-[10px] uppercase tracking-[0.22em] text-terra sm:block">Learn · Grow · Succeed</p>
+              <p data-testid="nav-brand-name" className="font-display text-2xl font-extrabold tracking-tight text-forest sm:text-3xl lg:text-4xl">Goyal Academy</p>
+              <p data-testid="nav-tagline" className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-terra sm:block lg:text-[11px]">An Investment In Knowledge Pays The Best Interest.</p>
             </div>
           </Link>
 

@@ -44,6 +44,7 @@ export const CATEGORIES = [
 ];
 
 export const FEES = [
+  { course: "Class 1st to 6th", fee: "₹40,000/-" },
   { course: "Class 7", fee: "₹45,000" },
   { course: "Class 8", fee: "₹45,000" },
   { course: "Class 9", fee: "₹48,000" },
