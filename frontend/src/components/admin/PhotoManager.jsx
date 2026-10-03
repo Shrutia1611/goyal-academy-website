@@ -6,7 +6,7 @@ import { VideoTile } from "@/components/Photo";
 import { refreshPhotos } from "@/hooks/usePhotos";
 
 export const SECTIONS = [
-  { id: "banner", label: "Home Banner (2 Photos)", hint: "Two photos shown side by side at the top of Home — each displays in its own original aspect ratio." },
+  { id: "banner", label: "Home Banner Carousel (6–7 Photos)", hint: "Auto-playing 3D carousel at the top of Home. Add 6–7 photos; reorder with the arrows — each shows uncropped." },
   { id: "roadmap", label: "Career Counselling Roadmap Images", hint: "Roadmap images shown under 'Career Counselling Roadmap' on the Content page (replaces the old text)." },
   { id: "reviews", label: "Why Students Choose Us (Reviews)", hint: "Review screenshots — shown in the 3D auto-rotating showcase on Home. Add as many as you like." },
   { id: "couple", label: "Founder & Co-Founder Photo", hint: "One photo of them together — top of About Us. Use the caption for their names.", single: true },

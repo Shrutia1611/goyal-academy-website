@@ -22,10 +22,10 @@ export const PageTitle = ({ children, testid, className = "" }) => (
   </h1>
 );
 
-export const SectionHeading = ({ eyebrow, title, sub, light = false, align = "center" }) => (
+export const SectionHeading = ({ eyebrow, title, sub, light = false, align = "center", big = false }) => (
   <div className={`${align === "center" ? "text-center mx-auto" : "text-left"} max-w-3xl`}>
-    {eyebrow && <p className="eyebrow" data-testid={`eyebrow-${eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{eyebrow}</p>}
-    <h2 className={`mt-4 font-display text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl ${light ? "text-cream" : "text-forest"}`}>
+    {eyebrow && <p className={`eyebrow ${big ? "!text-sm" : ""}`} data-testid={`eyebrow-${eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{eyebrow}</p>}
+    <h2 className={`mt-4 font-display font-bold leading-[1.1] tracking-tight ${big ? "text-4xl sm:text-5xl lg:text-6xl" : "text-3xl sm:text-4xl lg:text-5xl"} ${light ? "text-cream" : "text-forest"}`}>
       {title}
     </h2>
     {sub && <p className={`mt-4 text-sm leading-relaxed sm:text-base ${light ? "text-cream/70" : "text-charcoal/70"}`}>{sub}</p>}

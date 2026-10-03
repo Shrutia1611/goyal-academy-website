@@ -1,14 +1,14 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Mail, CalendarCheck, ArrowUpRight, Phone, MessageCircle, Quote } from "lucide-react";
-import { PhotoFrame, EmptyFrame } from "@/components/Photo";
+import { PhotoFrame } from "@/components/Photo";
 import { usePhotos } from "@/hooks/usePhotos";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { CategoryModal } from "@/components/CategoryModal";
 import { FacultyList } from "@/components/FacultyList";
 import { VisionMissionCards, TermsSection } from "@/components/HomeSections";
-import { ReviewsShowcase } from "@/components/ReviewsShowcase";
+import { ReviewsShowcase, Coverflow } from "@/components/ReviewsShowcase";
 import { AnnouncementBar, useAnnouncements } from "@/components/Announcements";
 import { CATEGORIES, BRAND, PROGRAM_LIST, FOUNDER, QUOTES } from "@/data/content";
 import { useCanHover } from "@/components/ProgramStack";
@@ -44,8 +44,9 @@ const HeroTilt = ({ children }) => {
 const ProgramsBox = () => (
   <Reveal>
     <div data-testid="hero-programs-box" className="tone-card tone-teal mx-auto mt-14 max-w-2xl rounded-3xl p-6 sm:p-8">
-      <p className="eyebrow">Programs</p>
-      <ul className="mt-4 divide-y divide-forest/10">
+      <p className="eyebrow !text-sm">What We Teach</p>
+      <h3 data-testid="programs-heading" className="mt-2 font-display text-4xl font-bold tracking-tight text-forest sm:text-5xl">Programs</h3>
+      <ul className="mt-5 divide-y divide-forest/10">
         {PROGRAM_LIST.map((p, i) => (
           <li key={p} data-testid={`program-item-${i}`} className="flex items-center gap-3 py-3 font-display text-xl font-extrabold tracking-tight text-forest sm:text-2xl">
             <span className="tone-badge h-2.5 w-2.5 shrink-0 rounded-full" /> {p}
@@ -56,22 +57,22 @@ const ProgramsBox = () => (
   </Reveal>
 );
 
-const BannerSlot = ({ photo, i }) =>
-  photo ? (
-    <PhotoFrame photo={photo} priority rounded="rounded-[1.5rem]" alt={`Goyal Academy — banner ${i + 1}`} className="shadow-layered" testid={`banner-slot-${i}`} />
-  ) : (
-    <EmptyFrame ratio="aspect-[16/9]" label={`Goyal Academy — banner photo ${i + 1}`} rounded="rounded-[1.5rem]" className="shadow-layered" testid={`banner-slot-${i}`} />
-  );
-
 const Banner = ({ onEnquire, tight }) => {
   const { photos } = usePhotos("banner");
   return (
-    <section data-testid="banner-section" className={`relative ${tight ? "pt-6" : "pt-28 sm:pt-32"}`}>
+    <section data-testid="banner-section" className={`relative overflow-hidden ${tight ? "pt-6" : "pt-28 sm:pt-32"}`}>
+      <Coverflow
+        photos={photos}
+        minSlots={6}
+        placeholderLabel="Goyal Academy — banner photo"
+        interval={3000}
+        height="h-[260px] sm:h-[420px] lg:h-[520px]"
+        slide="w-[74%] max-w-[820px] sm:w-[56%]"
+        spread={[42, 58]}
+        testid="banner-carousel"
+        alt="Goyal Academy"
+      />
       <div className="relative mx-auto max-w-[1400px] px-3 sm:px-6">
-        <div data-testid="banner-grid" className="grid items-start gap-4 sm:grid-cols-2">
-          <BannerSlot photo={photos[0]} i={0} />
-          <BannerSlot photo={photos[1]} i={1} />
-        </div>
         <div className="mt-10 px-2 sm:mt-12 sm:px-6">
           <h1 data-testid="hero-tagline" className="max-w-4xl font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-forest sm:text-6xl lg:text-7xl">
             {HEADLINE.map((l, i) => (
@@ -114,8 +115,8 @@ const DirectorMessage = () => {
           </motion.div>
 
           <div className="[perspective:1400px]">
-            <p className="eyebrow">Founder & Director</p>
-            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-forest sm:text-5xl">Message from Director</h2>
+            <p className="eyebrow !text-sm">Founder & Director</p>
+            <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-forest sm:text-5xl lg:text-6xl">Message from Director</h2>
             <p className="mt-2 font-display text-xl italic text-charcoal/70">Sunny Goyal</p>
             <motion.div
               initial={{ rotateX: 10, y: 30, opacity: 0 }}
@@ -142,7 +143,7 @@ const EnquirySection = () => (
   <section data-testid="enquiry-section" id="enquiry" className="bg-ivory py-24">
     <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
       <div>
-        <SectionHeading align="left" eyebrow="Enquire Now" title="Thirty Seconds Today. A Stronger Tomorrow." sub="Fill the form — it opens WhatsApp with your enquiry pre-typed. Just tap Send, and our team takes it from there." />
+        <SectionHeading big align="left" eyebrow="Enquire Now" title="Thirty Seconds Today. A Stronger Tomorrow." sub="Fill the form — it opens WhatsApp with your enquiry pre-typed. Just tap Send, and our team takes it from there." />
         <div className="mt-8 space-y-3">
           {BRAND.phones.map((p) => (
             <a key={p} data-testid={`enquiry-phone-${p}`} href={`tel:+91${p}`} className="flex w-fit items-center gap-3 text-sm font-semibold text-forest transition-colors hover:text-terra">
@@ -159,7 +160,7 @@ const EnquirySection = () => (
 
 const CategoryGrid = ({ onOpen }) => (
   <section data-testid="category-grid-section" id="explore" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-    <SectionHeading eyebrow="At A Glance" title="Syllabus · Courses · Fees · Timings" sub="Tap any card — everything opens right here." />
+    <SectionHeading big eyebrow="At A Glance" title="Syllabus · Courses · Fees · Timings" sub="Tap any card — everything opens right here." />
     <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {CATEGORIES.map((c, i) => (
         <Reveal key={c.id} delay={i * 0.07}>
@@ -187,8 +188,8 @@ const DemoBanner = () => (
     <Reveal>
       <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-forest p-8 text-cream sm:flex-row sm:items-center sm:p-10">
         <div>
-          <p className="eyebrow">Experience The Teaching</p>
-          <p className="mt-3 font-display text-2xl font-semibold sm:text-3xl">Sit in a class before you decide.</p>
+          <p className="eyebrow !text-sm">Experience The Teaching</p>
+          <p className="mt-3 font-display text-3xl font-bold sm:text-4xl">Sit in a class before you decide.</p>
         </div>
         <button data-testid="banner-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex shrink-0 items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-[1.04] hover:bg-[#0A4636]">
           <MessageCircle className="h-4 w-4" /> Book Demo
@@ -201,7 +202,7 @@ const DemoBanner = () => (
 const FacultySection = () => (
   <section data-testid="faculty-section" id="faculty" className="bg-forest py-24 text-cream">
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
-      <SectionHeading light eyebrow="Teachers & Faculty" title="The Mentors Behind the Results" />
+      <SectionHeading big light eyebrow="Teachers & Faculty" title="The Mentors Behind the Results" />
       <div className="mt-14"><FacultyList light /></div>
       <div className="mt-12 flex flex-wrap justify-center gap-3">
         <button data-testid="faculty-demo-btn" onClick={() => openWhatsApp(DEMO_MSG)} className="flex items-center gap-2 rounded-full bg-terra px-7 py-3.5 text-sm font-bold text-forest transition-all duration-300 hover:scale-[1.04]"><CalendarCheck className="h-4 w-4" /> Book Demo</button>

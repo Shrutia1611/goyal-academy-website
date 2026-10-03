@@ -57,7 +57,7 @@ const VmCard = ({ icon: Icon, label, text, bg, testid, delay }) => (
 export const VisionMissionCards = () => (
   <section id="vision-mission" data-testid="vision-mission" className="py-24">
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
-      <SectionHeading eyebrow="What Drives Us" title="Vision & Mission" />
+      <SectionHeading big eyebrow="What Drives Us" title="Vision & Mission" />
       <div className="mt-12 grid gap-6 md:grid-cols-2 [perspective:1600px]">
         <VmCard icon={Eye} label="Vision" text={VISION_MISSION.vision} bg="bg-sage" testid="vision-card" delay={0} />
         <VmCard icon={Target} label="Mission" text={VISION_MISSION.mission} bg="bg-lavender" testid="mission-card" delay={0.12} />
@@ -83,7 +83,7 @@ const TermsColumn = ({ title, items, testid, lang }) => (
 export const TermsSection = () => (
   <section id="terms" data-testid="terms-section" className="bg-ivory py-24">
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
-      <SectionHeading eyebrow="Please Read Before Admission" title="Terms and Conditions" />
+      <SectionHeading big eyebrow="Please Read Before Admission" title="Terms and Conditions" />
       <Reveal className="mt-12">
         <div className="glass flex flex-col gap-10 rounded-[2rem] p-6 sm:p-10 lg:flex-row lg:gap-0">
           <TermsColumn title="Terms and Conditions" items={TERMS_EN} testid="terms-english" lang="en" />
