@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
-import { Phone, Instagram, Youtube, Facebook, Linkedin, MessageCircle, MapPin, Home, BookOpen, Images, Trophy, Users, Navigation } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Home, BookOpen, Images, Trophy, Users, Navigation } from "lucide-react";
 import { toast } from "sonner";
 import { BRAND, CAMPUSES } from "@/data/content";
 import { openWhatsApp, DEMO_MSG } from "@/lib/site";
 import { useSettings } from "@/hooks/useSettings";
 import { Logo } from "@/components/Logo";
+import { InstagramIcon, YoutubeIcon, LinkedinIcon, FacebookIcon } from "@/components/BrandIcons";
 
 const QUICK_LINKS = [
   { to: "/", label: "Home", icon: Home, id: "home" },
@@ -17,27 +18,25 @@ const QUICK_LINKS = [
 
 const socialToast = () => toast.info("Link coming soon — this page hasn't been added yet.");
 
-export const SocialIcons = ({ light = true }) => {
+export const SocialIcons = () => {
   const { facebook, linkedin } = useSettings();
-  const cls = `flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 hover:scale-110 hover:border-terra hover:text-terra ${
-    light ? "border-cream/20 text-cream/70" : "border-forest/20 text-forest/70"
-  }`;
+  const cls = "flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:scale-110 hover:shadow-lg";
   const ext = (href, testid, label, Icon) =>
     href ? (
-      <a data-testid={testid} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls}><Icon className="h-4 w-4" strokeWidth={1.8} /></a>
+      <a data-testid={testid} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls}><Icon className="h-5 w-5" /></a>
     ) : (
-      <button data-testid={testid} onClick={socialToast} aria-label={label} className={cls}><Icon className="h-4 w-4" strokeWidth={1.8} /></button>
+      <button data-testid={testid} onClick={socialToast} aria-label={label} className={cls}><Icon className="h-5 w-5" /></button>
     );
   return (
     <div className="flex items-center gap-3">
       <a data-testid="social-instagram" href={BRAND.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={cls}>
-        <Instagram className="h-4 w-4" strokeWidth={1.8} />
+        <InstagramIcon className="h-5 w-5" />
       </a>
       <a data-testid="social-youtube" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className={cls}>
-        <Youtube className="h-4 w-4" strokeWidth={1.8} />
+        <YoutubeIcon className="h-5 w-5" />
       </a>
-      {ext(facebook, "social-facebook", "Facebook", Facebook)}
-      {ext(linkedin, "social-linkedin", "LinkedIn", Linkedin)}
+      {ext(facebook, "social-facebook", "Facebook", FacebookIcon)}
+      {ext(linkedin, "social-linkedin", "LinkedIn", LinkedinIcon)}
     </div>
   );
 };
@@ -94,8 +93,8 @@ export const Footer = () => (
               </Link>
             </li>
           ))}
-          <li><a data-testid="footer-link-instagram" href={BRAND.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 transition-colors hover:text-terra"><Instagram data-testid="footer-link-instagram-icon" className="h-4 w-4 shrink-0 text-terra" strokeWidth={1.8} /> Instagram {BRAND.instagramHandle}</a></li>
-          <li><a data-testid="footer-link-youtube" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 transition-colors hover:text-terra"><Youtube data-testid="footer-link-youtube-icon" className="h-4 w-4 shrink-0 text-terra" strokeWidth={1.8} /> YouTube — Goyal Academy</a></li>
+          <li><a data-testid="footer-link-instagram" href={BRAND.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 transition-colors hover:text-terra"><InstagramIcon data-testid="footer-link-instagram-icon" className="h-4 w-4 shrink-0" /> Instagram {BRAND.instagramHandle}</a></li>
+          <li><a data-testid="footer-link-youtube" href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 transition-colors hover:text-terra"><YoutubeIcon data-testid="footer-link-youtube-icon" className="h-4 w-4 shrink-0" /> YouTube — Goyal Academy</a></li>
         </ul>
       </div>
 

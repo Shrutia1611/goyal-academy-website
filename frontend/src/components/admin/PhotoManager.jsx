@@ -15,6 +15,7 @@ export const SECTIONS = [
   { id: "students", label: "Hear It From Our Students", video: true, hint: "Videos of students speaking — first section of the Gallery page." },
   { id: "social", label: "Social Events & Festivals", video: true, hint: "Photos and videos — festival celebrations, Blind School initiative and community moments." },
   { id: "results", label: "Results & Achievements Photos", hint: "Extra photos for the Results and Achievements page." },
+  { id: "beyond", label: "Beyond Academics (Sports, Cultural, Competitions)", hint: "Students participating in and winning at extracurricular activities — shown under 'Beyond Academics' on the Results page." },
   { id: "payment_upi", label: "UPI Payment QR", hint: "UPI QR code images — all shown under 'UPI Payment' in the Fees card." },
   { id: "payment_cash", label: "UPI Payment QR (extra)", hint: "Also shown under 'UPI Payment' in the Fees card (Cash / Installments is text-only)." },
   { id: "logo", label: "Site Logo", hint: "One image — replaces the 'S' monogram in the navbar, footer and browser tab (favicon). Square PNG works best.", single: true },

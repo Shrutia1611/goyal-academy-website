@@ -10,6 +10,7 @@ import Gallery from "@/pages/Gallery";
 import Results from "@/pages/Results";
 import { useFavicon } from "@/components/Logo";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
+import { WhatsAppFab } from "@/components/WhatsAppFab";
 import About from "@/pages/About";
 import Visit from "@/pages/Visit";
 import Admin from "@/pages/Admin";
@@ -61,6 +62,7 @@ const Shell = () => {
       </Routes>
       {!isAdmin && <Footer />}
       {!isAdmin && <MobileCtaBar />}
+      {!isAdmin && <WhatsAppFab />}
       </div>
     </div>
   );

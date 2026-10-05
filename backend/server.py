@@ -219,7 +219,7 @@ async def delete_enquiry(enquiry_id: str, _: bool = Depends(require_admin)):
 
 
 # ---------------- Photos ----------------
-SECTIONS = {"gallery", "social", "students", "results", "banner", "reviews", "couple", "founder2", "fees", "vision", "faculty", "toppers", "founder", "cofounder", "payment_upi", "payment_cash", "logo", "roadmap"}
+SECTIONS = {"gallery", "social", "students", "results", "banner", "reviews", "couple", "founder2", "fees", "vision", "faculty", "toppers", "founder", "cofounder", "payment_upi", "payment_cash", "logo", "roadmap", "beyond"}
 VIDEO_SECTIONS = {"gallery", "social", "students"}
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 VIDEO_TYPES = {"video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov"}
