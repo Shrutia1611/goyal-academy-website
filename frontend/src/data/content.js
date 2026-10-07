@@ -110,7 +110,7 @@ export const REASONS = [
   { title: "Backlog & Self-Study Hours", desc: "Dedicated extra class time for sheets, notes, tests and self-study." },
   { title: "Career Counselling Built-In", desc: "Govt Jobs, IPMAT, IIT, NEET — the right guidance at the right time." },
   { title: "English Grooming Classes", desc: "A dedicated specialist with 15 years of experience builds communication confidence." },
-  { title: "Three Campuses Across Indore", desc: "Quality education, close to home — Navlakha, Janki Nagar & Shivjoti Nagar." },
+  { title: "Three Campuses Across Indore", desc: "Quality education, close to home — Navlakha, Janki Nagar & Shivmoti Nagar." },
   { title: "Values Beyond Marks", desc: "Festivals, community bonding and our Blind School initiative shape character, not just scores." },
 ];
 
@@ -243,7 +243,7 @@ export const NOTES_GROUPS = [
 export const CAMPUSES = [
   { id: "campus-1", name: "Campus 1 — Main Office", area: "Janki Nagar, Navlakha", address: "112, Eish Kripa Building, Janki Nagar, Near Ram Mandir, Navlakha, Indore" },
   { id: "campus-2", name: "Campus 2 — Junior Play School", area: "Janki Nagar", address: "Junior Play School, 72 Janki Nagar, Indore" },
-  { id: "campus-4", name: "Campus 3 — New Campus (Shivmoti)", area: "Shivjoti Nagar, Navlakha", address: "9A, B.J. Vihar Colony, Opposite Shantikunj Apartment, Shivjoti Nagar, Navlakha, Indore" },
+  { id: "campus-4", name: "Campus 3 — New Campus (Shivmoti)", area: "Shivmoti Nagar, Navlakha", address: "9A, B.J. Vihar Colony, Opposite Shantikunj Apartment, Shivmoti Nagar, Navlakha, Indore" },
 ];
 
 export const QUOTES = {

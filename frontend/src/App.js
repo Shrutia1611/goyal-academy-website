@@ -1,19 +1,23 @@
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import Home from "@/pages/Home";
-import Content from "@/pages/Content";
-import Gallery from "@/pages/Gallery";
-import Results from "@/pages/Results";
 import { useFavicon } from "@/components/Logo";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
-import About from "@/pages/About";
-import Visit from "@/pages/Visit";
-import Admin from "@/pages/Admin";
+import { NotesFab } from "@/components/NotesFab";
+
+const Content = lazy(() => import("@/pages/Content"));
+const Gallery = lazy(() => import("@/pages/Gallery"));
+const Results = lazy(() => import("@/pages/Results"));
+const About = lazy(() => import("@/pages/About"));
+const Visit = lazy(() => import("@/pages/Visit"));
+const Admin = lazy(() => import("@/pages/Admin"));
+
+const PageFallback = () => <main className="min-h-screen" aria-busy="true" />;
 
 const ScrollManager = () => {
   const { pathname } = useLocation();
@@ -50,19 +54,22 @@ const Shell = () => {
       )}
       <div className="relative z-10">
       {!isAdmin && <Navbar />}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/content" element={<Content />} />
-        <Route path="/explore" element={<Content />} />
-        <Route path="/gallery" element={<Gallery />} />
-        <Route path="/results" element={<Results />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/visit" element={<Visit />} />
-        <Route path="/admin" element={<Admin />} />
-      </Routes>
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/content" element={<Content />} />
+          <Route path="/explore" element={<Content />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/results" element={<Results />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/visit" element={<Visit />} />
+          <Route path="/admin" element={<Admin />} />
+        </Routes>
+      </Suspense>
       {!isAdmin && <Footer />}
       {!isAdmin && <MobileCtaBar />}
       {!isAdmin && <WhatsAppFab />}
+      {!isAdmin && <NotesFab />}
       </div>
     </div>
   );

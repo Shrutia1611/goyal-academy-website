@@ -43,7 +43,7 @@ export const Coverflow = ({ photos, minSlots = 5, placeholderLabel = "Photo", in
             {p.placeholder ? (
               <EmptyFrame ratio="h-full w-full" label={p.label} rounded="rounded-3xl" className="shadow-layered" />
             ) : (
-              <img src={photoUrl(p)} alt={alt} draggable={false} loading={i < 3 ? "eager" : "lazy"} className="max-h-full w-auto max-w-full rounded-3xl border border-white/70 object-contain shadow-layered" />
+              <img decoding="async" src={photoUrl(p)} alt={alt} draggable={false} loading={i < 3 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className="max-h-full w-auto max-w-full rounded-3xl border border-white/70 object-contain shadow-layered" />
             )}
           </div>
         );

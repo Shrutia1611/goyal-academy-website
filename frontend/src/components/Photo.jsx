@@ -6,7 +6,7 @@ import { photoUrl, posterUrl, isVideo } from "@/lib/api";
 export const VideoTile = ({ p, className = "" }) => (
   <div className={`relative bg-forest ${className}`}>
     {p.poster ? (
-      <img src={posterUrl(p)} alt={p.caption || "Video"} loading="lazy" className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+      <img decoding="async" src={posterUrl(p)} alt={p.caption || "Video"} loading="lazy" className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
     ) : (
       <video src={`${photoUrl(p)}#t=0.5`} preload="metadata" muted playsInline className="block h-auto w-full object-contain" />
     )}
@@ -45,9 +45,11 @@ export const PhotoFrame = ({ photo, ratio = "aspect-[4/5]", alt = "", className 
       className={`group relative overflow-hidden ${rounded} border border-ink/10 bg-surface ${className} ${onClick ? "cursor-zoom-in" : ""}`}
     >
       <img
+        decoding="async"
         src={photoUrl(photo)}
         alt={alt || photo.caption || photo.tag || "Goyal Academy"}
         loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
       {photo.caption && (
@@ -156,7 +158,7 @@ export const PhotoGrid = ({ photos, cols = "columns-2 sm:columns-3", limit, empt
               {isVideo(p) ? (
                 <VideoTile p={p} />
               ) : (
-                <img src={photoUrl(p)} alt={p.caption || ""} loading="lazy" className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+                <img decoding="async" src={photoUrl(p)} alt={p.caption || ""} loading="lazy" className="block h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
               )}
               {showCaptions && p.caption && <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent px-3 pb-2.5 pt-8 text-[11px] font-semibold text-cream">{p.caption}</p>}
             </div>

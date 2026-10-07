@@ -5,6 +5,7 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
 import os
+import asyncio
 import hmac
 import time
 import uuid
@@ -16,6 +17,7 @@ import jwt
 import requests
 from fastapi import FastAPI, APIRouter, Depends, File, Form, HTTPException, Request, Response, UploadFile
 from starlette.middleware.cors import CORSMiddleware
+from starlette.middleware.gzip import GZipMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, ConfigDict
 
@@ -80,9 +82,32 @@ def ensure_local(storage_path: str) -> Path:
     return p
 
 
+WEBP_MAX_EDGE = 1600
+
+
+def ensure_webp(src: Path) -> Optional[Path]:
+    out = MEDIA_DIR / f"{src.stem}.webp"
+    if out.exists():
+        return out
+    try:
+        from PIL import Image, ImageOps
+        with Image.open(src) as im:
+            im = ImageOps.exif_transpose(im)
+            if im.mode not in ("RGB", "RGBA"):
+                im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
+            im.thumbnail((WEBP_MAX_EDGE, WEBP_MAX_EDGE))
+            tmp = out.with_suffix(".tmp")
+            im.save(tmp, "WEBP", quality=82, method=4)
+            tmp.replace(out)
+        return out
+    except Exception as e:  # noqa: BLE001
+        logger.warning(f"WebP conversion skipped for {src.name}: {e}")
+        return None
+
+
 def serve_local(path: Path, media_type: str, range_header: Optional[str]) -> Response:
     size = path.stat().st_size
-    headers = {"Accept-Ranges": "bytes", "Cache-Control": "public, max-age=86400, immutable"}
+    headers = {"Accept-Ranges": "bytes", "Cache-Control": "public, max-age=31536000, immutable", "Vary": "Accept"}
     if range_header and range_header.startswith("bytes="):
         try:
             start_s, end_s = range_header[6:].split("-", 1)
@@ -266,15 +291,24 @@ async def photo_file(photo_id: str, request: Request):
     if not doc:
         raise HTTPException(status_code=404, detail="Photo not found")
     path = ensure_local(doc["storage_path"])
-    return serve_local(path, doc["content_type"], request.headers.get("range"))
+    ctype = doc["content_type"]
+    if ctype in ALLOWED_TYPES and ctype != "image/webp" and "image/webp" in request.headers.get("accept", ""):
+        webp = await asyncio.to_thread(ensure_webp, path)
+        if webp is not None:
+            return serve_local(webp, "image/webp", None)
+    return serve_local(path, ctype, request.headers.get("range"))
 
 
 @api_router.get("/photos/{photo_id}/poster")
-async def photo_poster(photo_id: str):
+async def photo_poster(photo_id: str, request: Request):
     doc = await db.photos.find_one({"id": photo_id, "is_deleted": False}, {"_id": 0})
     if not doc or not doc.get("poster_path"):
         raise HTTPException(status_code=404, detail="Poster not found")
     path = ensure_local(doc["poster_path"])
+    if "image/webp" in request.headers.get("accept", ""):
+        webp = await asyncio.to_thread(ensure_webp, path)
+        if webp is not None:
+            return serve_local(webp, "image/webp", None)
     return serve_local(path, "image/jpeg", None)
 
 
@@ -603,6 +637,16 @@ async def reorder_faculty(body: ReorderInput, _: bool = Depends(require_admin)):
 
 
 app.include_router(api_router)
+
+
+class JsonGZip(GZipMiddleware):
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope.get("path", "").startswith("/api/photos/"):
+            return await self.app(scope, receive, send)
+        return await super().__call__(scope, receive, send)
+
+
+app.add_middleware(JsonGZip, minimum_size=1024)
 
 app.add_middleware(
     CORSMiddleware,

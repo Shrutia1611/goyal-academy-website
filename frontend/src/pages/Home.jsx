@@ -1,11 +1,10 @@
-import { useRef, useState } from "react";
+import { Suspense, lazy, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Mail, CalendarCheck, ArrowUpRight, Phone, MessageCircle, Quote } from "lucide-react";
 import { PhotoFrame } from "@/components/Photo";
 import { usePhotos } from "@/hooks/usePhotos";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { EnquiryForm } from "@/components/EnquiryForm";
-import { CategoryModal } from "@/components/CategoryModal";
 import { FacultyList } from "@/components/FacultyList";
 import { VisionMissionCards, TermsSection } from "@/components/HomeSections";
 import { ReviewsShowcase, Coverflow } from "@/components/ReviewsShowcase";
@@ -13,6 +12,8 @@ import { AnnouncementBar, useAnnouncements } from "@/components/Announcements";
 import { CATEGORIES, BRAND, PROGRAM_LIST, FOUNDER, QUOTES } from "@/data/content";
 import { useCanHover } from "@/components/ProgramStack";
 import { openWhatsApp, DEMO_MSG, scrollToId } from "@/lib/site";
+
+const CategoryModal = lazy(() => import("@/components/CategoryModal").then((m) => ({ default: m.CategoryModal })));
 
 const HEADLINE = [
   { text: "An Investment" },
@@ -214,6 +215,8 @@ const FacultySection = () => (
 
 export default function Home() {
   const [modal, setModal] = useState(null);
+  const [modalReady, setModalReady] = useState(false);
+  const openModal = (c) => { setModalReady(true); setModal(c); };
   const announcements = useAnnouncements();
   return (
     <main>
@@ -221,13 +224,13 @@ export default function Home() {
       <Banner onEnquire={() => scrollToId("enquiry")} tight={announcements.length > 0} />
       <DirectorMessage />
       <EnquirySection />
-      <CategoryGrid onOpen={setModal} />
+      <CategoryGrid onOpen={openModal} />
       <DemoBanner />
       <ReviewsShowcase />
       <FacultySection />
       <VisionMissionCards />
       <TermsSection />
-      <CategoryModal category={modal} onClose={() => setModal(null)} />
+      {modalReady && <Suspense fallback={null}><CategoryModal category={modal} onClose={() => setModal(null)} /></Suspense>}
     </main>
   );
 }
