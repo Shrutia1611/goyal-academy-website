@@ -34,8 +34,8 @@ export const Navbar = () => {
         data-testid="main-navbar"
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-cream/90 py-2 shadow-[0_12px_40px_-18px_rgba(28,35,51,0.35)] backdrop-blur-md"
-            : "bg-cream/70 py-4 backdrop-blur-sm"
+            ? "bg-cream/95 py-2 shadow-[0_12px_40px_-18px_rgba(28,35,51,0.35)]"
+            : "bg-cream/85 py-4"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">

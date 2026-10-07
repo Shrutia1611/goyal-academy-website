@@ -4,7 +4,7 @@ export const BRAND = {
   name: "Goyal Academy",
   tagline: "An Investment In Knowledge Pays The Best Interest.",
   slogans: ["Learn. Grow. Succeed.", "Learn. Practice. Succeed.", "Learning, Growing, Achieving Together."],
-  website: "www.goyalacademy12.com",
+  website: "www.goyalacademy.in",
   instagram: "https://www.instagram.com/goyalacademy2212/",
   instagramHandle: "@goyalacademy2212",
   youtube: "https://www.youtube.com/@SunnyGoyalClasses",
