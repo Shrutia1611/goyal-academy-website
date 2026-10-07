@@ -244,7 +244,7 @@ async def delete_enquiry(enquiry_id: str, _: bool = Depends(require_admin)):
 
 
 # ---------------- Photos ----------------
-SECTIONS = {"gallery", "social", "students", "results", "banner", "reviews", "couple", "founder2", "fees", "vision", "faculty", "toppers", "founder", "cofounder", "payment_upi", "payment_cash", "logo", "roadmap", "beyond"}
+SECTIONS = {"gallery", "social", "students", "results", "banner", "reviews", "couple", "founder2", "fees", "vision", "faculty", "toppers", "founder", "cofounder", "payment_upi", "payment_cash", "logo", "roadmap", "beyond", "announcement"}
 VIDEO_SECTIONS = {"gallery", "social", "students"}
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 VIDEO_TYPES = {"video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov"}
@@ -513,13 +513,15 @@ async def put_settings(body: Settings, _: bool = Depends(require_admin)):
 class Announcement(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str
-    text: str
+    text: str = ""
+    photo_id: Optional[str] = None
     ends_at: str
     created_at: str
 
 
 class AnnouncementInput(BaseModel):
-    text: str = Field(min_length=1, max_length=400)
+    text: str = Field(default="", max_length=400)
+    photo_id: Optional[str] = None
     ends_at: datetime
 
 
@@ -542,7 +544,11 @@ async def create_announcement(body: AnnouncementInput, _: bool = Depends(require
     ends = body.ends_at if body.ends_at.tzinfo else body.ends_at.replace(tzinfo=timezone.utc)
     if ends <= datetime.now(timezone.utc):
         raise HTTPException(status_code=400, detail="End date must be in the future")
-    doc = {"id": str(uuid.uuid4()), "text": body.text.strip(), "ends_at": ends.astimezone(timezone.utc).isoformat(), "created_at": _now_iso()}
+    if not body.text.strip() and not body.photo_id:
+        raise HTTPException(status_code=400, detail="Add announcement text or a poster image")
+    if body.photo_id and not await db.photos.find_one({"id": body.photo_id, "section": "announcement", "is_deleted": False}):
+        raise HTTPException(status_code=400, detail="Poster image not found — please upload it again")
+    doc = {"id": str(uuid.uuid4()), "text": body.text.strip(), "photo_id": body.photo_id, "ends_at": ends.astimezone(timezone.utc).isoformat(), "created_at": _now_iso()}
     await db.announcements.insert_one(doc)
     doc.pop("_id", None)
     return doc
@@ -550,9 +556,11 @@ async def create_announcement(body: AnnouncementInput, _: bool = Depends(require
 
 @api_router.delete("/admin/announcements/{aid}")
 async def delete_announcement(aid: str, _: bool = Depends(require_admin)):
-    res = await db.announcements.delete_one({"id": aid})
-    if res.deleted_count == 0:
+    doc = await db.announcements.find_one_and_delete({"id": aid})
+    if not doc:
         raise HTTPException(status_code=404, detail="Announcement not found")
+    if doc.get("photo_id"):
+        await db.photos.update_one({"id": doc["photo_id"]}, {"$set": {"is_deleted": True}})
     return {"ok": True}
 
 
